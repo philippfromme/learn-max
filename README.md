@@ -10,6 +10,8 @@ Ask Codex **“Create a new Max patch called My Project.”** It will create a f
 
 1. Open the project’s `patch.maxpat` in standalone Max 9. On the **install** tab, click **script npm install** once per project copy.
 2. On the **run-agent** tab, click **script start** and leave the patch open.
-3. In a Codex chat with `maxmsp` available, ask it to inspect the patch. If you just registered the server, start a fresh chat.
+3. After the Max Console reports that the bridge is listening on port `5002`, ask Codex to inspect the **Synth** tab or another named subpatcher using `maxmsp`. If this chat started while the bridge was down or its MCP tools are missing, start a fresh chat with the bridge running.
+
+The Codex registration and the bridge inside Max are separate. The registered Python server connects to the Max bridge when its MCP session starts. Confirm the connection with a read-only query that returns objects from the intended patch. A listening port alone only confirms that something is running on that port.
 
 See [AGENTS.md](AGENTS.md#local-mcp-setup) for server registration on a fresh checkout. The upstream bridge accepts patch-editing commands without authentication. Use it on a trusted network and close it when finished.
