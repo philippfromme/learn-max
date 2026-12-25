@@ -1,0 +1,25 @@
+{
+    "pattrstorage": {
+        "name": "basics",
+        "slots": {
+            "1": {
+                "id": 1,
+                "data": {
+                    "level": [ 64 ],
+                    "live.gain~": [ -31.78796980274373 ],
+                    "tone": [ 0 ],
+                    "fx_on": [ 0 ]
+                }
+            },
+            "2": {
+                "id": 2,
+                "data": {
+                    "level": [ 0 ],
+                    "live.gain~": [ -31.78796980274373 ],
+                    "tone": [ 0 ],
+                    "fx_on": [ 1 ]
+                }
+            }
+        }
+    }
+}

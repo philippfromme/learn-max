@@ -1,0 +1,15 @@
+.lab/
+node_modules/
+__pycache__/
+.venv/
+.env*
+.ssh/
+id_rsa*
+id_ed25519*
+*.pem
+*.key
+*.pfx
+*.log
+.DS_Store
+Thumbs.db
+*.maxpat~
