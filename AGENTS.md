@@ -21,6 +21,10 @@ Use the template directly. It already includes an empty `main` subpatcher tab, w
 - In projects copied from the MCP template, put new musical logic and controls in the `main` tab or the project's existing music tab. When the user requests a new tab, set the new subpatcher's `showontab` to `2` so it appears in the main window. The template hides the root patcher's tab. Keep `install` and `run-agent` reserved for MCP setup and controls.
 - For saved `.maxpat` edits, target the intended patcher by its JSON path. Nested subpatchers repeat the `boxes` and `lines` keys. Reparse the result and verify that the new objects appear only in the intended patcher, each new cord connects objects in that patcher, and the MCP setup subpatchers match their pre-edit contents unless the user asked to change them.
 
+## Max device styling
+
+Style every Max device interface like a stock Ableton Live device. Use standard Max for Live UI elements with their default styling wherever possible, including buttons, dials, numeric fields, and menus. Let the device’s function determine the layout and group related controls. Use custom drawing only when a functional requirement calls for it.
+
 ## Visualize a Max patch
 
 When the user asks for a visualization or a visual walkthrough, use an inline Max-style diagram with a dotted patching grid, recognizable objects, and cords that show the exact inlets and outlets. Use the visualize skill when available. Show name-based bindings such as `pattr @bindto` with a labeled dashed line so they are distinct from real patch cords. Keep each diagram focused on the step the user is working through, and identify proposed wiring as an example.
