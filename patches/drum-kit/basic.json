@@ -1,0 +1,25 @@
+{
+    "pattrstorage": {
+        "name": "basic",
+        "slots": {
+            "1": {
+                "id": 1,
+                "data": {
+                    "hihat_gain": [ 0.0 ],
+                    "kick_gain": [ 0.0 ],
+                    "snare_gain": [ 0.0 ],
+                    "ringmod_gain": [ 0.0 ],
+                    "fm_gain": [ 0.0 ],
+                    "snare_cutoff": [ 48 ],
+                    "snare_res": [ 88 ],
+                    "ratchet_prob": [ 50 ],
+                    "ringmod_freq": [ 10 ],
+                    "ringmod_decay": [ 72 ],
+                    "fm_decay": [ 127 ],
+                    "fm_basepitch": [ 8 ],
+                    "fm_depthenvdecay": [ 26 ]
+                }
+            }
+        }
+    }
+}
