@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 35.0, 94.0, 1039.0, 816.0 ],
+        "rect": [ 34.0, 77.0, 1468.0, 705.0 ],
         "showontab": 0,
         "boxes": [
             {
@@ -28,7 +28,8 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 35, 120, 1039, 790 ],
+                        "rect": [ 34.0, 103.0, 1468.0, 679.0 ],
+                        "openinpresentation": 1,
                         "showontab": 2,
                         "boxes": [
                             {
@@ -37,7 +38,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 35, 28, 150, 22 ],
+                                    "patching_rect": [ 35.0, 28.0, 150.0, 20.0 ],
                                     "text": "Kick"
                                 }
                             },
@@ -48,22 +49,22 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 35, 60, 24, 24 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 172, 79, 18, 18 ],
-                                    "varname": "drumSequencerKickTrigger",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 35.0, 60.0, 24.0, 24.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 172.0, 79.0, 18.0, 18.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Kick Trigger",
-                                            "parameter_shortname": "Kick Trigger",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "off", "on" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture Kick Trigger",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "Kick Trigger",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerKickTrigger"
                                 }
                             },
                             {
@@ -73,7 +74,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 170, 113, 115, 22 ],
+                                    "patching_rect": [ 170.0, 113.0, 115.0, 22.0 ],
                                     "text": "1., 0. 330"
                                 }
                             },
@@ -84,7 +85,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 170, 155, 48, 22 ],
+                                    "patching_rect": [ 170.0, 155.0, 48.0, 22.0 ],
                                     "text": "line~"
                                 }
                             },
@@ -95,7 +96,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 170, 204, 44, 22 ],
+                                    "patching_rect": [ 170.0, 204.0, 44.0, 22.0 ],
                                     "text": "*~"
                                 }
                             },
@@ -106,7 +107,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 35, 254, 45, 22 ],
+                                    "patching_rect": [ 35.0, 254.0, 45.0, 22.0 ],
                                     "text": "*~"
                                 }
                             },
@@ -116,7 +117,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 345, 28, 150, 22 ],
+                                    "patching_rect": [ 345.0, 28.0, 150.0, 20.0 ],
                                     "text": "Snare"
                                 }
                             },
@@ -127,22 +128,22 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 345, 60, 24, 24 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 172, 115, 18, 18 ],
-                                    "varname": "drumSequencerSnareTrigger",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 345.0, 60.0, 24.0, 24.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 172.0, 115.0, 18.0, 18.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Snare Trigger",
-                                            "parameter_shortname": "Snare Trigger",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "off", "on" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture Snare Trigger",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "Snare Trigger",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerSnareTrigger"
                                 }
                             },
                             {
@@ -152,7 +153,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 510, 113, 115, 22 ],
+                                    "patching_rect": [ 510.0, 113.0, 115.0, 22.0 ],
                                     "text": "1., 0. 205"
                                 }
                             },
@@ -163,7 +164,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 510, 155, 48, 22 ],
+                                    "patching_rect": [ 510.0, 155.0, 48.0, 22.0 ],
                                     "text": "line~"
                                 }
                             },
@@ -174,7 +175,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 510, 204, 44, 22 ],
+                                    "patching_rect": [ 510.0, 204.0, 44.0, 22.0 ],
                                     "text": "*~"
                                 }
                             },
@@ -185,7 +186,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 345, 254, 45, 22 ],
+                                    "patching_rect": [ 345.0, 254.0, 45.0, 22.0 ],
                                     "text": "*~"
                                 }
                             },
@@ -195,7 +196,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 655, 28, 150, 22 ],
+                                    "patching_rect": [ 655.0, 28.0, 150.0, 20.0 ],
                                     "text": "Closed hi-hat"
                                 }
                             },
@@ -206,22 +207,22 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 655, 60, 24, 24 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 172, 151, 18, 18 ],
-                                    "varname": "drumSequencerHatTrigger",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 655.0, 60.0, 24.0, 24.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 172.0, 151.0, 18.0, 18.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Hat Trigger",
-                                            "parameter_shortname": "Hat Trigger",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "off", "on" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture Hat Trigger",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "Hat Trigger",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerHatTrigger"
                                 }
                             },
                             {
@@ -231,7 +232,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 790, 113, 115, 22 ],
+                                    "patching_rect": [ 790.0, 113.0, 115.0, 22.0 ],
                                     "text": "1., 0. 75"
                                 }
                             },
@@ -242,7 +243,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 790, 155, 48, 22 ],
+                                    "patching_rect": [ 790.0, 155.0, 48.0, 22.0 ],
                                     "text": "line~"
                                 }
                             },
@@ -253,7 +254,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 790, 204, 44, 22 ],
+                                    "patching_rect": [ 790.0, 204.0, 44.0, 22.0 ],
                                     "text": "*~"
                                 }
                             },
@@ -264,7 +265,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 655, 254, 45, 22 ],
+                                    "patching_rect": [ 655.0, 254.0, 45.0, 22.0 ],
                                     "text": "*~"
                                 }
                             },
@@ -275,7 +276,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 35, 113, 115, 22 ],
+                                    "patching_rect": [ 35.0, 113.0, 115.0, 22.0 ],
                                     "text": "155., 48. 46"
                                 }
                             },
@@ -286,7 +287,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 35, 155, 48, 22 ],
+                                    "patching_rect": [ 35.0, 155.0, 48.0, 22.0 ],
                                     "text": "line~"
                                 }
                             },
@@ -297,7 +298,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 35, 204, 55, 22 ],
+                                    "patching_rect": [ 35.0, 204.0, 55.0, 22.0 ],
                                     "text": "cycle~"
                                 }
                             },
@@ -308,7 +309,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 345, 112, 54, 22 ],
+                                    "patching_rect": [ 345.0, 112.0, 54.0, 22.0 ],
                                     "text": "noise~"
                                 }
                             },
@@ -319,7 +320,7 @@
                                     "numinlets": 3,
                                     "numoutlets": 4,
                                     "outlettype": [ "signal", "signal", "signal", "signal" ],
-                                    "patching_rect": [ 311, 153, 104, 22 ],
+                                    "patching_rect": [ 311.0, 153.0, 104.0, 22.0 ],
                                     "text": "svf~ 1850 0.55"
                                 }
                             },
@@ -330,7 +331,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 420, 154, 74, 22 ],
+                                    "patching_rect": [ 420.0, 154.0, 74.0, 22.0 ],
                                     "text": "cycle~ 180"
                                 }
                             },
@@ -341,7 +342,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 420, 184, 54, 22 ],
+                                    "patching_rect": [ 420.0, 184.0, 54.0, 22.0 ],
                                     "text": "*~ 0.3"
                                 }
                             },
@@ -352,7 +353,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 345, 204, 42, 22 ],
+                                    "patching_rect": [ 345.0, 204.0, 42.0, 22.0 ],
                                     "text": "+~"
                                 }
                             },
@@ -363,7 +364,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 655, 113, 54, 22 ],
+                                    "patching_rect": [ 655.0, 113.0, 54.0, 22.0 ],
                                     "text": "noise~"
                                 }
                             },
@@ -374,7 +375,7 @@
                                     "numinlets": 3,
                                     "numoutlets": 4,
                                     "outlettype": [ "signal", "signal", "signal", "signal" ],
-                                    "patching_rect": [ 655, 204, 108, 22 ],
+                                    "patching_rect": [ 655.0, 204.0, 108.0, 22.0 ],
                                     "text": "svf~ 6500 0.4"
                                 }
                             },
@@ -385,7 +386,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 35, 303, 62, 22 ],
+                                    "patching_rect": [ 35.0, 303.0, 62.0, 22.0 ],
                                     "text": "*~ 0.68"
                                 }
                             },
@@ -396,7 +397,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 345, 303, 62, 22 ],
+                                    "patching_rect": [ 345.0, 303.0, 62.0, 22.0 ],
                                     "text": "*~ 0.42"
                                 }
                             },
@@ -407,7 +408,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 655, 303, 62, 22 ],
+                                    "patching_rect": [ 655.0, 303.0, 62.0, 22.0 ],
                                     "text": "*~ 0.25"
                                 }
                             },
@@ -418,7 +419,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 35, 365, 45, 22 ],
+                                    "patching_rect": [ 35.0, 365.0, 45.0, 22.0 ],
                                     "text": "+~"
                                 }
                             },
@@ -429,7 +430,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 35, 414, 45, 22 ],
+                                    "patching_rect": [ 35.0, 414.0, 45.0, 22.0 ],
                                     "text": "+~"
                                 }
                             },
@@ -439,9 +440,9 @@
                                     "maxclass": "ezdac~",
                                     "numinlets": 2,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 35, 475, 48, 48 ],
+                                    "patching_rect": [ 35.0, 475.0, 48.0, 48.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 974, 15, 22, 22 ]
+                                    "presentation_rect": [ 974.0, 15.0, 22.0, 22.0 ]
                                 }
                             },
                             {
@@ -450,7 +451,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 95, 485, 125, 22 ],
+                                    "patching_rect": [ 95.0, 485.0, 125.0, 20.0 ],
                                     "text": "Audio on/off"
                                 }
                             },
@@ -458,10 +459,10 @@
                                 "box": {
                                     "id": "obj-36",
                                     "maxclass": "comment",
-                                    "text": "16-step groove",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 35, 550, 98, 22 ]
+                                    "patching_rect": [ 35.0, 550.0, 98.0, 20.0 ],
+                                    "text": "16-step groove"
                                 }
                             },
                             {
@@ -471,35 +472,34 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 35, 582, 24, 24 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 23, 56, 123, 24 ],
-                                    "mode": 1,
-                                    "text": "Run",
-                                    "texton": "Run",
-                                    "varname": "drumSequencerRun",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 35.0, 582.0, 24.0, 24.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 23.0, 56.0, 123.0, 24.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Run",
-                                            "parameter_shortname": "Run",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture Run",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "Run",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "Run",
+                                    "texton": "Run",
+                                    "varname": "drumSequencerRun"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-38",
                                     "maxclass": "comment",
-                                    "text": "Run",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 63, 582, 45, 22 ]
+                                    "patching_rect": [ 63.0, 582.0, 45.0, 20.0 ],
+                                    "text": "Run"
                                 }
                             },
                             {
@@ -509,170 +509,171 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "patching_rect": [ 135, 582, 56, 22 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 23, 138, 64, 22 ],
-                                    "varname": "drumSequencerBPMReadout",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 135.0, 582.0, 56.0, 15.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 23.0, 138.0, 64.0, 15.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer BPM Readout",
+                                            "parameter_invisible": 2,
+                                            "parameter_longname": "Fracture BPM Readout",
+                                            "parameter_mmax": 240.0,
+                                            "parameter_mmin": 45.0,
+                                            "parameter_modmode": 0,
                                             "parameter_shortname": "BPM Readout",
                                             "parameter_type": 1,
-                                            "parameter_mmin": 45,
-                                            "parameter_mmax": 240,
-                                            "parameter_invisible": 2,
                                             "parameter_unitstyle": 0
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerBPMReadout"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-40",
                                     "maxclass": "comment",
-                                    "text": "BPM",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 197, 582, 45, 22 ]
+                                    "patching_rect": [ 197.0, 582.0, 45.0, 20.0 ],
+                                    "text": "BPM"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-41",
                                     "maxclass": "newobj",
-                                    "text": "loadmess 142",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 135, 550, 95, 22 ]
+                                    "patching_rect": [ 135.0, 550.0, 95.0, 22.0 ],
+                                    "text": "loadmess 142"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-42",
                                     "maxclass": "newobj",
-                                    "text": "!/ 15000.",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "float" ],
-                                    "patching_rect": [ 135, 616, 68, 22 ]
+                                    "patching_rect": [ 135.0, 616.0, 68.0, 22.0 ],
+                                    "text": "!/ 15000."
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-43",
                                     "maxclass": "newobj",
-                                    "text": "metro 134",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 35, 656, 75, 22 ]
+                                    "patching_rect": [ 35.0, 656.0, 75.0, 22.0 ],
+                                    "text": "metro 134"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-44",
                                     "maxclass": "newobj",
-                                    "text": "counter 0 15",
                                     "numinlets": 5,
                                     "numoutlets": 4,
-                                    "outlettype": [ "int", "int", "int", "int" ],
-                                    "patching_rect": [ 35, 695, 85, 22 ]
+                                    "outlettype": [ "int", "", "", "int" ],
+                                    "patching_rect": [ 35.0, 695.0, 85.0, 22.0 ],
+                                    "text": "counter 0 15"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-45",
                                     "maxclass": "comment",
-                                    "text": "Kick steps",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 255, 616, 150, 22 ]
+                                    "patching_rect": [ 255.0, 616.0, 150.0, 20.0 ],
+                                    "text": "Kick steps"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-46",
                                     "maxclass": "newobj",
-                                    "text": "sel 0 3 7 10 14",
-                                    "numinlets": 1,
+                                    "numinlets": 6,
                                     "numoutlets": 6,
                                     "outlettype": [ "bang", "bang", "bang", "bang", "bang", "" ],
-                                    "patching_rect": [ 255, 656, 123, 22 ]
+                                    "patching_rect": [ 255.0, 656.0, 123.0, 22.0 ],
+                                    "text": "sel 0 3 7 10 14"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-47",
                                     "maxclass": "comment",
-                                    "text": "Snare steps",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 475, 616, 150, 22 ]
+                                    "patching_rect": [ 475.0, 616.0, 150.0, 20.0 ],
+                                    "text": "Snare steps"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-48",
                                     "maxclass": "newobj",
-                                    "text": "sel 4 12",
-                                    "numinlets": 1,
+                                    "numinlets": 3,
                                     "numoutlets": 3,
                                     "outlettype": [ "bang", "bang", "" ],
-                                    "patching_rect": [ 475, 656, 85, 22 ]
+                                    "patching_rect": [ 475.0, 656.0, 85.0, 22.0 ],
+                                    "text": "sel 4 12"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-49",
                                     "maxclass": "comment",
-                                    "text": "Hi-hat steps",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 655, 616, 150, 22 ]
+                                    "patching_rect": [ 655.0, 616.0, 150.0, 20.0 ],
+                                    "text": "Hi-hat steps"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-50",
                                     "maxclass": "newobj",
-                                    "text": "sel 0 2 5 6 8 10 13 15",
-                                    "numinlets": 1,
+                                    "numinlets": 9,
                                     "numoutlets": 9,
                                     "outlettype": [ "bang", "bang", "bang", "bang", "bang", "bang", "bang", "bang", "" ],
-                                    "patching_rect": [ 655, 656, 180, 22 ]
+                                    "patching_rect": [ 655.0, 656.0, 180.0, 22.0 ],
+                                    "text": "sel 0 2 5 6 8 10 13 15"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-51",
                                     "maxclass": "comment",
-                                    "text": "Effects",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 300, 348, 85, 22 ]
+                                    "patching_rect": [ 300.0, 348.0, 85.0, 20.0 ],
+                                    "text": "Effects"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-52",
                                     "maxclass": "newobj",
-                                    "text": "overdrive~ 1.8",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 300, 456, 110, 22 ]
+                                    "patching_rect": [ 300.0, 456.0, 110.0, 22.0 ],
+                                    "text": "overdrive~ 1.8"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-53",
                                     "maxclass": "comment",
-                                    "text": "Drive",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 300, 380, 110, 22 ]
+                                    "patching_rect": [ 300.0, 380.0, 110.0, 20.0 ],
+                                    "text": "Drive"
                                 }
                             },
                             {
@@ -682,87 +683,88 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "patching_rect": [ 300, 407, 68, 22 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 557, 327, 76, 21 ],
-                                    "varname": "drumSequencerDriveReadout",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 300.0, 407.0, 68.0, 15.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 557.0, 327.0, 76.0, 15.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Drive Readout",
+                                            "parameter_invisible": 2,
+                                            "parameter_longname": "Fracture Drive Readout",
+                                            "parameter_mmax": 6.0,
+                                            "parameter_mmin": 1.0,
+                                            "parameter_modmode": 0,
                                             "parameter_shortname": "Drive Readout",
                                             "parameter_type": 0,
-                                            "parameter_mmin": 1,
-                                            "parameter_mmax": 6,
-                                            "parameter_invisible": 2,
                                             "parameter_unitstyle": 1
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerDriveReadout"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-55",
                                     "maxclass": "newobj",
-                                    "text": "loadmess 1.8",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 400, 407, 108, 22 ]
+                                    "patching_rect": [ 400.0, 407.0, 108.0, 22.0 ],
+                                    "text": "loadmess 1.8"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-56",
                                     "maxclass": "newobj",
-                                    "text": "tapin~ 2000",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "tapconnect" ],
-                                    "patching_rect": [ 540, 456, 95, 22 ]
+                                    "patching_rect": [ 540.0, 456.0, 95.0, 22.0 ],
+                                    "text": "tapin~ 2000"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-57",
                                     "maxclass": "newobj",
-                                    "text": "tapout~ 115 173",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "signal" ],
-                                    "patching_rect": [ 540, 494, 115, 22 ]
+                                    "patching_rect": [ 540.0, 494.0, 115.0, 22.0 ],
+                                    "text": "tapout~ 115 173"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-58",
                                     "maxclass": "newobj",
-                                    "text": "*~ 0.18",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 540, 535, 65, 22 ]
+                                    "patching_rect": [ 540.0, 535.0, 65.0, 22.0 ],
+                                    "text": "*~ 0.18"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-59",
                                     "maxclass": "newobj",
-                                    "text": "*~ 0.18",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 690, 535, 65, 22 ]
+                                    "patching_rect": [ 690.0, 535.0, 65.0, 22.0 ],
+                                    "text": "*~ 0.18"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-60",
                                     "maxclass": "comment",
-                                    "text": "Delay mix",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 540, 380, 110, 22 ]
+                                    "patching_rect": [ 540.0, 380.0, 110.0, 20.0 ],
+                                    "text": "Delay mix"
                                 }
                             },
                             {
@@ -772,87 +774,87 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "patching_rect": [ 540, 407, 68, 22 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 725, 327, 76, 21 ],
-                                    "varname": "drumSequencerDelaymixReadout",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 540.0, 407.0, 68.0, 15.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 725.0, 327.0, 76.0, 15.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Delay mix Readout",
+                                            "parameter_invisible": 2,
+                                            "parameter_longname": "Fracture Delay mix Readout",
+                                            "parameter_mmax": 0.6,
+                                            "parameter_modmode": 0,
                                             "parameter_shortname": "Delay mix Readout",
                                             "parameter_type": 0,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 0.6,
-                                            "parameter_invisible": 2,
                                             "parameter_unitstyle": 1
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerDelaymixReadout"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-62",
                                     "maxclass": "newobj",
-                                    "text": "loadmess 0.18",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 640, 407, 108, 22 ]
+                                    "patching_rect": [ 640.0, 407.0, 108.0, 22.0 ],
+                                    "text": "loadmess 0.18"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-63",
                                     "maxclass": "newobj",
-                                    "text": "+~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 100, 414, 43, 22 ]
+                                    "patching_rect": [ 100.0, 414.0, 43.0, 22.0 ],
+                                    "text": "+~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-64",
                                     "maxclass": "newobj",
-                                    "text": "*~ 0.55",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 100, 449, 65, 22 ]
+                                    "patching_rect": [ 100.0, 449.0, 65.0, 22.0 ],
+                                    "text": "*~ 0.55"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-65",
                                     "maxclass": "newobj",
-                                    "text": "+~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 170, 414, 43, 22 ]
+                                    "patching_rect": [ 170.0, 414.0, 43.0, 22.0 ],
+                                    "text": "+~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-66",
                                     "maxclass": "newobj",
-                                    "text": "*~ 0.55",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 170, 449, 65, 22 ]
+                                    "patching_rect": [ 170.0, 449.0, 65.0, 22.0 ],
+                                    "text": "*~ 0.55"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-67",
                                     "maxclass": "comment",
-                                    "text": "Chaos (%)",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 310, 705, 90, 22 ]
+                                    "patching_rect": [ 310.0, 705.0, 90.0, 20.0 ],
+                                    "text": "Chaos (%)"
                                 }
                             },
                             {
@@ -862,109 +864,109 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "patching_rect": [ 310, 735, 62, 22 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 23, 310, 64, 22 ],
-                                    "varname": "drumSequencerChaos%Readout",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 310.0, 735.0, 62.0, 15.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 23.0, 310.0, 64.0, 15.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Chaos % Readout",
+                                            "parameter_invisible": 2,
+                                            "parameter_longname": "Fracture Chaos % Readout",
+                                            "parameter_mmax": 100.0,
+                                            "parameter_modmode": 0,
                                             "parameter_shortname": "Chaos % Readout",
                                             "parameter_type": 1,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 100,
-                                            "parameter_invisible": 2,
                                             "parameter_unitstyle": 0
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerChaos%Readout"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-69",
                                     "maxclass": "newobj",
-                                    "text": "loadmess 68",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 402, 735, 93, 22 ]
+                                    "patching_rect": [ 402.0, 735.0, 93.0, 22.0 ],
+                                    "text": "loadmess 68"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-70",
                                     "maxclass": "newobj",
-                                    "text": "sel 2 6 9 13 15",
-                                    "numinlets": 1,
+                                    "numinlets": 6,
                                     "numoutlets": 6,
                                     "outlettype": [ "bang", "bang", "bang", "bang", "bang", "" ],
-                                    "patching_rect": [ 35, 735, 112, 22 ]
+                                    "patching_rect": [ 35.0, 735.0, 112.0, 22.0 ],
+                                    "text": "sel 2 6 9 13 15"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-71",
                                     "maxclass": "newobj",
-                                    "text": "random 100",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "outlettype": [ "int" ],
-                                    "patching_rect": [ 35, 770, 91, 22 ]
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 35.0, 770.0, 91.0, 22.0 ],
+                                    "text": "random 100"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-72",
                                     "maxclass": "newobj",
-                                    "text": "< 32",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "int" ],
-                                    "patching_rect": [ 135, 770, 52, 22 ]
+                                    "patching_rect": [ 135.0, 770.0, 52.0, 22.0 ],
+                                    "text": "< 32"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-73",
                                     "maxclass": "newobj",
-                                    "text": "sel 1",
-                                    "numinlets": 1,
+                                    "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "bang", "" ],
-                                    "patching_rect": [ 202, 770, 49, 22 ]
+                                    "patching_rect": [ 202.0, 770.0, 49.0, 22.0 ],
+                                    "text": "sel 1"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-74",
                                     "maxclass": "newobj",
-                                    "text": "delay 38",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 310, 805, 72, 22 ]
+                                    "patching_rect": [ 310.0, 805.0, 72.0, 22.0 ],
+                                    "text": "delay 38"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-75",
                                     "maxclass": "newobj",
-                                    "text": "delay 76",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 407, 805, 72, 22 ]
+                                    "patching_rect": [ 407.0, 805.0, 72.0, 22.0 ],
+                                    "text": "delay 76"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-76",
                                     "maxclass": "comment",
-                                    "text": "Metallic percussion",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 550, 705, 150, 22 ]
+                                    "patching_rect": [ 550.0, 705.0, 150.0, 20.0 ],
+                                    "text": "Metallic percussion"
                                 }
                             },
                             {
@@ -974,182 +976,192 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 550, 735, 24, 24 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 172, 187, 18, 18 ],
-                                    "varname": "drumSequencerMetalTrigger",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 550.0, 735.0, 24.0, 24.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 172.0, 187.0, 18.0, 18.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Metal Trigger",
-                                            "parameter_shortname": "Metal Trigger",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "off", "on" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture Metal Trigger",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "Metal Trigger",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerMetalTrigger"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-78",
                                     "maxclass": "message",
-                                    "text": "0.8, 0. 142",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 591, 735, 87, 22 ]
+                                    "patching_rect": [ 591.0, 735.0, 87.0, 22.0 ],
+                                    "text": "0.8, 0. 142"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-79",
                                     "maxclass": "newobj",
-                                    "text": "line~",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 695, 735, 55, 22 ]
+                                    "patching_rect": [ 695.0, 735.0, 55.0, 22.0 ],
+                                    "text": "line~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-80",
                                     "maxclass": "newobj",
-                                    "text": "cycle~ 691",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 550, 780, 85, 22 ]
+                                    "patching_rect": [ 550.0, 780.0, 85.0, 22.0 ],
+                                    "text": "cycle~ 691"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-81",
                                     "maxclass": "newobj",
-                                    "text": "cycle~ 1037",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 650, 780, 94, 22 ]
+                                    "patching_rect": [ 650.0, 780.0, 94.0, 22.0 ],
+                                    "text": "cycle~ 1037"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-82",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 550, 820, 48, 22 ]
+                                    "patching_rect": [ 550.0, 820.0, 48.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-83",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 550, 855, 48, 22 ]
+                                    "patching_rect": [ 550.0, 855.0, 48.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-84",
                                     "maxclass": "newobj",
-                                    "text": "*~ 0.26",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 550, 890, 67, 22 ]
+                                    "patching_rect": [ 550.0, 890.0, 67.0, 22.0 ],
+                                    "text": "*~ 0.26"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-85",
                                     "maxclass": "newobj",
-                                    "text": "+~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 245, 455, 45, 22 ]
+                                    "patching_rect": [ 245.0, 455.0, 45.0, 22.0 ],
+                                    "text": "+~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-86",
                                     "maxclass": "comment",
-                                    "text": "Pulse clock and pattern controls",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 960, 24, 270, 22 ]
+                                    "patching_rect": [ 960.0, 24.0, 270.0, 20.0 ],
+                                    "text": "Pulse clock and pattern controls"
                                 }
                             },
                             {
                                 "box": {
+                                    "filename": "sequencer.js",
                                     "id": "obj-87",
                                     "maxclass": "newobj",
-                                    "text": "v8 sequencer.js",
                                     "numinlets": 1,
                                     "numoutlets": 4,
                                     "outlettype": [ "", "", "", "" ],
-                                    "patching_rect": [ 974, 286, 632, 22 ]
+                                    "patching_rect": [ 974.0, 286.0, 632.0, 22.0 ],
+                                    "saved_object_attributes": {
+                                        "embed": 0,
+                                        "parameter_enable": 0
+                                    },
+                                    "text": "v8 sequencer.js",
+                                    "textfile": {
+                                        "filename": "sequencer.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    }
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Switch between the evolving pattern and the original 16-step groove.",
                                     "id": "obj-88",
                                     "maxclass": "live.text",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 974, 94, 24, 24 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 174, 318, 82, 20 ],
-                                    "hint": "Switch between the evolving pattern and the original 16-step groove.",
-                                    "mode": 1,
-                                    "text": "Mutate",
-                                    "texton": "Mutate",
-                                    "varname": "drumSequencerMutate",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 974.0, 94.0, 24.0, 24.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 174.0, 318.0, 82.0, 20.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Mutate",
-                                            "parameter_shortname": "Mutate",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture Mutate",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "Mutate",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "Mutate",
+                                    "texton": "Mutate",
+                                    "varname": "drumSequencerMutate"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-89",
                                     "maxclass": "newobj",
-                                    "text": "loadmess 1",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 974, 58, 104, 22 ]
+                                    "patching_rect": [ 974.0, 58.0, 104.0, 22.0 ],
+                                    "text": "loadmess 1"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-90",
                                     "maxclass": "newobj",
-                                    "text": "prepend mutate",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 974, 143, 112, 22 ]
+                                    "patching_rect": [ 974.0, 143.0, 112.0, 22.0 ],
+                                    "text": "prepend mutate"
                                 }
                             },
                             {
@@ -1159,158 +1171,157 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "patching_rect": [ 1100, 94, 75, 22 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 23, 224, 64, 22 ],
-                                    "varname": "drumSequencerSeedReadout",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 1100.0, 94.0, 75.0, 15.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 23.0, 224.0, 64.0, 15.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Seed Readout",
+                                            "parameter_invisible": 2,
+                                            "parameter_longname": "Fracture Seed Readout",
+                                            "parameter_mmax": 255.0,
+                                            "parameter_modmode": 0,
                                             "parameter_shortname": "Seed Readout",
                                             "parameter_type": 1,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 9999,
-                                            "parameter_invisible": 2,
                                             "parameter_unitstyle": 0
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerSeedReadout"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-92",
                                     "maxclass": "newobj",
-                                    "text": "loadmess 41",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1100, 58, 104, 22 ]
+                                    "patching_rect": [ 1100.0, 58.0, 104.0, 22.0 ],
+                                    "text": "loadmess 41"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-93",
                                     "maxclass": "newobj",
-                                    "text": "prepend pattern",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1100, 143, 112, 22 ]
+                                    "patching_rect": [ 1100.0, 143.0, 112.0, 22.0 ],
+                                    "text": "prepend pattern"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Repeat the current four-bar pattern.",
                                     "id": "obj-94",
                                     "maxclass": "live.text",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1226, 94, 24, 24 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 267, 318, 103, 20 ],
-                                    "hint": "Repeat the current four-bar pattern.",
-                                    "mode": 1,
-                                    "text": "Lock 4 bars",
-                                    "texton": "Lock 4 bars",
-                                    "varname": "drumSequencerLock4bars",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 1226.0, 94.0, 24.0, 24.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 267.0, 318.0, 103.0, 20.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Lock 4 bars",
-                                            "parameter_shortname": "Lock 4 bars",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture Lock 4 bars",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "Lock 4 bars",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "Lock 4 bars",
+                                    "texton": "Lock 4 bars",
+                                    "varname": "drumSequencerLock4bars"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-95",
                                     "maxclass": "newobj",
-                                    "text": "prepend lock",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1226, 143, 112, 22 ]
+                                    "patching_rect": [ 1226.0, 143.0, 112.0, 22.0 ],
+                                    "text": "prepend lock"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Push the next bar into a fill.",
                                     "id": "obj-96",
                                     "maxclass": "live.button",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1352, 94, 24, 24 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 384, 318, 20, 20 ],
-                                    "hint": "Push the next bar into a fill.",
-                                    "varname": "drumSequencerRuptureTrigger",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 1352.0, 94.0, 24.0, 24.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 384.0, 318.0, 20.0, 20.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Rupture Trigger",
-                                            "parameter_shortname": "Rupture Trigger",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "off", "on" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture Rupture Trigger",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "Rupture Trigger",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerRuptureTrigger"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-97",
                                     "maxclass": "message",
-                                    "text": "rupture",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1352, 128, 85, 22 ]
+                                    "patching_rect": [ 1352.0, 128.0, 85.0, 22.0 ],
+                                    "text": "rupture"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Trigger a stereo splice.",
                                     "id": "obj-98",
                                     "maxclass": "live.button",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1450, 94, 24, 24 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 172, 259, 18, 18 ],
-                                    "hint": "Trigger a stereo splice.",
-                                    "varname": "drumSequencerSpliceTrigger",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 1450.0, 94.0, 24.0, 24.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 172.0, 259.0, 18.0, 18.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Splice Trigger",
-                                            "parameter_shortname": "Splice Trigger",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "off", "on" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture Splice Trigger",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "Splice Trigger",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerSpliceTrigger"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-99",
                                     "maxclass": "message",
-                                    "text": "rewind",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1450, 128, 85, 22 ]
+                                    "patching_rect": [ 1450.0, 128.0, 85.0, 22.0 ],
+                                    "text": "rewind"
                                 }
                             },
                             {
@@ -1320,405 +1331,405 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1548, 94, 24, 24 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 172, 223, 18, 18 ],
-                                    "varname": "drumSequencerFMTrigger",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 1548.0, 94.0, 24.0, 24.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 172.0, 223.0, 18.0, 18.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer FM Trigger",
-                                            "parameter_shortname": "FM Trigger",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "off", "on" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture FM Trigger",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "FM Trigger",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerFMTrigger"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-101",
                                     "maxclass": "message",
-                                    "text": "audition",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1548, 128, 85, 22 ]
+                                    "patching_rect": [ 1548.0, 128.0, 85.0, 22.0 ],
+                                    "text": "audition"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-102",
                                     "maxclass": "newobj",
-                                    "text": "prepend chaos",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1100, 193, 112, 22 ]
+                                    "patching_rect": [ 1100.0, 193.0, 112.0, 22.0 ],
+                                    "text": "prepend chaos"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-103",
                                     "maxclass": "newobj",
-                                    "text": "prepend tempo",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1226, 193, 112, 22 ]
+                                    "patching_rect": [ 1226.0, 193.0, 112.0, 22.0 ],
+                                    "text": "prepend tempo"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-104",
                                     "maxclass": "newobj",
-                                    "text": "t i i",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "int", "int" ],
-                                    "patching_rect": [ 875, 580, 55, 22 ]
+                                    "patching_rect": [ 875.0, 580.0, 55.0, 22.0 ],
+                                    "text": "t i i"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-105",
                                     "maxclass": "newobj",
-                                    "text": "prepend transport",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 953, 580, 112, 22 ]
+                                    "patching_rect": [ 953.0, 580.0, 112.0, 22.0 ],
+                                    "text": "prepend transport"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-106",
                                     "maxclass": "newobj",
-                                    "text": "/ 6.",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "float" ],
-                                    "patching_rect": [ 1075, 580, 60, 22 ]
+                                    "patching_rect": [ 1075.0, 580.0, 60.0, 22.0 ],
+                                    "text": "/ 6."
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-107",
                                     "maxclass": "newobj",
-                                    "text": "metro 22.3214",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 1075, 620, 114, 22 ]
+                                    "patching_rect": [ 1075.0, 620.0, 114.0, 22.0 ],
+                                    "text": "metro 22.3214"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-108",
                                     "maxclass": "newobj",
-                                    "text": "== 0",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "int" ],
-                                    "patching_rect": [ 885, 625, 52, 22 ]
+                                    "patching_rect": [ 885.0, 625.0, 52.0, 22.0 ],
+                                    "text": "== 0"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-109",
                                     "maxclass": "newobj",
-                                    "text": "gate 1 1",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 886, 662, 75, 22 ]
+                                    "patching_rect": [ 886.0, 662.0, 75.0, 22.0 ],
+                                    "text": "gate 1 1"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-110",
                                     "maxclass": "newobj",
-                                    "text": "route kick snare hat metal",
-                                    "numinlets": 1,
+                                    "numinlets": 5,
                                     "numoutlets": 5,
                                     "outlettype": [ "", "", "", "", "" ],
-                                    "patching_rect": [ 974, 338, 210, 22 ]
+                                    "patching_rect": [ 974.0, 338.0, 210.0, 22.0 ],
+                                    "text": "route kick snare hat metal"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-111",
                                     "maxclass": "newobj",
-                                    "text": "route tone carrier index amp",
-                                    "numinlets": 1,
+                                    "numinlets": 5,
                                     "numoutlets": 5,
                                     "outlettype": [ "", "", "", "", "" ],
-                                    "patching_rect": [ 1222, 338, 235, 22 ]
+                                    "patching_rect": [ 1222.0, 338.0, 235.0, 22.0 ],
+                                    "text": "route tone carrier index amp"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-112",
                                     "maxclass": "newobj",
-                                    "text": "unpack f f f f f",
                                     "numinlets": 1,
                                     "numoutlets": 5,
                                     "outlettype": [ "float", "float", "float", "float", "float" ],
-                                    "patching_rect": [ 1222, 388, 174, 22 ]
+                                    "patching_rect": [ 1222.0, 388.0, 174.0, 22.0 ],
+                                    "text": "unpack f f f f f"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-113",
                                     "maxclass": "comment",
-                                    "text": "FM percussion",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 1240, 472, 180, 22 ]
+                                    "patching_rect": [ 1240.0, 472.0, 180.0, 20.0 ],
+                                    "text": "FM percussion"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-114",
                                     "maxclass": "newobj",
-                                    "text": "unpack f f",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "float", "float" ],
-                                    "patching_rect": [ 1240, 516, 126, 22 ]
+                                    "patching_rect": [ 1240.0, 516.0, 126.0, 22.0 ],
+                                    "text": "unpack f f"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-115",
                                     "maxclass": "newobj",
-                                    "text": "cycle~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1340, 555, 62, 22 ]
+                                    "patching_rect": [ 1340.0, 555.0, 62.0, 22.0 ],
+                                    "text": "cycle~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-116",
                                     "maxclass": "message",
-                                    "text": "$1 1 0. $2",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1442, 516, 96, 22 ]
+                                    "patching_rect": [ 1442.0, 516.0, 96.0, 22.0 ],
+                                    "text": "$1 1 0. $2"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-117",
                                     "maxclass": "newobj",
-                                    "text": "line~",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 1442, 555, 76, 22 ]
+                                    "patching_rect": [ 1442.0, 555.0, 76.0, 22.0 ],
+                                    "text": "line~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-118",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1340, 593, 52, 22 ]
+                                    "patching_rect": [ 1340.0, 593.0, 52.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-119",
                                     "maxclass": "newobj",
-                                    "text": "+~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1240, 632, 66, 22 ]
+                                    "patching_rect": [ 1240.0, 632.0, 66.0, 22.0 ],
+                                    "text": "+~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-120",
                                     "maxclass": "newobj",
-                                    "text": "cycle~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1240, 672, 66, 22 ]
+                                    "patching_rect": [ 1240.0, 672.0, 66.0, 22.0 ],
+                                    "text": "cycle~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-121",
                                     "maxclass": "message",
-                                    "text": "$1 2 0. $2",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1548, 516, 96, 22 ]
+                                    "patching_rect": [ 1548.0, 516.0, 96.0, 22.0 ],
+                                    "text": "$1 2 0. $2"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-122",
                                     "maxclass": "newobj",
-                                    "text": "line~",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 1548, 555, 76, 22 ]
+                                    "patching_rect": [ 1548.0, 555.0, 76.0, 22.0 ],
+                                    "text": "line~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-123",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1240, 711, 60, 22 ]
+                                    "patching_rect": [ 1240.0, 711.0, 60.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-124",
                                     "maxclass": "newobj",
-                                    "text": "*~ 0.46",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1240, 751, 62, 22 ]
+                                    "patching_rect": [ 1240.0, 751.0, 62.0, 22.0 ],
+                                    "text": "*~ 0.46"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-125",
                                     "maxclass": "newobj",
-                                    "text": "+~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1240, 791, 65, 22 ]
+                                    "patching_rect": [ 1240.0, 791.0, 65.0, 22.0 ],
+                                    "text": "+~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-126",
                                     "maxclass": "comment",
-                                    "text": "Stereo splice return",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 1705, 281, 265, 22 ]
+                                    "patching_rect": [ 1705.0, 281.0, 265.0, 20.0 ],
+                                    "text": "Stereo splice return"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-127",
                                     "maxclass": "newobj",
-                                    "text": "route left right grain window silence",
-                                    "numinlets": 1,
+                                    "numinlets": 6,
                                     "numoutlets": 6,
                                     "outlettype": [ "", "", "", "", "", "" ],
-                                    "patching_rect": [ 1705, 338, 462, 22 ]
+                                    "patching_rect": [ 1705.0, 338.0, 462.0, 22.0 ],
+                                    "text": "route left right grain window silence"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-128",
                                     "maxclass": "newobj",
-                                    "text": "tapout~ 125 250",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "signal" ],
-                                    "patching_rect": [ 1705, 495, 180, 22 ]
+                                    "patching_rect": [ 1705.0, 495.0, 180.0, 22.0 ],
+                                    "text": "tapout~ 125 250"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-129",
                                     "maxclass": "message",
-                                    "text": "$1, $2 $3",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1705, 389, 93, 22 ]
+                                    "patching_rect": [ 1705.0, 389.0, 93.0, 22.0 ],
+                                    "text": "$1, $2 $3"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-130",
                                     "maxclass": "newobj",
-                                    "text": "line~ 125",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 1705, 433, 76, 22 ]
+                                    "patching_rect": [ 1705.0, 433.0, 76.0, 22.0 ],
+                                    "text": "line~ 125"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-131",
                                     "maxclass": "message",
-                                    "text": "$1, $2 $3",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1821, 389, 93, 22 ]
+                                    "patching_rect": [ 1821.0, 389.0, 93.0, 22.0 ],
+                                    "text": "$1, $2 $3"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-132",
                                     "maxclass": "newobj",
-                                    "text": "line~ 125",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 1821, 433, 76, 22 ]
+                                    "patching_rect": [ 1821.0, 433.0, 76.0, 22.0 ],
+                                    "text": "line~ 125"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-133",
                                     "maxclass": "newobj",
-                                    "text": "unpack f i",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "float", "int" ],
-                                    "patching_rect": [ 1940, 389, 93, 22 ]
+                                    "patching_rect": [ 1940.0, 389.0, 93.0, 22.0 ],
+                                    "text": "unpack f i"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-134",
                                     "maxclass": "message",
-                                    "text": "1. 3 1. $1 0. 3",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 2060, 389, 119, 22 ]
+                                    "patching_rect": [ 2060.0, 389.0, 119.0, 22.0 ],
+                                    "text": "1. 3 1. $1 0. 3"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-135",
                                     "maxclass": "newobj",
-                                    "text": "line~",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 2060, 433, 76, 22 ]
+                                    "patching_rect": [ 2060.0, 433.0, 76.0, 22.0 ],
+                                    "text": "line~"
                                 }
                             },
                             {
@@ -1728,528 +1739,509 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "patching_rect": [ 2201, 433, 70, 22 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 893, 327, 76, 21 ],
-                                    "varname": "drumSequencerSplicemixReadout",
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 2201.0, 433.0, 70.0, 15.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 893.0, 327.0, 76.0, 15.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Splice mix Readout",
+                                            "parameter_invisible": 2,
+                                            "parameter_longname": "Fracture Splice mix Readout",
+                                            "parameter_mmax": 1.0,
+                                            "parameter_modmode": 0,
                                             "parameter_shortname": "Splice mix Readout",
                                             "parameter_type": 0,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
-                                            "parameter_invisible": 2,
                                             "parameter_unitstyle": 1
                                         }
-                                    }
+                                    },
+                                    "varname": "drumSequencerSplicemixReadout"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-137",
                                     "maxclass": "newobj",
-                                    "text": "loadmess 0.52",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 2201, 389, 104, 22 ]
+                                    "patching_rect": [ 2201.0, 389.0, 104.0, 22.0 ],
+                                    "text": "loadmess 0.52"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-138",
                                     "maxclass": "newobj",
-                                    "text": "pack 0. 15",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 2201, 476, 89, 22 ]
+                                    "patching_rect": [ 2201.0, 476.0, 89.0, 22.0 ],
+                                    "text": "pack 0. 15"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-139",
                                     "maxclass": "newobj",
-                                    "text": "line~",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 2201, 518, 76, 22 ]
+                                    "patching_rect": [ 2201.0, 518.0, 76.0, 22.0 ],
+                                    "text": "line~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-140",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 2060, 558, 64, 22 ]
+                                    "patching_rect": [ 2060.0, 558.0, 64.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-141",
                                     "maxclass": "newobj",
-                                    "text": "degrade~ 0.33 8",
                                     "numinlets": 3,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1705, 565, 123, 22 ]
+                                    "patching_rect": [ 1705.0, 565.0, 123.0, 22.0 ],
+                                    "text": "degrade~ 0.33 8"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-142",
                                     "maxclass": "newobj",
-                                    "text": "svf~ 30 0.3",
                                     "numinlets": 3,
                                     "numoutlets": 4,
                                     "outlettype": [ "signal", "signal", "signal", "signal" ],
-                                    "patching_rect": [ 1705, 609, 96, 22 ]
+                                    "patching_rect": [ 1705.0, 609.0, 96.0, 22.0 ],
+                                    "text": "svf~ 30 0.3"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-143",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1705, 659, 66, 22 ]
+                                    "patching_rect": [ 1705.0, 659.0, 66.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-144",
                                     "maxclass": "newobj",
-                                    "text": "+~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1705, 705, 66, 22 ]
+                                    "patching_rect": [ 1705.0, 705.0, 66.0, 22.0 ],
+                                    "text": "+~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-145",
                                     "maxclass": "newobj",
-                                    "text": "clip~ -0.92 0.92",
                                     "numinlets": 3,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1705, 770, 120, 22 ]
+                                    "patching_rect": [ 1705.0, 770.0, 120.0, 22.0 ],
+                                    "text": "clip~ -0.92 0.92"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-146",
                                     "maxclass": "newobj",
-                                    "text": "degrade~ 0.33 8",
                                     "numinlets": 3,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1870, 565, 123, 22 ]
+                                    "patching_rect": [ 1870.0, 565.0, 123.0, 22.0 ],
+                                    "text": "degrade~ 0.33 8"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-147",
                                     "maxclass": "newobj",
-                                    "text": "svf~ 30 0.3",
                                     "numinlets": 3,
                                     "numoutlets": 4,
                                     "outlettype": [ "signal", "signal", "signal", "signal" ],
-                                    "patching_rect": [ 1870, 609, 96, 22 ]
+                                    "patching_rect": [ 1870.0, 609.0, 96.0, 22.0 ],
+                                    "text": "svf~ 30 0.3"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-148",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1870, 659, 66, 22 ]
+                                    "patching_rect": [ 1870.0, 659.0, 66.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-149",
                                     "maxclass": "newobj",
-                                    "text": "+~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1870, 705, 66, 22 ]
+                                    "patching_rect": [ 1870.0, 705.0, 66.0, 22.0 ],
+                                    "text": "+~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-150",
                                     "maxclass": "newobj",
-                                    "text": "clip~ -0.92 0.92",
                                     "numinlets": 3,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1870, 770, 120, 22 ]
+                                    "patching_rect": [ 1870.0, 770.0, 120.0, 22.0 ],
+                                    "text": "clip~ -0.92 0.92"
                                 }
                             },
                             {
                                 "box": {
+                                    "border": 0,
+                                    "filename": "step-display.js",
+                                    "hint": "Split cells show rapid hits within one step.",
                                     "id": "obj-151",
                                     "maxclass": "jsui",
                                     "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 945, 996, 678, 244 ],
-                                    "filename": "step-display.js",
-                                    "border": 0,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 945.0, 996.0, 678.0, 244.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 320, 46, 678, 244 ],
-                                    "hint": "Split cells show rapid hits within one step."
+                                    "presentation_rect": [ 320.0, 46.0, 678.0, 244.0 ]
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-152",
                                     "maxclass": "message",
-                                    "text": "hit 0",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 945, 940, 65, 22 ]
+                                    "patching_rect": [ 945.0, 940.0, 65.0, 22.0 ],
+                                    "text": "hit 0"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-153",
                                     "maxclass": "message",
-                                    "text": "hit 1",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1028, 940, 65, 22 ]
+                                    "patching_rect": [ 1028.0, 940.0, 65.0, 22.0 ],
+                                    "text": "hit 1"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-154",
                                     "maxclass": "message",
-                                    "text": "hit 2",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1111, 940, 65, 22 ]
+                                    "patching_rect": [ 1111.0, 940.0, 65.0, 22.0 ],
+                                    "text": "hit 2"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-155",
                                     "maxclass": "message",
-                                    "text": "hit 3",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1194, 940, 65, 22 ]
+                                    "patching_rect": [ 1194.0, 940.0, 65.0, 22.0 ],
+                                    "text": "hit 3"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-156",
                                     "maxclass": "newobj",
-                                    "text": "t i i",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "int", "int" ],
-                                    "patching_rect": [ 64, 954, 58, 22 ]
+                                    "patching_rect": [ 64.0, 954.0, 58.0, 22.0 ],
+                                    "text": "t i i"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-157",
                                     "maxclass": "newobj",
-                                    "text": "prepend step",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 146, 954, 112, 22 ]
+                                    "patching_rect": [ 146.0, 954.0, 112.0, 22.0 ],
+                                    "text": "prepend step"
                                 }
                             },
                             {
                                 "box": {
+                                    "fontface": 1,
                                     "id": "obj-158",
                                     "maxclass": "comment",
-                                    "text": "Drum Sequencer",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 25, 276, 48 ],
+                                    "patching_rect": [ 2320.0, 25.0, 276.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 22, 15, 105, 22 ],
-                                    "justification": 0,
-                                    "fontface": 1
+                                    "presentation_rect": [ 22.0, 15.0, 105.0, 20.0 ],
+                                    "text": "Drum Sequencer"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-159",
                                     "maxclass": "comment",
-                                    "text": "Polymetric drum synth",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 77, 320, 26 ],
+                                    "patching_rect": [ 2320.0, 77.0, 320.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 130, 15, 185, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 130.0, 15.0, 185.0, 20.0 ],
+                                    "text": "Polymetric drum synth"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-160",
                                     "maxclass": "comment",
-                                    "text": "Run",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 124, 96, 25 ],
-                                    "justification": 0
+                                    "patching_rect": [ 2320.0, 124.0, 96.0, 20.0 ],
+                                    "text": "Run"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-161",
                                     "maxclass": "comment",
-                                    "text": "BPM",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 171, 96, 25 ],
+                                    "patching_rect": [ 2320.0, 171.0, 96.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 22, 114, 66, 22 ],
-                                    "justification": 1
+                                    "presentation_rect": [ 22.0, 114.0, 66.0, 20.0 ],
+                                    "text": "BPM"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-162",
                                     "maxclass": "comment",
-                                    "text": "Mutate",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 218, 96, 25 ],
-                                    "justification": 0
+                                    "patching_rect": [ 2320.0, 218.0, 96.0, 20.0 ],
+                                    "text": "Mutate"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-163",
                                     "maxclass": "comment",
-                                    "text": "Audio",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 265, 77, 25 ],
+                                    "patching_rect": [ 2320.0, 265.0, 77.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 921, 15, 48, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 921.0, 15.0, 48.0, 20.0 ],
+                                    "text": "Audio"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-164",
                                     "maxclass": "comment",
-                                    "text": "Kick",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 312, 118, 25 ],
+                                    "patching_rect": [ 2320.0, 312.0, 118.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 194, 77, 54, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 194.0, 77.0, 54.0, 20.0 ],
+                                    "text": "Kick"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-165",
                                     "maxclass": "comment",
-                                    "text": "Snare",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 359, 118, 25 ],
+                                    "patching_rect": [ 2320.0, 359.0, 118.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 194, 113, 54, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 194.0, 113.0, 54.0, 20.0 ],
+                                    "text": "Snare"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-166",
                                     "maxclass": "comment",
-                                    "text": "Hat",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 406, 118, 25 ],
+                                    "patching_rect": [ 2320.0, 406.0, 118.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 194, 149, 54, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 194.0, 149.0, 54.0, 20.0 ],
+                                    "text": "Hat"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-167",
                                     "maxclass": "comment",
-                                    "text": "Metal",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 453, 118, 25 ],
+                                    "patching_rect": [ 2320.0, 453.0, 118.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 194, 185, 54, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 194.0, 185.0, 54.0, 20.0 ],
+                                    "text": "Metal"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-168",
                                     "maxclass": "comment",
-                                    "text": "FM",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 500, 118, 25 ],
+                                    "patching_rect": [ 2320.0, 500.0, 118.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 194, 221, 54, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 194.0, 221.0, 54.0, 20.0 ],
+                                    "text": "FM"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-169",
                                     "maxclass": "comment",
-                                    "text": "Splice",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 547, 118, 25 ],
+                                    "patching_rect": [ 2320.0, 547.0, 118.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 194, 257, 54, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 194.0, 257.0, 54.0, 20.0 ],
+                                    "text": "Splice"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-170",
                                     "maxclass": "comment",
-                                    "text": "Chaos %",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 594, 100, 25 ],
+                                    "patching_rect": [ 2320.0, 594.0, 100.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 22, 286, 66, 22 ],
-                                    "justification": 1
+                                    "presentation_rect": [ 22.0, 286.0, 66.0, 20.0 ],
+                                    "text": "Chaos %"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-171",
                                     "maxclass": "comment",
-                                    "text": "Seed",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 641, 99, 25 ],
+                                    "patching_rect": [ 2320.0, 641.0, 99.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 22, 200, 66, 22 ],
-                                    "justification": 1
+                                    "presentation_rect": [ 22.0, 200.0, 66.0, 20.0 ],
+                                    "text": "Seed"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-172",
                                     "maxclass": "comment",
-                                    "text": "Lock 4 bars",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 688, 96, 25 ],
-                                    "justification": 0
+                                    "patching_rect": [ 2320.0, 688.0, 96.0, 20.0 ],
+                                    "text": "Lock 4 bars"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-173",
                                     "maxclass": "comment",
-                                    "text": "Rupture",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 735, 118, 25 ],
+                                    "patching_rect": [ 2320.0, 735.0, 118.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 408, 317, 63, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 408.0, 317.0, 63.0, 20.0 ],
+                                    "text": "Rupture"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-174",
                                     "maxclass": "comment",
-                                    "text": "Drive",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 782, 93, 25 ],
+                                    "patching_rect": [ 2320.0, 782.0, 93.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 556, 303, 91, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 556.0, 303.0, 91.0, 20.0 ],
+                                    "text": "Drive"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-175",
                                     "maxclass": "comment",
-                                    "text": "Delay mix",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 829, 93, 25 ],
+                                    "patching_rect": [ 2320.0, 829.0, 93.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 724, 303, 91, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 724.0, 303.0, 91.0, 20.0 ],
+                                    "text": "Delay mix"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-176",
                                     "maxclass": "comment",
-                                    "text": "Splice mix",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 876, 103, 25 ],
+                                    "patching_rect": [ 2320.0, 876.0, 103.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 892, 303, 91, 22 ],
-                                    "justification": 0
+                                    "presentation_rect": [ 892.0, 303.0, 91.0, 20.0 ],
+                                    "text": "Splice mix"
                                 }
                             },
                             {
                                 "box": {
+                                    "fontface": 1,
+                                    "fontname": "Arial",
+                                    "fontsize": 15.0,
                                     "id": "obj-177",
                                     "maxclass": "comment",
-                                    "text": "Mutate off plays the original groove.   Lock repeats four bars.   Rupture pushes the next bar into a fill.",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 923, 931, 27 ],
-                                    "fontname": "Arial",
-                                    "fontsize": 15,
-                                    "fontface": 1,
-                                    "textcolor": [ 0.69, 0.74, 0.79, 1 ],
-                                    "justification": 0
+                                    "patching_rect": [ 2320.0, 923.0, 931.0, 24.0 ],
+                                    "text": "Mutate off plays the original groove.   Lock repeats four bars.   Rupture pushes the next bar into a fill.",
+                                    "textcolor": [ 0.69, 0.74, 0.79, 1.0 ]
                                 }
                             },
                             {
                                 "box": {
+                                    "fontface": 1,
+                                    "fontname": "Arial",
+                                    "fontsize": 14.0,
                                     "id": "obj-178",
                                     "maxclass": "comment",
-                                    "text": "Split cells show rapid hits within one step.",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 2320, 970, 750, 26 ],
-                                    "fontname": "Arial",
-                                    "fontsize": 14,
-                                    "fontface": 1,
-                                    "textcolor": [ 0.69, 0.74, 0.79, 1 ],
-                                    "justification": 0
+                                    "patching_rect": [ 2320.0, 970.0, 750.0, 23.0 ],
+                                    "text": "Split cells show rapid hits within one step.",
+                                    "textcolor": [ 0.69, 0.74, 0.79, 1.0 ]
                                 }
                             },
                             {
@@ -2259,38 +2251,38 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "varname": "drumSequencerTempo",
-                                    "showname": 0,
-                                    "shownumber": 0,
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 945.0, 1440.0, 60.0, 28.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 95.0, 113.0, 54.0, 28.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Tempo",
+                                            "parameter_initial": [ 142 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_invisible": 2,
+                                            "parameter_longname": "Fracture Tempo",
+                                            "parameter_mmax": 240.0,
+                                            "parameter_mmin": 45.0,
+                                            "parameter_modmode": 0,
                                             "parameter_shortname": "BPM",
                                             "parameter_type": 1,
-                                            "parameter_unitstyle": 0,
-                                            "parameter_invisible": 2,
-                                            "parameter_mmin": 45,
-                                            "parameter_mmax": 240,
-                                            "parameter_modmode": 0,
-                                            "parameter_initial": [ 142 ],
-                                            "parameter_initial_enable": 1
+                                            "parameter_unitstyle": 0
                                         }
                                     },
-                                    "patching_rect": [ 945, 1440, 60, 60 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 95, 113, 54, 54 ]
+                                    "showname": 0,
+                                    "shownumber": 0,
+                                    "varname": "drumSequencerTempo"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-185",
                                     "maxclass": "newobj",
-                                    "text": "prepend set",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 945, 1390, 85, 22 ]
+                                    "patching_rect": [ 945.0, 1390.0, 85.0, 22.0 ],
+                                    "text": "prepend set"
                                 }
                             },
                             {
@@ -2300,38 +2292,37 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "varname": "drumSequencerSeed",
-                                    "showname": 0,
-                                    "shownumber": 0,
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 1080.0, 1440.0, 60.0, 28.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 95.0, 199.0, 54.0, 28.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Seed",
+                                            "parameter_initial": [ 41 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_invisible": 2,
+                                            "parameter_longname": "Fracture Seed",
+                                            "parameter_mmax": 255.0,
+                                            "parameter_modmode": 0,
                                             "parameter_shortname": "Seed",
                                             "parameter_type": 1,
-                                            "parameter_unitstyle": 0,
-                                            "parameter_invisible": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 9999,
-                                            "parameter_modmode": 0,
-                                            "parameter_initial": [ 41 ],
-                                            "parameter_initial_enable": 1
+                                            "parameter_unitstyle": 0
                                         }
                                     },
-                                    "patching_rect": [ 1080, 1440, 60, 60 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 95, 199, 54, 54 ]
+                                    "showname": 0,
+                                    "shownumber": 0,
+                                    "varname": "drumSequencerSeed"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-187",
                                     "maxclass": "newobj",
-                                    "text": "prepend set",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1080, 1390, 85, 22 ]
+                                    "patching_rect": [ 1080.0, 1390.0, 85.0, 22.0 ],
+                                    "text": "prepend set"
                                 }
                             },
                             {
@@ -2341,38 +2332,37 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "varname": "drumSequencerChaos",
-                                    "showname": 0,
-                                    "shownumber": 0,
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 1215.0, 1440.0, 60.0, 28.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 95.0, 285.0, 54.0, 28.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Chaos",
+                                            "parameter_initial": [ 68 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_invisible": 2,
+                                            "parameter_longname": "Fracture Chaos",
+                                            "parameter_mmax": 100.0,
+                                            "parameter_modmode": 0,
                                             "parameter_shortname": "Chaos %",
                                             "parameter_type": 1,
-                                            "parameter_unitstyle": 0,
-                                            "parameter_invisible": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 100,
-                                            "parameter_modmode": 0,
-                                            "parameter_initial": [ 68 ],
-                                            "parameter_initial_enable": 1
+                                            "parameter_unitstyle": 0
                                         }
                                     },
-                                    "patching_rect": [ 1215, 1440, 60, 60 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 95, 285, 54, 54 ]
+                                    "showname": 0,
+                                    "shownumber": 0,
+                                    "varname": "drumSequencerChaos"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-189",
                                     "maxclass": "newobj",
-                                    "text": "prepend set",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1215, 1390, 85, 22 ]
+                                    "patching_rect": [ 1215.0, 1390.0, 85.0, 22.0 ],
+                                    "text": "prepend set"
                                 }
                             },
                             {
@@ -2382,38 +2372,38 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "varname": "drumSequencerDrive",
-                                    "showname": 0,
-                                    "shownumber": 0,
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 1350.0, 1440.0, 60.0, 28.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 502.0, 305.0, 46.0, 28.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Drive",
+                                            "parameter_initial": [ 1.8 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_invisible": 2,
+                                            "parameter_longname": "Fracture Drive",
+                                            "parameter_mmax": 6.0,
+                                            "parameter_mmin": 1.0,
+                                            "parameter_modmode": 0,
                                             "parameter_shortname": "Drive",
                                             "parameter_type": 0,
-                                            "parameter_unitstyle": 1,
-                                            "parameter_invisible": 2,
-                                            "parameter_mmin": 1,
-                                            "parameter_mmax": 6,
-                                            "parameter_modmode": 0,
-                                            "parameter_initial": [ 1.8 ],
-                                            "parameter_initial_enable": 1
+                                            "parameter_unitstyle": 1
                                         }
                                     },
-                                    "patching_rect": [ 1350, 1440, 60, 60 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 502, 305, 46, 46 ]
+                                    "showname": 0,
+                                    "shownumber": 0,
+                                    "varname": "drumSequencerDrive"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-191",
                                     "maxclass": "newobj",
-                                    "text": "prepend set",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1350, 1390, 85, 22 ]
+                                    "patching_rect": [ 1350.0, 1390.0, 85.0, 22.0 ],
+                                    "text": "prepend set"
                                 }
                             },
                             {
@@ -2423,38 +2413,37 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "varname": "drumSequencerDelay",
-                                    "showname": 0,
-                                    "shownumber": 0,
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 1485.0, 1440.0, 60.0, 28.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 670.0, 305.0, 46.0, 28.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Delay",
-                                            "parameter_shortname": "Delay mix",
-                                            "parameter_type": 0,
-                                            "parameter_unitstyle": 1,
+                                            "parameter_initial": [ 0.18 ],
+                                            "parameter_initial_enable": 1,
                                             "parameter_invisible": 2,
-                                            "parameter_mmin": 0,
+                                            "parameter_longname": "Fracture Delay",
                                             "parameter_mmax": 0.6,
                                             "parameter_modmode": 0,
-                                            "parameter_initial": [ 0.18 ],
-                                            "parameter_initial_enable": 1
+                                            "parameter_shortname": "Delay mix",
+                                            "parameter_type": 0,
+                                            "parameter_unitstyle": 1
                                         }
                                     },
-                                    "patching_rect": [ 1485, 1440, 60, 60 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 670, 305, 46, 46 ]
+                                    "showname": 0,
+                                    "shownumber": 0,
+                                    "varname": "drumSequencerDelay"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-193",
                                     "maxclass": "newobj",
-                                    "text": "prepend set",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1485, 1390, 85, 22 ]
+                                    "patching_rect": [ 1485.0, 1390.0, 85.0, 22.0 ],
+                                    "text": "prepend set"
                                 }
                             },
                             {
@@ -2464,38 +2453,37 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
-                                    "varname": "drumSequencerSplice",
-                                    "showname": 0,
-                                    "shownumber": 0,
                                     "parameter_enable": 1,
+                                    "patching_rect": [ 1620.0, 1440.0, 60.0, 28.0 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 838.0, 305.0, 46.0, 28.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer Splice",
+                                            "parameter_initial": [ 0.52 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_invisible": 2,
+                                            "parameter_longname": "Fracture Splice",
+                                            "parameter_mmax": 1.0,
+                                            "parameter_modmode": 0,
                                             "parameter_shortname": "Splice mix",
                                             "parameter_type": 0,
-                                            "parameter_unitstyle": 1,
-                                            "parameter_invisible": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
-                                            "parameter_modmode": 0,
-                                            "parameter_initial": [ 0.52 ],
-                                            "parameter_initial_enable": 1
+                                            "parameter_unitstyle": 1
                                         }
                                     },
-                                    "patching_rect": [ 1620, 1440, 60, 60 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 838, 305, 46, 46 ]
+                                    "showname": 0,
+                                    "shownumber": 0,
+                                    "varname": "drumSequencerSplice"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-195",
                                     "maxclass": "newobj",
-                                    "text": "prepend set",
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 1620, 1390, 85, 22 ]
+                                    "patching_rect": [ 1620.0, 1390.0, 85.0, 22.0 ],
+                                    "text": "prepend set"
                                 }
                             },
                             {
@@ -2504,9 +2492,9 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 1840, 1414, 96, 22 ],
+                                    "patching_rect": [ 1840.0, 1414.0, 96.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 172, 46, 68, 22 ],
+                                    "presentation_rect": [ 172.0, 46.0, 68.0, 20.0 ],
                                     "text": "Lane"
                                 }
                             },
@@ -2514,2175 +2502,2215 @@
                                 "box": {
                                     "id": "obj-200",
                                     "maxclass": "comment",
-                                    "text": "Mute",
-                                    "justification": 1,
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 850, 1600, 48, 22 ],
+                                    "patching_rect": [ 850.0, 1600.0, 48.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 247, 46, 36, 22 ]
+                                    "presentation_rect": [ 247.0, 46.0, 36.0, 20.0 ],
+                                    "text": "Mute"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-201",
                                     "maxclass": "comment",
-                                    "text": "Solo",
-                                    "justification": 1,
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 908, 1600, 48, 22 ],
+                                    "patching_rect": [ 908.0, 1600.0, 48.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 283, 46, 36, 22 ]
+                                    "presentation_rect": [ 283.0, 46.0, 36.0, 20.0 ],
+                                    "text": "Solo"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-202",
                                     "maxclass": "comment",
-                                    "text": "Kick",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 975, 1600, 90, 22 ]
+                                    "patching_rect": [ 975.0, 1600.0, 90.0, 20.0 ],
+                                    "text": "Kick"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Mute Kick",
                                     "id": "obj-203",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "M",
-                                    "texton": "M",
-                                    "varname": "drumSequencerMuteKick",
-                                    "hint": "Mute Kick",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 975, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 975.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 251, 77, 28, 22 ],
+                                    "presentation_rect": [ 251.0, 77.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer MuteKick",
-                                            "parameter_shortname": "MuteKick",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture MuteKick",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "MuteKick",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "M",
+                                    "texton": "M",
+                                    "varname": "drumSequencerMuteKick"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Solo Kick",
                                     "id": "obj-204",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "S",
-                                    "texton": "S",
-                                    "varname": "drumSequencerSoloKick",
-                                    "hint": "Solo Kick",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1023, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1023.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 287, 77, 28, 22 ],
+                                    "presentation_rect": [ 287.0, 77.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer SoloKick",
-                                            "parameter_shortname": "SoloKick",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture SoloKick",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "SoloKick",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "S",
+                                    "texton": "S",
+                                    "varname": "drumSequencerSoloKick"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-205",
                                     "maxclass": "comment",
-                                    "text": "Snare",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 1113, 1600, 90, 22 ]
+                                    "patching_rect": [ 1113.0, 1600.0, 90.0, 20.0 ],
+                                    "text": "Snare"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Mute Snare",
                                     "id": "obj-206",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "M",
-                                    "texton": "M",
-                                    "varname": "drumSequencerMuteSnare",
-                                    "hint": "Mute Snare",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1113, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1113.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 251, 113, 28, 22 ],
+                                    "presentation_rect": [ 251.0, 113.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer MuteSnare",
-                                            "parameter_shortname": "MuteSnare",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture MuteSnare",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "MuteSnare",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "M",
+                                    "texton": "M",
+                                    "varname": "drumSequencerMuteSnare"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Solo Snare",
                                     "id": "obj-207",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "S",
-                                    "texton": "S",
-                                    "varname": "drumSequencerSoloSnare",
-                                    "hint": "Solo Snare",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1161, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1161.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 287, 113, 28, 22 ],
+                                    "presentation_rect": [ 287.0, 113.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer SoloSnare",
-                                            "parameter_shortname": "SoloSnare",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture SoloSnare",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "SoloSnare",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "S",
+                                    "texton": "S",
+                                    "varname": "drumSequencerSoloSnare"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-208",
                                     "maxclass": "comment",
-                                    "text": "Hat",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 1251, 1600, 90, 22 ]
+                                    "patching_rect": [ 1251.0, 1600.0, 90.0, 20.0 ],
+                                    "text": "Hat"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Mute Hat",
                                     "id": "obj-209",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "M",
-                                    "texton": "M",
-                                    "varname": "drumSequencerMuteHat",
-                                    "hint": "Mute Hat",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1251, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1251.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 251, 149, 28, 22 ],
+                                    "presentation_rect": [ 251.0, 149.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer MuteHat",
-                                            "parameter_shortname": "MuteHat",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture MuteHat",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "MuteHat",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "M",
+                                    "texton": "M",
+                                    "varname": "drumSequencerMuteHat"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Solo Hat",
                                     "id": "obj-210",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "S",
-                                    "texton": "S",
-                                    "varname": "drumSequencerSoloHat",
-                                    "hint": "Solo Hat",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1299, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1299.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 287, 149, 28, 22 ],
+                                    "presentation_rect": [ 287.0, 149.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer SoloHat",
-                                            "parameter_shortname": "SoloHat",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture SoloHat",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "SoloHat",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "S",
+                                    "texton": "S",
+                                    "varname": "drumSequencerSoloHat"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-211",
                                     "maxclass": "comment",
-                                    "text": "Metal",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 1389, 1600, 90, 22 ]
+                                    "patching_rect": [ 1389.0, 1600.0, 90.0, 20.0 ],
+                                    "text": "Metal"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Mute Metal",
                                     "id": "obj-212",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "M",
-                                    "texton": "M",
-                                    "varname": "drumSequencerMuteMetal",
-                                    "hint": "Mute Metal",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1389, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1389.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 251, 185, 28, 22 ],
+                                    "presentation_rect": [ 251.0, 185.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer MuteMetal",
-                                            "parameter_shortname": "MuteMetal",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture MuteMetal",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "MuteMetal",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "M",
+                                    "texton": "M",
+                                    "varname": "drumSequencerMuteMetal"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Solo Metal",
                                     "id": "obj-213",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "S",
-                                    "texton": "S",
-                                    "varname": "drumSequencerSoloMetal",
-                                    "hint": "Solo Metal",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1437, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1437.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 287, 185, 28, 22 ],
+                                    "presentation_rect": [ 287.0, 185.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer SoloMetal",
-                                            "parameter_shortname": "SoloMetal",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture SoloMetal",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "SoloMetal",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "S",
+                                    "texton": "S",
+                                    "varname": "drumSequencerSoloMetal"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-214",
                                     "maxclass": "comment",
-                                    "text": "FM",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 1527, 1600, 90, 22 ]
+                                    "patching_rect": [ 1527.0, 1600.0, 90.0, 20.0 ],
+                                    "text": "FM"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Mute FM",
                                     "id": "obj-215",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "M",
-                                    "texton": "M",
-                                    "varname": "drumSequencerMuteFM",
-                                    "hint": "Mute FM",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1527, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1527.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 251, 221, 28, 22 ],
+                                    "presentation_rect": [ 251.0, 221.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer MuteFM",
-                                            "parameter_shortname": "MuteFM",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture MuteFM",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "MuteFM",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "M",
+                                    "texton": "M",
+                                    "varname": "drumSequencerMuteFM"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Solo FM",
                                     "id": "obj-216",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "S",
-                                    "texton": "S",
-                                    "varname": "drumSequencerSoloFM",
-                                    "hint": "Solo FM",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1575, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1575.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 287, 221, 28, 22 ],
+                                    "presentation_rect": [ 287.0, 221.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer SoloFM",
-                                            "parameter_shortname": "SoloFM",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture SoloFM",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "SoloFM",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "S",
+                                    "texton": "S",
+                                    "varname": "drumSequencerSoloFM"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-217",
                                     "maxclass": "comment",
-                                    "text": "Splice",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 1665, 1600, 90, 22 ]
+                                    "patching_rect": [ 1665.0, 1600.0, 90.0, 20.0 ],
+                                    "text": "Splice"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Mute Splice",
                                     "id": "obj-218",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "M",
-                                    "texton": "M",
-                                    "varname": "drumSequencerMuteSplice",
-                                    "hint": "Mute Splice",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1665, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1665.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 251, 257, 28, 22 ],
+                                    "presentation_rect": [ 251.0, 257.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer MuteSplice",
-                                            "parameter_shortname": "MuteSplice",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture MuteSplice",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "MuteSplice",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "M",
+                                    "texton": "M",
+                                    "varname": "drumSequencerMuteSplice"
                                 }
                             },
                             {
                                 "box": {
+                                    "hint": "Solo the processed Splice return.",
                                     "id": "obj-219",
                                     "maxclass": "live.text",
-                                    "mode": 1,
-                                    "outputmode": 0,
-                                    "parameter_enable": 1,
-                                    "text": "S",
-                                    "texton": "S",
-                                    "varname": "drumSequencerSoloSplice",
-                                    "hint": "Solo the processed Splice return.",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1713, 1632, 35, 22 ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1713.0, 1632.0, 35.0, 22.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 287, 257, 28, 22 ],
+                                    "presentation_rect": [ 287.0, 257.0, 28.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_longname": "Drum Sequencer SoloSplice",
-                                            "parameter_shortname": "SoloSplice",
-                                            "parameter_type": 2,
-                                            "parameter_mmin": 0,
-                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "val1", "val2" ],
                                             "parameter_invisible": 2,
-                                            "parameter_enum": [ "off", "on" ]
+                                            "parameter_longname": "Fracture SoloSplice",
+                                            "parameter_mmax": 1,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "SoloSplice",
+                                            "parameter_type": 2
                                         }
-                                    }
+                                    },
+                                    "text": "S",
+                                    "texton": "S",
+                                    "varname": "drumSequencerSoloSplice"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-220",
                                     "maxclass": "newobj",
-                                    "text": "pak 0 0 0 0 0 0 0 0 0 0 0 0",
                                     "numinlets": 12,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 975, 1685, 740, 22 ]
+                                    "patching_rect": [ 975.0, 1685.0, 740.0, 22.0 ],
+                                    "text": "pak 0 0 0 0 0 0 0 0 0 0 0 0"
                                 }
                             },
                             {
                                 "box": {
+                                    "filename": "drum-mix.js",
                                     "id": "obj-221",
                                     "maxclass": "newobj",
-                                    "text": "v8 drum-mix.js",
                                     "numinlets": 1,
                                     "numoutlets": 8,
                                     "outlettype": [ "", "", "", "", "", "", "", "" ],
-                                    "patching_rect": [ 975, 1730, 832, 22 ]
+                                    "patching_rect": [ 975.0, 1730.0, 832.0, 22.0 ],
+                                    "saved_object_attributes": {
+                                        "embed": 0,
+                                        "parameter_enable": 0
+                                    },
+                                    "text": "v8 drum-mix.js",
+                                    "textfile": {
+                                        "filename": "drum-mix.js",
+                                        "flags": 0,
+                                        "embed": 0,
+                                        "autowatch": 1
+                                    }
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-222",
                                     "maxclass": "newobj",
-                                    "text": "line~ 1.",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 975, 1780, 74, 22 ]
+                                    "patching_rect": [ 975.0, 1780.0, 74.0, 22.0 ],
+                                    "text": "line~ 1."
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-223",
                                     "maxclass": "newobj",
-                                    "text": "line~ 1.",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 1110, 1780, 74, 22 ]
+                                    "patching_rect": [ 1110.0, 1780.0, 74.0, 22.0 ],
+                                    "text": "line~ 1."
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-224",
                                     "maxclass": "newobj",
-                                    "text": "line~ 1.",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 1245, 1780, 74, 22 ]
+                                    "patching_rect": [ 1245.0, 1780.0, 74.0, 22.0 ],
+                                    "text": "line~ 1."
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-225",
                                     "maxclass": "newobj",
-                                    "text": "line~ 1.",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 1380, 1780, 74, 22 ]
+                                    "patching_rect": [ 1380.0, 1780.0, 74.0, 22.0 ],
+                                    "text": "line~ 1."
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-226",
                                     "maxclass": "newobj",
-                                    "text": "line~ 1.",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 1515, 1780, 74, 22 ]
+                                    "patching_rect": [ 1515.0, 1780.0, 74.0, 22.0 ],
+                                    "text": "line~ 1."
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-227",
                                     "maxclass": "newobj",
-                                    "text": "line~ 1.",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 1650, 1780, 74, 22 ]
+                                    "patching_rect": [ 1650.0, 1780.0, 74.0, 22.0 ],
+                                    "text": "line~ 1."
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-228",
                                     "maxclass": "newobj",
-                                    "text": "line~ 1.",
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "bang" ],
-                                    "patching_rect": [ 1785, 1780, 74, 22 ]
+                                    "patching_rect": [ 1785.0, 1780.0, 74.0, 22.0 ],
+                                    "text": "line~ 1."
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-229",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 975, 1830, 50, 22 ]
+                                    "patching_rect": [ 975.0, 1830.0, 50.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-230",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1110, 1830, 50, 22 ]
+                                    "patching_rect": [ 1110.0, 1830.0, 50.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-231",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1245, 1830, 50, 22 ]
+                                    "patching_rect": [ 1245.0, 1830.0, 50.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-232",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1380, 1830, 50, 22 ]
+                                    "patching_rect": [ 1380.0, 1830.0, 50.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-233",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1515, 1830, 50, 22 ]
+                                    "patching_rect": [ 1515.0, 1830.0, 50.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-234",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1650, 1830, 50, 22 ]
+                                    "patching_rect": [ 1650.0, 1830.0, 50.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-235",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1785, 1830, 50, 22 ]
+                                    "patching_rect": [ 1785.0, 1830.0, 50.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-236",
                                     "maxclass": "newobj",
-                                    "text": "*~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 1860, 1830, 50, 22 ]
+                                    "patching_rect": [ 1860.0, 1830.0, 50.0, 22.0 ],
+                                    "text": "*~"
                                 }
                             }
                         ],
                         "lines": [
                             {
                                 "patchline": {
-                                    "source": [ "obj-2", 0 ],
-                                    "destination": [ "obj-3", 0 ]
+                                    "destination": [ "obj-11", 1 ],
+                                    "order": 0,
+                                    "source": [ "obj-10", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-3", 0 ],
-                                    "destination": [ "obj-4", 0 ]
+                                    "destination": [ "obj-11", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-10", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-4", 0 ],
-                                    "destination": [ "obj-5", 0 ]
+                                    "destination": [ "obj-101", 0 ],
+                                    "source": [ "obj-100", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-4", 0 ],
-                                    "destination": [ "obj-5", 1 ]
+                                    "destination": [ "obj-87", 0 ],
+                                    "source": [ "obj-101", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-5", 0 ],
-                                    "destination": [ "obj-6", 1 ]
+                                    "destination": [ "obj-87", 0 ],
+                                    "source": [ "obj-102", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-8", 0 ],
-                                    "destination": [ "obj-9", 0 ]
+                                    "destination": [ "obj-87", 0 ],
+                                    "source": [ "obj-103", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-9", 0 ],
-                                    "destination": [ "obj-10", 0 ]
+                                    "destination": [ "obj-105", 0 ],
+                                    "source": [ "obj-104", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-10", 0 ],
-                                    "destination": [ "obj-11", 0 ]
+                                    "destination": [ "obj-107", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-104", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-10", 0 ],
-                                    "destination": [ "obj-11", 1 ]
+                                    "destination": [ "obj-43", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-104", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-11", 0 ],
-                                    "destination": [ "obj-12", 1 ]
+                                    "destination": [ "obj-87", 0 ],
+                                    "source": [ "obj-105", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-14", 0 ],
-                                    "destination": [ "obj-15", 0 ]
+                                    "destination": [ "obj-107", 1 ],
+                                    "source": [ "obj-106", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-15", 0 ],
-                                    "destination": [ "obj-16", 0 ]
+                                    "destination": [ "obj-87", 0 ],
+                                    "source": [ "obj-107", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-16", 0 ],
-                                    "destination": [ "obj-17", 0 ]
+                                    "destination": [ "obj-109", 0 ],
+                                    "source": [ "obj-108", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-16", 0 ],
-                                    "destination": [ "obj-17", 1 ]
+                                    "destination": [ "obj-44", 0 ],
+                                    "source": [ "obj-109", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-17", 0 ],
-                                    "destination": [ "obj-18", 1 ]
+                                    "destination": [ "obj-12", 1 ],
+                                    "source": [ "obj-11", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-2", 0 ],
-                                    "destination": [ "obj-19", 0 ]
+                                    "destination": [ "obj-14", 0 ],
+                                    "source": [ "obj-110", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-19", 0 ],
-                                    "destination": [ "obj-20", 0 ]
+                                    "destination": [ "obj-2", 0 ],
+                                    "source": [ "obj-110", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-20", 0 ],
-                                    "destination": [ "obj-21", 0 ]
+                                    "destination": [ "obj-77", 0 ],
+                                    "source": [ "obj-110", 3 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-21", 0 ],
-                                    "destination": [ "obj-6", 0 ]
+                                    "destination": [ "obj-8", 0 ],
+                                    "source": [ "obj-110", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-22", 0 ],
-                                    "destination": [ "obj-23", 0 ]
+                                    "destination": [ "obj-112", 0 ],
+                                    "source": [ "obj-111", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-23", 2 ],
-                                    "destination": [ "obj-26", 0 ]
+                                    "destination": [ "obj-114", 0 ],
+                                    "source": [ "obj-111", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-24", 0 ],
-                                    "destination": [ "obj-25", 0 ]
+                                    "destination": [ "obj-116", 0 ],
+                                    "source": [ "obj-111", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-25", 0 ],
-                                    "destination": [ "obj-26", 1 ]
+                                    "destination": [ "obj-121", 0 ],
+                                    "source": [ "obj-111", 3 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-26", 0 ],
-                                    "destination": [ "obj-12", 0 ]
+                                    "destination": [ "obj-23", 1 ],
+                                    "source": [ "obj-112", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-27", 0 ],
-                                    "destination": [ "obj-28", 0 ]
+                                    "destination": [ "obj-24", 0 ],
+                                    "source": [ "obj-112", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-28", 1 ],
-                                    "destination": [ "obj-18", 0 ]
+                                    "destination": [ "obj-28", 1 ],
+                                    "source": [ "obj-112", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-6", 0 ],
-                                    "destination": [ "obj-29", 0 ]
+                                    "destination": [ "obj-80", 0 ],
+                                    "source": [ "obj-112", 3 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-12", 0 ],
-                                    "destination": [ "obj-30", 0 ]
+                                    "destination": [ "obj-81", 0 ],
+                                    "source": [ "obj-112", 4 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-18", 0 ],
-                                    "destination": [ "obj-31", 0 ]
+                                    "destination": [ "obj-115", 0 ],
+                                    "source": [ "obj-114", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-229", 0 ],
-                                    "destination": [ "obj-32", 0 ]
+                                    "destination": [ "obj-119", 1 ],
+                                    "source": [ "obj-114", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-230", 0 ],
-                                    "destination": [ "obj-32", 1 ]
+                                    "destination": [ "obj-118", 0 ],
+                                    "source": [ "obj-115", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-32", 0 ],
-                                    "destination": [ "obj-33", 0 ]
+                                    "destination": [ "obj-117", 0 ],
+                                    "source": [ "obj-116", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-231", 0 ],
-                                    "destination": [ "obj-33", 1 ]
+                                    "destination": [ "obj-118", 1 ],
+                                    "source": [ "obj-117", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-41", 0 ],
-                                    "destination": [ "obj-39", 0 ]
+                                    "destination": [ "obj-119", 0 ],
+                                    "source": [ "obj-118", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-39", 0 ],
-                                    "destination": [ "obj-42", 0 ]
+                                    "destination": [ "obj-120", 0 ],
+                                    "source": [ "obj-119", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-42", 0 ],
-                                    "destination": [ "obj-43", 1 ]
+                                    "destination": [ "obj-30", 0 ],
+                                    "source": [ "obj-12", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-46", 0 ],
-                                    "destination": [ "obj-2", 0 ]
+                                    "destination": [ "obj-123", 0 ],
+                                    "source": [ "obj-120", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-46", 1 ],
-                                    "destination": [ "obj-2", 0 ]
+                                    "destination": [ "obj-122", 0 ],
+                                    "source": [ "obj-121", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-46", 2 ],
-                                    "destination": [ "obj-2", 0 ]
+                                    "destination": [ "obj-123", 1 ],
+                                    "source": [ "obj-122", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-46", 3 ],
-                                    "destination": [ "obj-2", 0 ]
+                                    "destination": [ "obj-124", 0 ],
+                                    "source": [ "obj-123", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-46", 4 ],
-                                    "destination": [ "obj-2", 0 ]
+                                    "destination": [ "obj-233", 0 ],
+                                    "source": [ "obj-124", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-48", 0 ],
-                                    "destination": [ "obj-8", 0 ]
+                                    "destination": [ "obj-52", 0 ],
+                                    "source": [ "obj-125", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-48", 1 ],
-                                    "destination": [ "obj-8", 0 ]
+                                    "destination": [ "obj-129", 0 ],
+                                    "source": [ "obj-127", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-50", 0 ],
-                                    "destination": [ "obj-14", 0 ]
+                                    "destination": [ "obj-131", 0 ],
+                                    "source": [ "obj-127", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-50", 1 ],
-                                    "destination": [ "obj-14", 0 ]
+                                    "destination": [ "obj-133", 0 ],
+                                    "source": [ "obj-127", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-50", 2 ],
-                                    "destination": [ "obj-14", 0 ]
+                                    "destination": [ "obj-134", 0 ],
+                                    "source": [ "obj-127", 3 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-50", 3 ],
-                                    "destination": [ "obj-14", 0 ]
+                                    "destination": [ "obj-135", 0 ],
+                                    "source": [ "obj-127", 4 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-50", 4 ],
-                                    "destination": [ "obj-14", 0 ]
+                                    "destination": [ "obj-141", 0 ],
+                                    "source": [ "obj-128", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-50", 5 ],
-                                    "destination": [ "obj-14", 0 ]
+                                    "destination": [ "obj-146", 0 ],
+                                    "source": [ "obj-128", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-50", 6 ],
-                                    "destination": [ "obj-14", 0 ]
+                                    "destination": [ "obj-130", 0 ],
+                                    "source": [ "obj-129", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-50", 7 ],
-                                    "destination": [ "obj-14", 0 ]
+                                    "destination": [ "obj-128", 0 ],
+                                    "source": [ "obj-130", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-55", 0 ],
-                                    "destination": [ "obj-54", 0 ]
+                                    "destination": [ "obj-132", 0 ],
+                                    "source": [ "obj-131", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-54", 0 ],
-                                    "destination": [ "obj-52", 1 ]
+                                    "destination": [ "obj-128", 1 ],
+                                    "source": [ "obj-132", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-52", 0 ],
-                                    "destination": [ "obj-56", 0 ]
+                                    "destination": [ "obj-141", 2 ],
+                                    "order": 1,
+                                    "source": [ "obj-133", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-56", 0 ],
-                                    "destination": [ "obj-57", 0 ]
+                                    "destination": [ "obj-141", 1 ],
+                                    "order": 1,
+                                    "source": [ "obj-133", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-62", 0 ],
-                                    "destination": [ "obj-61", 0 ]
+                                    "destination": [ "obj-146", 2 ],
+                                    "order": 0,
+                                    "source": [ "obj-133", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-61", 0 ],
-                                    "destination": [ "obj-58", 1 ]
+                                    "destination": [ "obj-146", 1 ],
+                                    "order": 0,
+                                    "source": [ "obj-133", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-57", 0 ],
-                                    "destination": [ "obj-58", 0 ]
+                                    "destination": [ "obj-135", 0 ],
+                                    "source": [ "obj-134", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-57", 1 ],
-                                    "destination": [ "obj-59", 0 ]
+                                    "destination": [ "obj-140", 0 ],
+                                    "source": [ "obj-135", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-52", 0 ],
-                                    "destination": [ "obj-63", 0 ]
+                                    "destination": [ "obj-138", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-136", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-58", 0 ],
-                                    "destination": [ "obj-63", 1 ]
+                                    "destination": [ "obj-195", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-136", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-52", 0 ],
-                                    "destination": [ "obj-65", 0 ]
+                                    "destination": [ "obj-136", 0 ],
+                                    "source": [ "obj-137", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-59", 0 ],
-                                    "destination": [ "obj-65", 1 ]
+                                    "destination": [ "obj-139", 0 ],
+                                    "source": [ "obj-138", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-69", 0 ],
-                                    "destination": [ "obj-68", 0 ]
+                                    "destination": [ "obj-140", 1 ],
+                                    "source": [ "obj-139", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-68", 0 ],
-                                    "destination": [ "obj-72", 1 ]
+                                    "destination": [ "obj-15", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-14", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-70", 0 ],
-                                    "destination": [ "obj-71", 0 ]
+                                    "destination": [ "obj-154", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-14", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-70", 1 ],
-                                    "destination": [ "obj-71", 0 ]
+                                    "destination": [ "obj-234", 0 ],
+                                    "source": [ "obj-140", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-70", 2 ],
-                                    "destination": [ "obj-71", 0 ]
+                                    "destination": [ "obj-142", 0 ],
+                                    "source": [ "obj-141", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-70", 3 ],
-                                    "destination": [ "obj-71", 0 ]
+                                    "destination": [ "obj-143", 0 ],
+                                    "source": [ "obj-142", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-70", 4 ],
-                                    "destination": [ "obj-71", 0 ]
+                                    "destination": [ "obj-144", 1 ],
+                                    "source": [ "obj-143", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-71", 0 ],
-                                    "destination": [ "obj-72", 0 ]
+                                    "destination": [ "obj-64", 0 ],
+                                    "source": [ "obj-144", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-72", 0 ],
-                                    "destination": [ "obj-73", 0 ]
+                                    "destination": [ "obj-34", 0 ],
+                                    "source": [ "obj-145", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-73", 0 ],
-                                    "destination": [ "obj-74", 0 ]
+                                    "destination": [ "obj-147", 0 ],
+                                    "source": [ "obj-146", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-73", 0 ],
-                                    "destination": [ "obj-75", 0 ]
+                                    "destination": [ "obj-148", 0 ],
+                                    "source": [ "obj-147", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-74", 0 ],
-                                    "destination": [ "obj-14", 0 ]
+                                    "destination": [ "obj-149", 1 ],
+                                    "source": [ "obj-148", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-75", 0 ],
-                                    "destination": [ "obj-14", 0 ]
+                                    "destination": [ "obj-66", 0 ],
+                                    "source": [ "obj-149", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-73", 0 ],
-                                    "destination": [ "obj-77", 0 ]
+                                    "destination": [ "obj-16", 0 ],
+                                    "source": [ "obj-15", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-77", 0 ],
-                                    "destination": [ "obj-78", 0 ]
+                                    "destination": [ "obj-34", 1 ],
+                                    "source": [ "obj-150", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-78", 0 ],
-                                    "destination": [ "obj-79", 0 ]
+                                    "destination": [ "obj-151", 0 ],
+                                    "source": [ "obj-152", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-80", 0 ],
-                                    "destination": [ "obj-82", 0 ]
+                                    "destination": [ "obj-151", 0 ],
+                                    "source": [ "obj-153", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-81", 0 ],
-                                    "destination": [ "obj-82", 1 ]
+                                    "destination": [ "obj-151", 0 ],
+                                    "source": [ "obj-154", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-82", 0 ],
-                                    "destination": [ "obj-83", 0 ]
+                                    "destination": [ "obj-151", 0 ],
+                                    "source": [ "obj-155", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-79", 0 ],
-                                    "destination": [ "obj-83", 1 ]
+                                    "destination": [ "obj-157", 0 ],
+                                    "source": [ "obj-156", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-83", 0 ],
-                                    "destination": [ "obj-84", 0 ]
+                                    "destination": [ "obj-46", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-156", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-232", 0 ],
-                                    "destination": [ "obj-85", 1 ]
+                                    "destination": [ "obj-48", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-156", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-33", 0 ],
-                                    "destination": [ "obj-85", 0 ]
+                                    "destination": [ "obj-50", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-156", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-61", 0 ],
-                                    "destination": [ "obj-59", 1 ]
+                                    "destination": [ "obj-70", 0 ],
+                                    "order": 3,
+                                    "source": [ "obj-156", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-89", 0 ],
-                                    "destination": [ "obj-88", 0 ]
+                                    "destination": [ "obj-151", 0 ],
+                                    "source": [ "obj-157", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-88", 0 ],
-                                    "destination": [ "obj-90", 0 ]
+                                    "destination": [ "obj-17", 1 ],
+                                    "order": 0,
+                                    "source": [ "obj-16", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-90", 0 ],
-                                    "destination": [ "obj-87", 0 ]
+                                    "destination": [ "obj-17", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-16", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-92", 0 ],
-                                    "destination": [ "obj-91", 0 ]
+                                    "destination": [ "obj-18", 1 ],
+                                    "source": [ "obj-17", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-91", 0 ],
-                                    "destination": [ "obj-93", 0 ]
+                                    "destination": [ "obj-31", 0 ],
+                                    "source": [ "obj-18", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-93", 0 ],
-                                    "destination": [ "obj-87", 0 ]
+                                    "destination": [ "obj-39", 0 ],
+                                    "source": [ "obj-184", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-94", 0 ],
-                                    "destination": [ "obj-95", 0 ]
+                                    "destination": [ "obj-184", 0 ],
+                                    "source": [ "obj-185", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-95", 0 ],
-                                    "destination": [ "obj-87", 0 ]
+                                    "destination": [ "obj-91", 0 ],
+                                    "source": [ "obj-186", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-96", 0 ],
-                                    "destination": [ "obj-97", 0 ]
+                                    "destination": [ "obj-186", 0 ],
+                                    "source": [ "obj-187", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-97", 0 ],
-                                    "destination": [ "obj-87", 0 ]
+                                    "destination": [ "obj-68", 0 ],
+                                    "source": [ "obj-188", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-98", 0 ],
-                                    "destination": [ "obj-99", 0 ]
+                                    "destination": [ "obj-188", 0 ],
+                                    "source": [ "obj-189", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-99", 0 ],
-                                    "destination": [ "obj-87", 0 ]
+                                    "destination": [ "obj-20", 0 ],
+                                    "source": [ "obj-19", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-100", 0 ],
-                                    "destination": [ "obj-101", 0 ]
+                                    "destination": [ "obj-54", 0 ],
+                                    "source": [ "obj-190", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-101", 0 ],
-                                    "destination": [ "obj-87", 0 ]
+                                    "destination": [ "obj-190", 0 ],
+                                    "source": [ "obj-191", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-68", 0 ],
-                                    "destination": [ "obj-102", 0 ]
+                                    "destination": [ "obj-61", 0 ],
+                                    "source": [ "obj-192", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-102", 0 ],
-                                    "destination": [ "obj-87", 0 ]
+                                    "destination": [ "obj-192", 0 ],
+                                    "source": [ "obj-193", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-39", 0 ],
-                                    "destination": [ "obj-103", 0 ]
+                                    "destination": [ "obj-136", 0 ],
+                                    "source": [ "obj-194", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-103", 0 ],
-                                    "destination": [ "obj-87", 0 ]
+                                    "destination": [ "obj-194", 0 ],
+                                    "source": [ "obj-195", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-37", 0 ],
-                                    "destination": [ "obj-104", 0 ]
+                                    "destination": [ "obj-152", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-2", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-104", 1 ],
-                                    "destination": [ "obj-105", 0 ]
+                                    "destination": [ "obj-19", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-2", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-105", 0 ],
-                                    "destination": [ "obj-87", 0 ]
+                                    "destination": [ "obj-3", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-2", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-104", 0 ],
-                                    "destination": [ "obj-43", 0 ]
+                                    "destination": [ "obj-21", 0 ],
+                                    "source": [ "obj-20", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-42", 0 ],
-                                    "destination": [ "obj-106", 0 ]
+                                    "destination": [ "obj-220", 0 ],
+                                    "source": [ "obj-203", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-106", 0 ],
-                                    "destination": [ "obj-107", 1 ]
+                                    "destination": [ "obj-220", 1 ],
+                                    "source": [ "obj-204", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-104", 0 ],
-                                    "destination": [ "obj-107", 0 ]
+                                    "destination": [ "obj-220", 2 ],
+                                    "source": [ "obj-206", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-107", 0 ],
-                                    "destination": [ "obj-87", 0 ]
+                                    "destination": [ "obj-220", 3 ],
+                                    "source": [ "obj-207", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-88", 0 ],
-                                    "destination": [ "obj-108", 0 ]
+                                    "destination": [ "obj-220", 4 ],
+                                    "source": [ "obj-209", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-108", 0 ],
-                                    "destination": [ "obj-109", 0 ]
+                                    "destination": [ "obj-6", 0 ],
+                                    "source": [ "obj-21", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-43", 0 ],
-                                    "destination": [ "obj-109", 1 ]
+                                    "destination": [ "obj-220", 5 ],
+                                    "source": [ "obj-210", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-109", 0 ],
-                                    "destination": [ "obj-44", 0 ]
+                                    "destination": [ "obj-220", 6 ],
+                                    "source": [ "obj-212", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-87", 0 ],
-                                    "destination": [ "obj-110", 0 ]
+                                    "destination": [ "obj-220", 7 ],
+                                    "source": [ "obj-213", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-110", 0 ],
-                                    "destination": [ "obj-2", 0 ]
+                                    "destination": [ "obj-220", 8 ],
+                                    "source": [ "obj-215", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-110", 1 ],
-                                    "destination": [ "obj-8", 0 ]
+                                    "destination": [ "obj-220", 9 ],
+                                    "source": [ "obj-216", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-110", 2 ],
-                                    "destination": [ "obj-14", 0 ]
+                                    "destination": [ "obj-220", 10 ],
+                                    "source": [ "obj-218", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-110", 3 ],
-                                    "destination": [ "obj-77", 0 ]
+                                    "destination": [ "obj-220", 11 ],
+                                    "source": [ "obj-219", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-87", 1 ],
-                                    "destination": [ "obj-111", 0 ]
+                                    "destination": [ "obj-23", 0 ],
+                                    "source": [ "obj-22", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-111", 0 ],
-                                    "destination": [ "obj-112", 0 ]
+                                    "destination": [ "obj-221", 0 ],
+                                    "source": [ "obj-220", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-112", 0 ],
-                                    "destination": [ "obj-24", 0 ]
+                                    "destination": [ "obj-151", 0 ],
+                                    "source": [ "obj-221", 7 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-112", 1 ],
-                                    "destination": [ "obj-23", 1 ]
+                                    "destination": [ "obj-222", 0 ],
+                                    "source": [ "obj-221", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-112", 2 ],
-                                    "destination": [ "obj-28", 1 ]
+                                    "destination": [ "obj-223", 0 ],
+                                    "source": [ "obj-221", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-112", 3 ],
-                                    "destination": [ "obj-80", 0 ]
+                                    "destination": [ "obj-224", 0 ],
+                                    "source": [ "obj-221", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-112", 4 ],
-                                    "destination": [ "obj-81", 0 ]
+                                    "destination": [ "obj-225", 0 ],
+                                    "source": [ "obj-221", 3 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-111", 1 ],
-                                    "destination": [ "obj-114", 0 ]
+                                    "destination": [ "obj-226", 0 ],
+                                    "source": [ "obj-221", 4 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-114", 1 ],
-                                    "destination": [ "obj-115", 0 ]
+                                    "destination": [ "obj-227", 0 ],
+                                    "source": [ "obj-221", 5 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-111", 2 ],
-                                    "destination": [ "obj-116", 0 ]
+                                    "destination": [ "obj-228", 0 ],
+                                    "source": [ "obj-221", 6 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-116", 0 ],
-                                    "destination": [ "obj-117", 0 ]
+                                    "destination": [ "obj-229", 1 ],
+                                    "source": [ "obj-222", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-115", 0 ],
-                                    "destination": [ "obj-118", 0 ]
+                                    "destination": [ "obj-230", 1 ],
+                                    "source": [ "obj-223", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-117", 0 ],
-                                    "destination": [ "obj-118", 1 ]
+                                    "destination": [ "obj-231", 1 ],
+                                    "source": [ "obj-224", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-118", 0 ],
-                                    "destination": [ "obj-119", 0 ]
+                                    "destination": [ "obj-232", 1 ],
+                                    "source": [ "obj-225", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-114", 0 ],
-                                    "destination": [ "obj-119", 1 ]
+                                    "destination": [ "obj-233", 1 ],
+                                    "source": [ "obj-226", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-119", 0 ],
-                                    "destination": [ "obj-120", 0 ]
+                                    "destination": [ "obj-234", 1 ],
+                                    "source": [ "obj-227", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-111", 3 ],
-                                    "destination": [ "obj-121", 0 ]
+                                    "destination": [ "obj-235", 1 ],
+                                    "order": 1,
+                                    "source": [ "obj-228", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-121", 0 ],
-                                    "destination": [ "obj-122", 0 ]
+                                    "destination": [ "obj-236", 1 ],
+                                    "order": 0,
+                                    "source": [ "obj-228", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-120", 0 ],
-                                    "destination": [ "obj-123", 0 ]
+                                    "destination": [ "obj-32", 0 ],
+                                    "source": [ "obj-229", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-122", 0 ],
-                                    "destination": [ "obj-123", 1 ]
+                                    "destination": [ "obj-26", 0 ],
+                                    "source": [ "obj-23", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-123", 0 ],
-                                    "destination": [ "obj-124", 0 ]
+                                    "destination": [ "obj-32", 1 ],
+                                    "source": [ "obj-230", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-85", 0 ],
-                                    "destination": [ "obj-125", 0 ]
+                                    "destination": [ "obj-33", 1 ],
+                                    "source": [ "obj-231", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-233", 0 ],
-                                    "destination": [ "obj-125", 1 ]
+                                    "destination": [ "obj-85", 1 ],
+                                    "source": [ "obj-232", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-125", 0 ],
-                                    "destination": [ "obj-52", 0 ]
+                                    "destination": [ "obj-125", 1 ],
+                                    "source": [ "obj-233", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-87", 2 ],
-                                    "destination": [ "obj-127", 0 ]
+                                    "destination": [ "obj-143", 1 ],
+                                    "order": 1,
+                                    "source": [ "obj-234", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-56", 0 ],
-                                    "destination": [ "obj-128", 0 ]
+                                    "destination": [ "obj-148", 1 ],
+                                    "order": 0,
+                                    "source": [ "obj-234", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-127", 0 ],
-                                    "destination": [ "obj-129", 0 ]
+                                    "destination": [ "obj-144", 0 ],
+                                    "source": [ "obj-235", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-129", 0 ],
-                                    "destination": [ "obj-130", 0 ]
+                                    "destination": [ "obj-149", 0 ],
+                                    "source": [ "obj-236", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-130", 0 ],
-                                    "destination": [ "obj-128", 0 ]
+                                    "destination": [ "obj-25", 0 ],
+                                    "source": [ "obj-24", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-127", 1 ],
-                                    "destination": [ "obj-131", 0 ]
+                                    "destination": [ "obj-26", 1 ],
+                                    "source": [ "obj-25", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-131", 0 ],
-                                    "destination": [ "obj-132", 0 ]
+                                    "destination": [ "obj-12", 0 ],
+                                    "source": [ "obj-26", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-132", 0 ],
-                                    "destination": [ "obj-128", 1 ]
+                                    "destination": [ "obj-28", 0 ],
+                                    "source": [ "obj-27", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-127", 2 ],
-                                    "destination": [ "obj-133", 0 ]
+                                    "destination": [ "obj-18", 0 ],
+                                    "source": [ "obj-28", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-127", 3 ],
-                                    "destination": [ "obj-134", 0 ]
+                                    "destination": [ "obj-229", 0 ],
+                                    "source": [ "obj-29", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-134", 0 ],
-                                    "destination": [ "obj-135", 0 ]
+                                    "destination": [ "obj-4", 0 ],
+                                    "source": [ "obj-3", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-127", 4 ],
-                                    "destination": [ "obj-135", 0 ]
+                                    "destination": [ "obj-230", 0 ],
+                                    "source": [ "obj-30", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-137", 0 ],
-                                    "destination": [ "obj-136", 0 ]
+                                    "destination": [ "obj-231", 0 ],
+                                    "source": [ "obj-31", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-136", 0 ],
-                                    "destination": [ "obj-138", 0 ]
+                                    "destination": [ "obj-33", 0 ],
+                                    "source": [ "obj-32", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-138", 0 ],
-                                    "destination": [ "obj-139", 0 ]
+                                    "destination": [ "obj-85", 0 ],
+                                    "source": [ "obj-33", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-135", 0 ],
-                                    "destination": [ "obj-140", 0 ]
+                                    "destination": [ "obj-104", 0 ],
+                                    "source": [ "obj-37", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-139", 0 ],
-                                    "destination": [ "obj-140", 1 ]
+                                    "destination": [ "obj-103", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-39", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-128", 0 ],
-                                    "destination": [ "obj-141", 0 ]
+                                    "destination": [ "obj-185", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-39", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-133", 0 ],
-                                    "destination": [ "obj-141", 1 ]
+                                    "destination": [ "obj-42", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-39", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-133", 1 ],
-                                    "destination": [ "obj-141", 2 ]
+                                    "destination": [ "obj-5", 1 ],
+                                    "order": 0,
+                                    "source": [ "obj-4", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-141", 0 ],
-                                    "destination": [ "obj-142", 0 ]
+                                    "destination": [ "obj-5", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-4", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-142", 1 ],
-                                    "destination": [ "obj-143", 0 ]
+                                    "destination": [ "obj-39", 0 ],
+                                    "source": [ "obj-41", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-234", 0 ],
-                                    "destination": [ "obj-143", 1 ]
+                                    "destination": [ "obj-106", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-42", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-235", 0 ],
-                                    "destination": [ "obj-144", 0 ]
+                                    "destination": [ "obj-43", 1 ],
+                                    "order": 1,
+                                    "source": [ "obj-42", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-143", 0 ],
-                                    "destination": [ "obj-144", 1 ]
+                                    "destination": [ "obj-109", 1 ],
+                                    "source": [ "obj-43", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-144", 0 ],
-                                    "destination": [ "obj-64", 0 ]
+                                    "destination": [ "obj-156", 0 ],
+                                    "source": [ "obj-44", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-64", 0 ],
-                                    "destination": [ "obj-145", 0 ]
+                                    "destination": [ "obj-2", 0 ],
+                                    "source": [ "obj-46", 4 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-145", 0 ],
-                                    "destination": [ "obj-34", 0 ]
+                                    "destination": [ "obj-2", 0 ],
+                                    "source": [ "obj-46", 3 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-128", 1 ],
-                                    "destination": [ "obj-146", 0 ]
+                                    "destination": [ "obj-2", 0 ],
+                                    "source": [ "obj-46", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-133", 0 ],
-                                    "destination": [ "obj-146", 1 ]
+                                    "destination": [ "obj-2", 0 ],
+                                    "source": [ "obj-46", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-133", 1 ],
-                                    "destination": [ "obj-146", 2 ]
+                                    "destination": [ "obj-2", 0 ],
+                                    "source": [ "obj-46", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-146", 0 ],
-                                    "destination": [ "obj-147", 0 ]
+                                    "destination": [ "obj-8", 0 ],
+                                    "source": [ "obj-48", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-147", 1 ],
-                                    "destination": [ "obj-148", 0 ]
+                                    "destination": [ "obj-8", 0 ],
+                                    "source": [ "obj-48", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-234", 0 ],
-                                    "destination": [ "obj-148", 1 ]
+                                    "destination": [ "obj-6", 1 ],
+                                    "source": [ "obj-5", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-236", 0 ],
-                                    "destination": [ "obj-149", 0 ]
+                                    "destination": [ "obj-14", 0 ],
+                                    "source": [ "obj-50", 7 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-148", 0 ],
-                                    "destination": [ "obj-149", 1 ]
+                                    "destination": [ "obj-14", 0 ],
+                                    "source": [ "obj-50", 6 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-149", 0 ],
-                                    "destination": [ "obj-66", 0 ]
+                                    "destination": [ "obj-14", 0 ],
+                                    "source": [ "obj-50", 5 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-66", 0 ],
-                                    "destination": [ "obj-150", 0 ]
+                                    "destination": [ "obj-14", 0 ],
+                                    "source": [ "obj-50", 4 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-150", 0 ],
-                                    "destination": [ "obj-34", 1 ]
+                                    "destination": [ "obj-14", 0 ],
+                                    "source": [ "obj-50", 3 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-87", 3 ],
-                                    "destination": [ "obj-151", 0 ]
+                                    "destination": [ "obj-14", 0 ],
+                                    "source": [ "obj-50", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-2", 0 ],
-                                    "destination": [ "obj-152", 0 ]
+                                    "destination": [ "obj-14", 0 ],
+                                    "source": [ "obj-50", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-152", 0 ],
-                                    "destination": [ "obj-151", 0 ]
+                                    "destination": [ "obj-14", 0 ],
+                                    "source": [ "obj-50", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-8", 0 ],
-                                    "destination": [ "obj-153", 0 ]
+                                    "destination": [ "obj-56", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-52", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-153", 0 ],
-                                    "destination": [ "obj-151", 0 ]
+                                    "destination": [ "obj-63", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-52", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-14", 0 ],
-                                    "destination": [ "obj-154", 0 ]
+                                    "destination": [ "obj-65", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-52", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-154", 0 ],
-                                    "destination": [ "obj-151", 0 ]
+                                    "destination": [ "obj-191", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-54", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-77", 0 ],
-                                    "destination": [ "obj-155", 0 ]
+                                    "destination": [ "obj-52", 1 ],
+                                    "order": 1,
+                                    "source": [ "obj-54", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-155", 0 ],
-                                    "destination": [ "obj-151", 0 ]
+                                    "destination": [ "obj-54", 0 ],
+                                    "source": [ "obj-55", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-156", 0 ],
-                                    "destination": [ "obj-46", 0 ]
+                                    "destination": [ "obj-128", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-56", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-156", 0 ],
-                                    "destination": [ "obj-48", 0 ]
+                                    "destination": [ "obj-57", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-56", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-156", 0 ],
-                                    "destination": [ "obj-50", 0 ]
+                                    "destination": [ "obj-58", 0 ],
+                                    "source": [ "obj-57", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-156", 0 ],
-                                    "destination": [ "obj-70", 0 ]
+                                    "destination": [ "obj-59", 0 ],
+                                    "source": [ "obj-57", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-44", 0 ],
-                                    "destination": [ "obj-156", 0 ]
+                                    "destination": [ "obj-63", 1 ],
+                                    "source": [ "obj-58", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-156", 1 ],
-                                    "destination": [ "obj-157", 0 ]
+                                    "destination": [ "obj-65", 1 ],
+                                    "source": [ "obj-59", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-157", 0 ],
-                                    "destination": [ "obj-151", 0 ]
+                                    "destination": [ "obj-29", 0 ],
+                                    "source": [ "obj-6", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-39", 0 ],
-                                    "destination": [ "obj-185", 0 ]
+                                    "destination": [ "obj-193", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-61", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-185", 0 ],
-                                    "destination": [ "obj-184", 0 ]
+                                    "destination": [ "obj-58", 1 ],
+                                    "order": 2,
+                                    "source": [ "obj-61", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-184", 0 ],
-                                    "destination": [ "obj-39", 0 ]
+                                    "destination": [ "obj-59", 1 ],
+                                    "order": 1,
+                                    "source": [ "obj-61", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-91", 0 ],
-                                    "destination": [ "obj-187", 0 ]
+                                    "destination": [ "obj-61", 0 ],
+                                    "source": [ "obj-62", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-187", 0 ],
-                                    "destination": [ "obj-186", 0 ]
+                                    "destination": [ "obj-235", 0 ],
+                                    "source": [ "obj-63", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-186", 0 ],
-                                    "destination": [ "obj-91", 0 ]
+                                    "destination": [ "obj-145", 0 ],
+                                    "source": [ "obj-64", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-68", 0 ],
-                                    "destination": [ "obj-189", 0 ]
+                                    "destination": [ "obj-236", 0 ],
+                                    "source": [ "obj-65", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-189", 0 ],
-                                    "destination": [ "obj-188", 0 ]
+                                    "destination": [ "obj-150", 0 ],
+                                    "source": [ "obj-66", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-188", 0 ],
-                                    "destination": [ "obj-68", 0 ]
+                                    "destination": [ "obj-102", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-68", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-54", 0 ],
-                                    "destination": [ "obj-191", 0 ]
+                                    "destination": [ "obj-189", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-68", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-191", 0 ],
-                                    "destination": [ "obj-190", 0 ]
+                                    "destination": [ "obj-72", 1 ],
+                                    "order": 2,
+                                    "source": [ "obj-68", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-190", 0 ],
-                                    "destination": [ "obj-54", 0 ]
+                                    "destination": [ "obj-68", 0 ],
+                                    "source": [ "obj-69", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-61", 0 ],
-                                    "destination": [ "obj-193", 0 ]
+                                    "destination": [ "obj-71", 0 ],
+                                    "source": [ "obj-70", 4 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-193", 0 ],
-                                    "destination": [ "obj-192", 0 ]
+                                    "destination": [ "obj-71", 0 ],
+                                    "source": [ "obj-70", 3 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-192", 0 ],
-                                    "destination": [ "obj-61", 0 ]
+                                    "destination": [ "obj-71", 0 ],
+                                    "source": [ "obj-70", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-136", 0 ],
-                                    "destination": [ "obj-195", 0 ]
+                                    "destination": [ "obj-71", 0 ],
+                                    "source": [ "obj-70", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-195", 0 ],
-                                    "destination": [ "obj-194", 0 ]
+                                    "destination": [ "obj-71", 0 ],
+                                    "source": [ "obj-70", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-194", 0 ],
-                                    "destination": [ "obj-136", 0 ]
+                                    "destination": [ "obj-72", 0 ],
+                                    "source": [ "obj-71", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-203", 0 ],
-                                    "destination": [ "obj-220", 0 ]
+                                    "destination": [ "obj-73", 0 ],
+                                    "source": [ "obj-72", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-204", 0 ],
-                                    "destination": [ "obj-220", 1 ]
+                                    "destination": [ "obj-74", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-73", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-206", 0 ],
-                                    "destination": [ "obj-220", 2 ]
+                                    "destination": [ "obj-75", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-73", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-207", 0 ],
-                                    "destination": [ "obj-220", 3 ]
+                                    "destination": [ "obj-77", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-73", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-209", 0 ],
-                                    "destination": [ "obj-220", 4 ]
+                                    "destination": [ "obj-14", 0 ],
+                                    "source": [ "obj-74", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-210", 0 ],
-                                    "destination": [ "obj-220", 5 ]
+                                    "destination": [ "obj-14", 0 ],
+                                    "source": [ "obj-75", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-212", 0 ],
-                                    "destination": [ "obj-220", 6 ]
+                                    "destination": [ "obj-155", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-77", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-213", 0 ],
-                                    "destination": [ "obj-220", 7 ]
+                                    "destination": [ "obj-78", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-77", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-215", 0 ],
-                                    "destination": [ "obj-220", 8 ]
+                                    "destination": [ "obj-79", 0 ],
+                                    "source": [ "obj-78", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-216", 0 ],
-                                    "destination": [ "obj-220", 9 ]
+                                    "destination": [ "obj-83", 1 ],
+                                    "source": [ "obj-79", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-218", 0 ],
-                                    "destination": [ "obj-220", 10 ]
+                                    "destination": [ "obj-153", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-8", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-219", 0 ],
-                                    "destination": [ "obj-220", 11 ]
+                                    "destination": [ "obj-9", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-8", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-220", 0 ],
-                                    "destination": [ "obj-221", 0 ]
+                                    "destination": [ "obj-82", 0 ],
+                                    "source": [ "obj-80", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-221", 7 ],
-                                    "destination": [ "obj-151", 0 ]
+                                    "destination": [ "obj-82", 1 ],
+                                    "source": [ "obj-81", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-221", 0 ],
-                                    "destination": [ "obj-222", 0 ]
+                                    "destination": [ "obj-83", 0 ],
+                                    "source": [ "obj-82", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-221", 1 ],
-                                    "destination": [ "obj-223", 0 ]
+                                    "destination": [ "obj-84", 0 ],
+                                    "source": [ "obj-83", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-221", 2 ],
-                                    "destination": [ "obj-224", 0 ]
+                                    "destination": [ "obj-232", 0 ],
+                                    "source": [ "obj-84", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-221", 3 ],
-                                    "destination": [ "obj-225", 0 ]
+                                    "destination": [ "obj-125", 0 ],
+                                    "source": [ "obj-85", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-221", 4 ],
-                                    "destination": [ "obj-226", 0 ]
+                                    "destination": [ "obj-110", 0 ],
+                                    "source": [ "obj-87", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-221", 5 ],
-                                    "destination": [ "obj-227", 0 ]
+                                    "destination": [ "obj-111", 0 ],
+                                    "source": [ "obj-87", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-221", 6 ],
-                                    "destination": [ "obj-228", 0 ]
+                                    "destination": [ "obj-127", 0 ],
+                                    "source": [ "obj-87", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-29", 0 ],
-                                    "destination": [ "obj-229", 0 ]
+                                    "destination": [ "obj-151", 0 ],
+                                    "source": [ "obj-87", 3 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-222", 0 ],
-                                    "destination": [ "obj-229", 1 ]
+                                    "destination": [ "obj-108", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-88", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-30", 0 ],
-                                    "destination": [ "obj-230", 0 ]
+                                    "destination": [ "obj-90", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-88", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-223", 0 ],
-                                    "destination": [ "obj-230", 1 ]
+                                    "destination": [ "obj-88", 0 ],
+                                    "source": [ "obj-89", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-31", 0 ],
-                                    "destination": [ "obj-231", 0 ]
+                                    "destination": [ "obj-10", 0 ],
+                                    "source": [ "obj-9", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-224", 0 ],
-                                    "destination": [ "obj-231", 1 ]
+                                    "destination": [ "obj-87", 0 ],
+                                    "source": [ "obj-90", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-84", 0 ],
-                                    "destination": [ "obj-232", 0 ]
+                                    "destination": [ "obj-187", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-91", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-225", 0 ],
-                                    "destination": [ "obj-232", 1 ]
+                                    "destination": [ "obj-93", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-91", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-124", 0 ],
-                                    "destination": [ "obj-233", 0 ]
+                                    "destination": [ "obj-91", 0 ],
+                                    "source": [ "obj-92", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-226", 0 ],
-                                    "destination": [ "obj-233", 1 ]
+                                    "destination": [ "obj-87", 0 ],
+                                    "source": [ "obj-93", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-140", 0 ],
-                                    "destination": [ "obj-234", 0 ]
+                                    "destination": [ "obj-95", 0 ],
+                                    "source": [ "obj-94", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-227", 0 ],
-                                    "destination": [ "obj-234", 1 ]
+                                    "destination": [ "obj-87", 0 ],
+                                    "source": [ "obj-95", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-63", 0 ],
-                                    "destination": [ "obj-235", 0 ]
+                                    "destination": [ "obj-97", 0 ],
+                                    "source": [ "obj-96", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-228", 0 ],
-                                    "destination": [ "obj-235", 1 ]
+                                    "destination": [ "obj-87", 0 ],
+                                    "source": [ "obj-97", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-65", 0 ],
-                                    "destination": [ "obj-236", 0 ]
+                                    "destination": [ "obj-99", 0 ],
+                                    "source": [ "obj-98", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-228", 0 ],
-                                    "destination": [ "obj-236", 1 ]
+                                    "destination": [ "obj-87", 0 ],
+                                    "source": [ "obj-99", 0 ]
                                 }
                             }
-                        ],
-                        "openinpresentation": 1
+                        ]
                     },
                     "patching_rect": [ 15.0, 75.0, 45.0, 22.0 ],
                     "text": "p main"
@@ -4745,7 +4773,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 1039.0, 790.0 ],
+                        "rect": [ 0.0, 26.0, 1468.0, 679.0 ],
                         "showontab": 2,
                         "boxes": [
                             {
@@ -7613,8 +7641,6 @@
                                                     "saved_object_attributes": {
                                                         "autostart": 0,
                                                         "defer": 0,
-                                                        "node_bin_path": "",
-                                                        "npm_bin_path": "",
                                                         "watch": 0
                                                     },
                                                     "text": "node.script max_mcp_node.js",
@@ -8118,7 +8144,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 1039.0, 790.0 ],
+                        "rect": [ 0.0, 26.0, 1468.0, 679.0 ],
                         "showontab": 2,
                         "boxes": [
                             {
@@ -11098,8 +11124,6 @@
                                     "saved_object_attributes": {
                                         "autostart": 0,
                                         "defer": 0,
-                                        "node_bin_path": "",
-                                        "npm_bin_path": "",
                                         "watch": 0
                                     },
                                     "text": "node.script max_mcp_node.js",
@@ -11168,6 +11192,51 @@
                 }
             }
         ],
+        "parameters": {
+            "obj-1::obj-100": [ "Fracture FM Trigger", "FM Trigger", 0 ],
+            "obj-1::obj-136": [ "Fracture Splice mix Readout", "Splice mix Readout", 0 ],
+            "obj-1::obj-14": [ "Fracture Hat Trigger", "Hat Trigger", 0 ],
+            "obj-1::obj-184": [ "Fracture Tempo", "BPM", 0 ],
+            "obj-1::obj-186": [ "Fracture Seed", "Seed", 0 ],
+            "obj-1::obj-188": [ "Fracture Chaos", "Chaos %", 0 ],
+            "obj-1::obj-190": [ "Fracture Drive", "Drive", 0 ],
+            "obj-1::obj-192": [ "Fracture Delay", "Delay mix", 0 ],
+            "obj-1::obj-194": [ "Fracture Splice", "Splice mix", 0 ],
+            "obj-1::obj-2": [ "Fracture Kick Trigger", "Kick Trigger", 0 ],
+            "obj-1::obj-203": [ "Fracture MuteKick", "MuteKick", 0 ],
+            "obj-1::obj-204": [ "Fracture SoloKick", "SoloKick", 0 ],
+            "obj-1::obj-206": [ "Fracture MuteSnare", "MuteSnare", 0 ],
+            "obj-1::obj-207": [ "Fracture SoloSnare", "SoloSnare", 0 ],
+            "obj-1::obj-209": [ "Fracture MuteHat", "MuteHat", 0 ],
+            "obj-1::obj-210": [ "Fracture SoloHat", "SoloHat", 0 ],
+            "obj-1::obj-212": [ "Fracture MuteMetal", "MuteMetal", 0 ],
+            "obj-1::obj-213": [ "Fracture SoloMetal", "SoloMetal", 0 ],
+            "obj-1::obj-215": [ "Fracture MuteFM", "MuteFM", 0 ],
+            "obj-1::obj-216": [ "Fracture SoloFM", "SoloFM", 0 ],
+            "obj-1::obj-218": [ "Fracture MuteSplice", "MuteSplice", 0 ],
+            "obj-1::obj-219": [ "Fracture SoloSplice", "SoloSplice", 0 ],
+            "obj-1::obj-37": [ "Fracture Run", "Run", 0 ],
+            "obj-1::obj-39": [ "Fracture BPM Readout", "BPM Readout", 0 ],
+            "obj-1::obj-54": [ "Fracture Drive Readout", "Drive Readout", 0 ],
+            "obj-1::obj-61": [ "Fracture Delay mix Readout", "Delay mix Readout", 0 ],
+            "obj-1::obj-68": [ "Fracture Chaos % Readout", "Chaos % Readout", 0 ],
+            "obj-1::obj-77": [ "Fracture Metal Trigger", "Metal Trigger", 0 ],
+            "obj-1::obj-8": [ "Fracture Snare Trigger", "Snare Trigger", 0 ],
+            "obj-1::obj-88": [ "Fracture Mutate", "Mutate", 0 ],
+            "obj-1::obj-91": [ "Fracture Seed Readout", "Seed Readout", 0 ],
+            "obj-1::obj-94": [ "Fracture Lock 4 bars", "Lock 4 bars", 0 ],
+            "obj-1::obj-96": [ "Fracture Rupture Trigger", "Rupture Trigger", 0 ],
+            "obj-1::obj-98": [ "Fracture Splice Trigger", "Splice Trigger", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
+            "inherited_shortname": 1
+        },
         "autosave": 0
     }
 }
