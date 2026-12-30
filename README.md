@@ -10,7 +10,7 @@ Ask Codex **“Create a new Max patch called My Project.”** It will create a f
 
 The [Max patch library](library/) contains reusable patchers. In Max, open **Options → File Preferences** and add the `library` folder from your local checkout once per machine. This lets Max find shared patchers by name, including when it saves a `bpatcher` reference without its relative path.
 
-[Nord Remote](library/nord.remote.maxpat) is used by the [Nord Drum 3P sequencer](patches/nord-drum-3p/patch.maxpat) and the [remote demo](patches/nord.remote/patch.maxpat). To use it in another patch, create a `nord.remote` object or load `nord.remote.maxpat` in a `bpatcher`. Commit and push edits to the library file, then pull and reopen the host patches on your other machines.
+[Nord Remote](library/nord.remote.maxpat) is used by the [Nord Drum 3P sequencer](patches/nord-drum-3p/patch.maxpat) and the [remote demo](patches/nord.remote/patch.maxpat). The [Nord Remote README](patches/nord.remote/README.md) covers setup, automation, and the full parameter table. Commit and push edits to the library file, then pull and reopen the host patches on your other machines.
 
 ## Connect a patch to MCP
 

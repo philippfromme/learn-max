@@ -78,7 +78,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 0,
                                     "offset": [ 0.0, 0.0 ],
-                                    "patching_rect": [ 81.70731707317074, 1174.1935483870968, 450.0, 94.0 ],
+                                    "patching_rect": [ 81.70731707317074, 1174.1935483870968, 680, 94.0 ],
                                     "varname": "nord_remote",
                                     "viewvisibility": 1
                                 }

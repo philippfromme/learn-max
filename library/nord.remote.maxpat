@@ -12,8 +12,8 @@
         "rect": [
             100,
             100,
-            650,
-            520
+            1040,
+            980
         ],
         "openinpresentation": 1,
         "boxes": [
@@ -36,7 +36,8 @@
                         16,
                         76,
                         20
-                    ]
+                    ],
+                    "varname": "pad_label"
                 }
             },
             {
@@ -104,9 +105,9 @@
                     "parameter_enable": 1,
                     "presentation": 1,
                     "presentation_rect": [
-                        116,
+                        126,
                         17,
-                        100,
+                        88,
                         54
                     ],
                     "saved_attribute_attributes": {
@@ -114,7 +115,7 @@
                             "parameter_longname": "Tone Decay",
                             "parameter_shortname": "Tone Decay",
                             "parameter_mmin": 0,
-                            "parameter_mmax": 127,
+                            "parameter_mmax": 50,
                             "parameter_type": 1
                         }
                     }
@@ -127,7 +128,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "patching_rect": [
-                        222,
+                        328,
                         17,
                         100,
                         54
@@ -140,9 +141,9 @@
                     "parameter_enable": 1,
                     "presentation": 1,
                     "presentation_rect": [
-                        222,
+                        306,
                         17,
-                        100,
+                        88,
                         54
                     ],
                     "saved_attribute_attributes": {
@@ -163,7 +164,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "patching_rect": [
-                        328,
+                        434,
                         17,
                         100,
                         54
@@ -176,15 +177,15 @@
                     "parameter_enable": 1,
                     "presentation": 1,
                     "presentation_rect": [
-                        328,
+                        396,
                         17,
-                        100,
+                        88,
                         54
                     ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_longname": "Noise Filter Freq",
-                            "parameter_shortname": "Noise Filter Freq",
+                            "parameter_shortname": "Filter Freq",
                             "parameter_mmin": 0,
                             "parameter_mmax": 127,
                             "parameter_type": 1
@@ -294,7 +295,7 @@
                         30,
                         30
                     ],
-                    "comment": "pad <1–6>, param <pad> <name> <0–127>, port <device>",
+                    "comment": "Send commands for help. Accepts param, kit, pad, randomize, port and midi.",
                     "index": 1,
                     "outlettype": [
                         ""
@@ -305,33 +306,34 @@
                 "box": {
                     "id": "obj-12",
                     "maxclass": "newobj",
-                    "numinlets": 0,
-                    "numoutlets": 1,
+                    "numinlets": 1,
+                    "numoutlets": 2,
                     "patching_rect": [
                         490,
                         170,
-                        64,
+                        94,
                         22
                     ],
-                    "text": "loadbang",
+                    "text": "patcherargs 0",
                     "outlettype": [
-                        "bang"
+                        "",
+                        ""
                     ]
                 }
             },
             {
                 "box": {
                     "id": "obj-13",
-                    "maxclass": "message",
-                    "numinlets": 2,
+                    "maxclass": "newobj",
+                    "numinlets": 1,
                     "numoutlets": 1,
                     "patching_rect": [
                         490,
                         206,
-                        42,
+                        84,
                         22
                     ],
-                    "text": "init",
+                    "text": "prepend init",
                     "outlettype": [
                         ""
                     ]
@@ -342,23 +344,19 @@
                     "id": "obj-14",
                     "maxclass": "v8.codebox",
                     "numinlets": 1,
-                    "numoutlets": 7,
+                    "numoutlets": 3,
                     "patching_rect": [
                         116,
-                        244,
-                        330,
-                        172
+                        705,
+                        550,
+                        170
                     ],
                     "outlettype": [
                         "",
                         "",
-                        "",
-                        "",
-                        "",
-                        "",
                         ""
                     ],
-                    "code": "inlets = 1;\noutlets = 7;\n\nconst defaultPort = \"Steinberg UR44-1\";\nconst padChannels = [5, 6, 7, 8, 9, 10];\nconst parameters = new Map([\n    [\"tone_decay\", { cc: 50, displayOutlet: 4, initialValue: 64 }],\n    [\"noise_level\", { cc: 18, displayOutlet: 5, initialValue: 0 }],\n    [\"noise_filter_freq\", { cc: 14, displayOutlet: 6, initialValue: 64 }]\n]);\nconst padValues = padChannels.map(() => new Map(\n    Array.from(parameters, ([name, parameter]) => [name, parameter.initialValue])\n));\nlet selectedPad = 1;\nlet portConfigured = false;\n\nfunction init() {\n    if (!portConfigured) port(defaultPort);\n    pad(selectedPad);\n}\n\nfunction port(...nameParts) {\n    const name = nameParts.join(\" \").trim();\n    if (!name) {\n        error(\"nord.remote: send port followed by a MIDI output name.\\n\");\n        return;\n    }\n    portConfigured = true;\n    outlet(0, \"port\", name);\n}\n\nfunction pad(number) {\n    if (!validPad(number)) return;\n\n    selectedPad = number;\n    outlet(3, \"set\", number - 1);\n    for (const [name, parameter] of parameters) {\n        outlet(parameter.displayOutlet, \"set\", padValues[number - 1].get(name));\n    }\n}\n\nfunction dial(name, value) {\n    param(selectedPad, name, value);\n}\n\nfunction param(number, name, value) {\n    if (!validPad(number)) return;\n\n    const parameter = parameters.get(name);\n    if (!parameter || !Number.isInteger(value) || value < 0 || value > 127) {\n        error(\"nord.remote: use tone_decay, noise_level, or noise_filter_freq and an integer from 0 to 127.\\n\");\n        return;\n    }\n\n    padValues[number - 1].set(name, value);\n    if (number === selectedPad) outlet(parameter.displayOutlet, \"set\", value);\n\n    // Set ctlout's channel and controller before the value triggers the send.\n    outlet(2, padChannels[number - 1]);\n    outlet(1, parameter.cc);\n    outlet(0, value);\n}\n\nfunction validPad(number) {\n    if (Number.isInteger(number) && number >= 1 && number <= padChannels.length) return true;\n\n    error(\"nord.remote: pad number must be an integer from 1 to 6.\\n\");\n    return false;\n}\nvalidPad.local = 1;\n",
+                    "code": "inlets = 1;\noutlets = 3;\n\nconst panel = this.patcher;\nconst defaultPort = \"Steinberg UR44-1\";\nconst padChannels = [5, 6, 7, 8, 9, 10];\nconst sections = [\n  [\n    \"tone_decay\",\n    \"tone_pitch\",\n    \"noise_level\",\n    \"noise_filter_freq\",\n    \"noise_filter_type\"\n  ],\n  [\n    \"tone_level\",\n    \"tone_pitch\",\n    \"tone_freq\",\n    \"tone_decay\"\n  ],\n  [\n    \"tone_dyn_filter\",\n    \"tone_bend_amount\",\n    \"tone_bend_time\"\n  ],\n  [\n    \"noise_level\",\n    \"noise_filter_freq\",\n    \"noise_filter_resonance\",\n    \"noise_dyn_filter\",\n    \"noise_decay\",\n    \"noise_filter_type\"\n  ],\n  [\n    \"click_level\",\n    \"level\",\n    \"pan\"\n  ],\n  [\n    \"eq_freq\",\n    \"eq_gain\",\n    \"dist_amount\",\n    \"delay_amount\",\n    \"reverb_amount\"\n  ]\n];\nconst padParameters = new Map([\n    [\"tone_decay\", { cc: 50, initial: 64 }],\n    [\"noise_level\", { cc: 18, initial: 0 }],\n    [\"noise_filter_freq\", { cc: 14, initial: 64 }],\n    [\"tone_pitch\", { cc: 31, fineCC: 63, maximum: 127.5, initial: 60 }],\n    [\"noise_filter_type\", { cc: 15, ccValues: [0, 1, 2, 3, 4, 5, 6], initial: 0 }],\n    [\"tone_level\", { cc: 19, initial: 64 }],\n    [\"tone_freq\", { cc: 52, initial: 64 }],\n    [\"tone_dyn_filter\", { cc: 53, initial: 64 }],\n    [\"tone_bend_amount\", { cc: 54, initial: 64 }],\n    [\"tone_bend_time\", { cc: 55, initial: 0 }],\n    [\"noise_dyn_filter\", { cc: 16, initial: 64 }],\n    [\"noise_filter_resonance\", { cc: 17, initial: 0 }],\n    [\"noise_decay\", { cc: 21, initial: 64 }],\n    [\"click_level\", { cc: 56, initial: 0 }],\n    [\"level\", { cc: 7, initial: 64 }],\n    [\"pan\", { cc: 10, initial: 64 }],\n    [\"eq_freq\", { cc: 25, initial: 64 }],\n    [\"eq_gain\", { cc: 26, initial: 64 }],\n    [\"dist_amount\", { cc: 23, initial: 0 }],\n    [\"delay_amount\", { cc: 47, initial: 0 }],\n    [\"reverb_amount\", { cc: 48, initial: 0 }],\n]);\nconst kitParameters = new Map([\n    [\"delay_rate\", { cc: 44, initial: 64 }],\n    [\"delay_feedback\", { cc: 45, initial: 0 }],\n    [\"reverb_color\", { cc: 13, initial: 64 }],\n]);\nconst padValues = padChannels.map(() => initialValues(padParameters));\nconst kitValues = initialValues(kitParameters);\nconst readPads = padChannels.map(() => new Set());\nconst readKit = new Set();\nconst pitchBytes = padChannels.map(() => ({ coarse: null, fine: null }));\nconst padCCs = new Map(Array.from(padParameters, ([name, parameter]) => [parameter.cc, name]));\nconst kitCCs = new Map(Array.from(kitParameters, ([name, parameter]) => [parameter.cc, name]));\nlet hardwarePad = 0;\nlet selectedPad = 1;\nlet boundPad = 0;\nlet kitOnly = false;\nlet kitChannel = 11;\nlet initialized = false;\nlet portConfigured = false;\n\nfunction init(target = 0, globalChannel = 11) {\n    if (initialized) return;\n    if (!Number.isInteger(globalChannel) || globalChannel < 1 || globalChannel > 16) {\n        error(\"nord.remote: global MIDI channel must be an integer from 1 to 16.\\n\");\n        return;\n    }\n    kitChannel = globalChannel;\n    if (target === \"kit\") {\n        kitOnly = true;\n    } else {\n        if (target !== 0 && !validPad(target)) return;\n        boundPad = target;\n    }\n    initialized = true;\n    if (!portConfigured) port(defaultPort);\n    show(\"kit_label\", kitOnly ? [14, 6, 175, 20] : null);\n    show(\"read_status\", kitOnly ? [88, 6, 84, 20] : [126, 72, 210, 18]);\n    show(\"command_help\", kitOnly ? [177, 5, 76, 20] : [479, 72, 85, 20]);\n    show(\"pad_label\", kitOnly ? null : [16, 16, 76, 20]);\n    show(\"pad_selector\", kitOnly ? null : [16, 39, 88, 22]);\n    show(\"page_selector\", kitOnly ? null : [16, 66, 94, 20]);\n    show(\"randomize_voice\", kitOnly ? null : [572, 72, 94, 20]);\n    if (kitOnly) {\n        hideParameters(padParameters);\n        show(\"noise_filter_type_label\", null);\n        let index = 0;\n        for (const [name, value] of kitValues) {\n            show(name, [12 + index * 84, 29, 82, 54]);\n            panel.getnamed(name).message(\"set\", value);\n            index++;\n        }\n        refreshReadStatus();\n        refreshCommandHints();\n    } else {\n        hideParameters(kitParameters);\n        panel.getnamed(\"pad_selector\").setattr(\"ignoreclick\", boundPad ? 1 : 0);\n        panel.getnamed(\"page_selector\").message(\"set\", 0);\n        page(0);\n        pad(boundPad || selectedPad);\n    }\n}\n\nfunction port(...nameParts) {\n    const name = nameParts.join(\" \").trim();\n    if (!name) {\n        error(\"nord.remote: send port followed by a MIDI output name.\\n\");\n        return;\n    }\n    portConfigured = true;\n    outlet(0, \"port\", name);\n}\n\nfunction page(index) {\n    if (!initialized || kitOnly || !Number.isInteger(index) || !sections[index]) return;\n\n    const visible = sections[index];\n    for (const name of padParameters.keys()) {\n        const slot = visible.indexOf(name);\n        const x = 126 + slot * 90;\n        if (name === \"noise_filter_type\") {\n            show(\"noise_filter_type_label\", slot < 0 ? null : [x, 16, 100, 20]);\n            show(name, slot < 0 ? null : [x, 39, 100, 22]);\n        } else {\n            show(name, slot < 0 ? null : [x, 17, 88, 54]);\n        }\n    }\n}\n\nfunction pad(number) {\n    if (!initialized || kitOnly || !validPad(number)) return;\n    if (boundPad && number !== boundPad) {\n        panel.getnamed(\"pad_selector\").message(\"set\", boundPad - 1);\n        return;\n    }\n\n    selectedPad = number;\n    panel.getnamed(\"pad_selector\").message(\"set\", number - 1);\n    for (const [name, value] of padValues[number - 1]) setDial(name, value);\n    refreshReadStatus();\n    refreshCommandHints();\n}\n\nfunction dial(name, value) {\n    if (kitOnly) kit(name, value);\n    else if (name === \"tone_decay\") {\n        if (Number.isInteger(value) && value >= 0 && value <= 50) param(selectedPad, name, Math.ceil(value * 127 / 50));\n    } else param(selectedPad, name, value);\n}\n\nfunction randomize() {\n    if (!initialized || kitOnly) return;\n\n    for (const [name, parameter] of padParameters) {\n        const step = parameter.fineCC === undefined ? 1 : 0.5;\n        const choices = parameterMaximum(parameter) / step + 1;\n        const value = Math.floor(Math.random() * choices) * step;\n        param(selectedPad, name, value);\n    }\n}\n\nfunction param(number, name, value) {\n    if (!initialized || kitOnly || !validPad(number) || (boundPad && number !== boundPad)) return;\n    applyParameter(padParameters, padValues[number - 1], readPads[number - 1], name, value, padChannels[number - 1], number);\n}\n\nfunction kit(name, value) {\n    if (!initialized || !kitOnly) return;\n    applyParameter(kitParameters, kitValues, readKit, name, value, kitChannel, 0);\n}\n\nfunction applyParameter(parameters, state, readback, name, value, channel, padNumber) {\n    const parameter = parameters.get(name);\n    if (!parameter) {\n        error(\"nord.remote: unknown parameter \" + name + \".\\n\");\n        return;\n    }\n\n    const maximum = parameterMaximum(parameter);\n    const isPitch = parameter.fineCC !== undefined;\n    if (!Number.isFinite(value) || value < 0 || value > maximum || (!isPitch && !Number.isInteger(value))) {\n        const units = isPitch ? \"a pitch\" : \"an integer\";\n        error(\"nord.remote: \" + name + \" expects \" + units + \" from 0 to \" + maximum + \".\\n\");\n        return;\n    }\n\n    const storedValue = isPitch ? Math.round(value * 2) / 2 : value;\n    if (state.get(name) !== storedValue) {\n        readback.delete(name);\n        if (isPitch) pitchBytes[padNumber - 1] = { coarse: null, fine: null };\n    }\n    state.set(name, storedValue);\n    if (padNumber === 0 || padNumber === selectedPad) {\n        setDial(name, storedValue);\n        refreshReadStatus();\n    }\n\n    const coarse = Math.floor(storedValue);\n    outlet(2, channel);\n    outlet(1, parameter.cc);\n    outlet(0, parameter.ccValues ? parameter.ccValues[storedValue] : coarse);\n    if (isPitch) {\n        outlet(1, parameter.fineCC);\n        outlet(0, (storedValue - coarse) * 128);\n    }\n}\napplyParameter.local = 1;\n\nfunction kit_read_reset() {\n    if (!initialized) return;\n    readKit.clear();\n    for (const fields of readPads) fields.clear();\n    for (const pitch of pitchBytes) {\n        pitch.coarse = null;\n        pitch.fine = null;\n    }\n    refreshReadStatus();\n}\n\nfunction readparam(number, name, value) {\n    if (!initialized || kitOnly || !validPad(number) || (boundPad && number !== boundPad)) return;\n    const parameter = padParameters.get(name);\n    if (!parameter || !Number.isFinite(value) || value < 0 || value > parameterMaximum(parameter)) return;\n    observe(padValues[number - 1], readPads[number - 1], name, value, number === selectedPad);\n}\n\nfunction midi(channel, cc, value) {\n    if (!initialized || !Number.isInteger(channel) || channel < 1 || channel > 16 ||\n        !Number.isInteger(cc) || cc < 0 || cc > 127 || !Number.isInteger(value) || value < 0 || value > 127) return;\n\n    if (channel === kitChannel && cc === 70) {\n        hardwarePad = value >= 68 && value <= 73 ? value - 67 : 0;\n        return;\n    }\n\n    if (kitOnly) {\n        const name = channel === kitChannel ? kitCCs.get(cc) : undefined;\n        if (name) observe(kitValues, readKit, name, value, true);\n        return;\n    }\n\n    const padNumber = channel === kitChannel ? hardwarePad : padChannels.indexOf(channel) + 1;\n    if (!padNumber || (boundPad && padNumber !== boundPad)) return;\n    const index = padNumber - 1;\n    const pitch = padParameters.get(\"tone_pitch\");\n    const name = cc === pitch.fineCC ? \"tone_pitch\" : padCCs.get(cc);\n    if (!name) return;\n\n    let updated = value;\n    if (name === \"tone_pitch\") {\n        const pair = pitchBytes[index];\n        if (cc === pitch.cc) pair.coarse = value;\n        else if (value === 0 || value === 64) pair.fine = value;\n        else return;\n        if (pair.coarse === null || pair.fine === null) return;\n        updated = pair.coarse + pair.fine / 128;\n    } else {\n        const options = padParameters.get(name).ccValues;\n        if (options) {\n            updated = options.indexOf(value);\n            if (updated === -1) return;\n        }\n    }\n    observe(padValues[index], readPads[index], name, updated, padNumber === selectedPad);\n}\n\nfunction observe(values, readback, name, value, updatePanel) {\n    values.set(name, value);\n    readback.add(name);\n    if (updatePanel) {\n        setDial(name, value);\n        refreshReadStatus();\n    }\n}\nobserve.local = 1;\n\nfunction setDial(name, value) {\n    // The Tone Decay dial mirrors the Nord display; param and MIDI still use raw CC.\n    panel.getnamed(name).message(\"set\", name === \"tone_decay\" ? Math.floor(value * 50 / 127) : value);\n}\nsetDial.local = 1;\n\nfunction refreshReadStatus() {\n    const received = kitOnly ? readKit.size : readPads[selectedPad - 1].size;\n    const total = kitOnly ? kitParameters.size : padParameters.size;\n    panel.getnamed(\"read_status\").message(\"set\", \"Nord read \" + received + \"/\" + total);\n}\nrefreshReadStatus.local = 1;\n\nfunction parameterMaximum(parameter) {\n    return parameter.ccValues ? parameter.ccValues.length - 1 : (parameter.maximum ?? 127);\n}\nparameterMaximum.local = 1;\n\nfunction commands() {\n    if (!initialized) return;\n\n    const target = kitOnly ? \"Kit FX · MIDI channel \" + kitChannel :\n        \"Pad \" + selectedPad + \" · MIDI channel \" + padChannels[selectedPad - 1];\n    const parameters = kitOnly ? kitParameters : padParameters;\n    const values = kitOnly ? kitValues : padValues[selectedPad - 1];\n    const prefix = commandPrefix();\n    const syntax = kitOnly ? \"kit <parameter> <value>\" : \"param <pad> <parameter> <value>\";\n    const lines = [\"Nord Remote · \" + target, \"Send these messages to the left inlet.\", syntax];\n\n    for (const [name, parameter] of parameters) {\n        lines.push(prefix + name + \" \" + values.get(name) + \"   (\" + commandRange(parameter) + \")\");\n    }\n    if (!kitOnly) {\n        lines.push(\"randomize   (all implemented parameters for this voice)\");\n        if (!boundPad) lines.push(\"pad <1–6>   (select the voice shown)\");\n    }\n    lines.push(\"port <MIDI output name>   (choose the MIDI output)\");\n    messnamed(\"max\", \"maxwindow\");\n    post(lines.join(\"\\n\") + \"\\n\");\n}\n\nfunction commandPrefix() {\n    return kitOnly ? \"kit \" : \"param \" + selectedPad + \" \";\n}\ncommandPrefix.local = 1;\n\nfunction commandRange(parameter) {\n    const range = \"0–\" + parameterMaximum(parameter);\n    if (parameter.fineCC !== undefined) return range + \" in 0.5 steps, CC \" + parameter.cc + \" and \" + parameter.fineCC;\n    if (parameter.ccValues) return range + \" menu index, CC \" + parameter.cc;\n    return range + \" integer, CC \" + parameter.cc;\n}\ncommandRange.local = 1;\n\nfunction refreshCommandHints() {\n    const parameters = kitOnly ? kitParameters : padParameters;\n    const prefix = commandPrefix();\n    for (const [name, parameter] of parameters) {\n        panel.getnamed(name).setattr(\"hint\", prefix + name + \" <value> · \" + commandRange(parameter));\n    }\n}\nrefreshCommandHints.local = 1;\n\nfunction validPad(number) {\n    if (Number.isInteger(number) && number >= 1 && number <= padChannels.length) return true;\n    error(\"nord.remote: pad number must be an integer from 1 to 6.\\n\");\n    return false;\n}\nvalidPad.local = 1;\n\nfunction initialValues(parameters) {\n    return new Map(Array.from(parameters, ([name, parameter]) => [name, parameter.initial]));\n}\ninitialValues.local = 1;\n\nfunction show(name, rect) {\n    const object = panel.getnamed(name);\n    object.setattr(\"presentation\", rect ? 1 : 0);\n    if (rect) object.setattr(\"presentation_rect\", rect);\n}\nshow.local = 1;\n\nfunction hideParameters(parameters) {\n    for (const name of parameters.keys()) show(name, null);\n}\nhideParameters.local = 1;\n",
                     "filename": "none",
                     "fontface": 0,
                     "fontname": "Consolas",
@@ -376,12 +374,1272 @@
                     "numoutlets": 0,
                     "patching_rect": [
                         116,
-                        453,
-                        113,
+                        912,
+                        142,
                         22
                     ],
                     "text": "ctlout",
                     "outlettype": []
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-16",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        222,
+                        17,
+                        100,
+                        54
+                    ],
+                    "varname": "tone_pitch",
+                    "parameter_enable": 1,
+                    "presentation": 1,
+                    "presentation_rect": [
+                        216,
+                        17,
+                        88,
+                        54
+                    ],
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Tone Pitch",
+                            "parameter_shortname": "Tone Pitch",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127.5,
+                            "parameter_steps": 256,
+                            "parameter_type": 0
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-17",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "outlettype": [],
+                    "patching_rect": [
+                        540,
+                        16,
+                        124,
+                        20
+                    ],
+                    "text": "Noise Filter Type",
+                    "presentation": 1,
+                    "presentation_rect": [
+                        486,
+                        16,
+                        112,
+                        20
+                    ],
+                    "varname": "noise_filter_type_label"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-18",
+                    "maxclass": "live.menu",
+                    "numinlets": 1,
+                    "numoutlets": 3,
+                    "outlettype": [
+                        "",
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        540,
+                        39,
+                        124,
+                        22
+                    ],
+                    "varname": "noise_filter_type",
+                    "parameter_enable": 1,
+                    "presentation": 1,
+                    "presentation_rect": [
+                        486,
+                        39,
+                        100,
+                        22
+                    ],
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Noise Filter Type",
+                            "parameter_shortname": "Noise Filter Type",
+                            "parameter_enum": [
+                                "L1 · LP 12 dB",
+                                "L2 · LP 24 dB",
+                                "b1 · BP 6 dB",
+                                "b2 · BP 12 dB",
+                                "H1 · HP 12 dB",
+                                "H2 · HP 24 dB",
+                                "H3 · High Cut"
+                            ],
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 6,
+                            "parameter_type": 2
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-19",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        214,
+                        162,
+                        141,
+                        22
+                    ],
+                    "text": "prepend dial tone_pitch"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-20",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        624,
+                        125,
+                        179,
+                        22
+                    ],
+                    "text": "prepend dial noise_filter_type"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-21",
+                    "maxclass": "live.menu",
+                    "numinlets": 1,
+                    "numoutlets": 3,
+                    "outlettype": [
+                        "",
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        820,
+                        17,
+                        95,
+                        22
+                    ],
+                    "varname": "page_selector",
+                    "parameter_enable": 1,
+                    "presentation": 1,
+                    "presentation_rect": [
+                        16,
+                        66,
+                        94,
+                        20
+                    ],
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Section",
+                            "parameter_shortname": "Section",
+                            "parameter_enum": [
+                                "Quick",
+                                "Tone",
+                                "Tone Mod",
+                                "Noise",
+                                "Click / Mix",
+                                "Pad FX"
+                            ],
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 5,
+                            "parameter_type": 2
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-22",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        820,
+                        55,
+                        95,
+                        22
+                    ],
+                    "text": "prepend page"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-23",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "outlettype": [],
+                    "patching_rect": [
+                        820,
+                        89,
+                        85,
+                        20
+                    ],
+                    "varname": "kit_label",
+                    "text": "Kit FX"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-24",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        20,
+                        257,
+                        100,
+                        54
+                    ],
+                    "varname": "tone_level",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Tone Level",
+                            "parameter_shortname": "Tone Level",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-25",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        20,
+                        321,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial tone_level"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-26",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        215,
+                        257,
+                        100,
+                        54
+                    ],
+                    "varname": "tone_freq",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Tone Freq",
+                            "parameter_shortname": "Tone Freq",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-27",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        215,
+                        321,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial tone_freq"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-28",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        410,
+                        257,
+                        100,
+                        54
+                    ],
+                    "varname": "tone_dyn_filter",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Tone Dyn Filter",
+                            "parameter_shortname": "Tone Dyn Filter",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-29",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        410,
+                        321,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial tone_dyn_filter"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-30",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        605,
+                        257,
+                        100,
+                        54
+                    ],
+                    "varname": "tone_bend_amount",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Bend Amount",
+                            "parameter_shortname": "Bend Amount",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-31",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        605,
+                        321,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial tone_bend_amount"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-32",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        800,
+                        257,
+                        100,
+                        54
+                    ],
+                    "varname": "tone_bend_time",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Bend Time",
+                            "parameter_shortname": "Bend Time",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-33",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        800,
+                        321,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial tone_bend_time"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-34",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        20,
+                        362,
+                        100,
+                        54
+                    ],
+                    "varname": "noise_dyn_filter",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Noise Dyn Filter",
+                            "parameter_shortname": "Noise Dyn Filter",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-35",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        20,
+                        426,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial noise_dyn_filter"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-36",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        215,
+                        362,
+                        100,
+                        54
+                    ],
+                    "varname": "noise_filter_resonance",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Resonance",
+                            "parameter_shortname": "Resonance",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-37",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        215,
+                        426,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial noise_filter_resonance"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-38",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        410,
+                        362,
+                        100,
+                        54
+                    ],
+                    "varname": "noise_decay",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Noise Decay",
+                            "parameter_shortname": "Noise Decay",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-39",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        410,
+                        426,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial noise_decay"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-40",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        605,
+                        362,
+                        100,
+                        54
+                    ],
+                    "varname": "click_level",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Click Level",
+                            "parameter_shortname": "Click Level",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-41",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        605,
+                        426,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial click_level"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-42",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        800,
+                        362,
+                        100,
+                        54
+                    ],
+                    "varname": "level",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Pad Level",
+                            "parameter_shortname": "Pad Level",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-43",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        800,
+                        426,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial level"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-44",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        20,
+                        467,
+                        100,
+                        54
+                    ],
+                    "varname": "pan",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Pan",
+                            "parameter_shortname": "Pan",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-45",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        20,
+                        531,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial pan"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-46",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        215,
+                        467,
+                        100,
+                        54
+                    ],
+                    "varname": "eq_freq",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "EQ Freq",
+                            "parameter_shortname": "EQ Freq",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-47",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        215,
+                        531,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial eq_freq"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-48",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        410,
+                        467,
+                        100,
+                        54
+                    ],
+                    "varname": "eq_gain",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "EQ Gain",
+                            "parameter_shortname": "EQ Gain",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-49",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        410,
+                        531,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial eq_gain"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-50",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        605,
+                        467,
+                        100,
+                        54
+                    ],
+                    "varname": "dist_amount",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Dist Amount",
+                            "parameter_shortname": "Dist Amount",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-51",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        605,
+                        531,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial dist_amount"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-52",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        800,
+                        467,
+                        100,
+                        54
+                    ],
+                    "varname": "delay_amount",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Delay Amount",
+                            "parameter_shortname": "Delay Amount",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-53",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        800,
+                        531,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial delay_amount"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-54",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        20,
+                        572,
+                        100,
+                        54
+                    ],
+                    "varname": "reverb_amount",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Reverb Amount",
+                            "parameter_shortname": "Reverb Amount",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-55",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        20,
+                        636,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial reverb_amount"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-56",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        215,
+                        572,
+                        100,
+                        54
+                    ],
+                    "varname": "delay_rate",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Delay Rate",
+                            "parameter_shortname": "Delay Rate",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-57",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        215,
+                        636,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial delay_rate"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-58",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        410,
+                        572,
+                        100,
+                        54
+                    ],
+                    "varname": "delay_feedback",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Delay Feedback",
+                            "parameter_shortname": "Delay Feedback",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-59",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        410,
+                        636,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial delay_feedback"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-60",
+                    "maxclass": "live.dial",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "float"
+                    ],
+                    "patching_rect": [
+                        605,
+                        572,
+                        100,
+                        54
+                    ],
+                    "varname": "reverb_color",
+                    "parameter_enable": 1,
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_longname": "Reverb Color",
+                            "parameter_shortname": "Reverb Color",
+                            "parameter_mmin": 0,
+                            "parameter_mmax": 127,
+                            "parameter_type": 1
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-61",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        605,
+                        636,
+                        190,
+                        22
+                    ],
+                    "text": "prepend dial reverb_color"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-62",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "varname": "read_status",
+                    "text": "Nord read 0/21",
+                    "patching_rect": [
+                        820,
+                        120,
+                        171,
+                        20
+                    ],
+                    "presentation": 1,
+                    "presentation_rect": [
+                        126,
+                        72,
+                        210,
+                        18
+                    ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-63",
+                    "maxclass": "live.text",
+                    "mode": 0,
+                    "text": "Randomize",
+                    "varname": "randomize_voice",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        ""
+                    ],
+                    "parameter_enable": 1,
+                    "patching_rect": [
+                        820,
+                        153,
+                        94,
+                        22
+                    ],
+                    "presentation": 1,
+                    "presentation_rect": [
+                        572,
+                        72,
+                        94,
+                        20
+                    ],
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_enum": [
+                                "off",
+                                "on"
+                            ],
+                            "parameter_invisible": 2,
+                            "parameter_mmax": 1,
+                            "parameter_longname": "Randomize Voice",
+                            "parameter_shortname": "Randomize Voice",
+                            "parameter_type": 2
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-64",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "text": "randomize",
+                    "patching_rect": [
+                        820,
+                        188,
+                        78,
+                        22
+                    ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-65",
+                    "maxclass": "live.text",
+                    "mode": 0,
+                    "text": "Commands",
+                    "varname": "command_help",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        ""
+                    ],
+                    "parameter_enable": 1,
+                    "patching_rect": [
+                        820,
+                        223,
+                        85,
+                        22
+                    ],
+                    "presentation": 1,
+                    "presentation_rect": [
+                        479,
+                        72,
+                        85,
+                        20
+                    ],
+                    "hint": "Show parameter names, ranges, and example messages in the Max Console.",
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_enum": [
+                                "off",
+                                "on"
+                            ],
+                            "parameter_invisible": 2,
+                            "parameter_mmax": 1,
+                            "parameter_longname": "Remote Commands",
+                            "parameter_shortname": "Commands",
+                            "parameter_type": 2
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-66",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "text": "commands",
+                    "patching_rect": [
+                        921,
+                        223,
+                        78,
+                        22
+                    ]
                 }
             }
         ],
@@ -569,11 +1827,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-14",
-                        3
+                        "obj-16",
+                        0
                     ],
                     "destination": [
-                        "obj-2",
+                        "obj-19",
                         0
                     ]
                 }
@@ -581,11 +1839,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-14",
-                        4
+                        "obj-19",
+                        0
                     ],
                     "destination": [
-                        "obj-3",
+                        "obj-14",
                         0
                     ]
                 }
@@ -593,11 +1851,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-14",
-                        5
+                        "obj-18",
+                        0
                     ],
                     "destination": [
-                        "obj-4",
+                        "obj-20",
                         0
                     ]
                 }
@@ -605,11 +1863,539 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-14",
-                        6
+                        "obj-20",
+                        0
                     ],
                     "destination": [
-                        "obj-5",
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-21",
+                        0
+                    ],
+                    "destination": [
+                        "obj-22",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-22",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-24",
+                        0
+                    ],
+                    "destination": [
+                        "obj-25",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-25",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-26",
+                        0
+                    ],
+                    "destination": [
+                        "obj-27",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-27",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-28",
+                        0
+                    ],
+                    "destination": [
+                        "obj-29",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-29",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-30",
+                        0
+                    ],
+                    "destination": [
+                        "obj-31",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-31",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-32",
+                        0
+                    ],
+                    "destination": [
+                        "obj-33",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-33",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-34",
+                        0
+                    ],
+                    "destination": [
+                        "obj-35",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-35",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-36",
+                        0
+                    ],
+                    "destination": [
+                        "obj-37",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-37",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-38",
+                        0
+                    ],
+                    "destination": [
+                        "obj-39",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-39",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-40",
+                        0
+                    ],
+                    "destination": [
+                        "obj-41",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-41",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-42",
+                        0
+                    ],
+                    "destination": [
+                        "obj-43",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-43",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-44",
+                        0
+                    ],
+                    "destination": [
+                        "obj-45",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-45",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-46",
+                        0
+                    ],
+                    "destination": [
+                        "obj-47",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-47",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-48",
+                        0
+                    ],
+                    "destination": [
+                        "obj-49",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-49",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-50",
+                        0
+                    ],
+                    "destination": [
+                        "obj-51",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-51",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-52",
+                        0
+                    ],
+                    "destination": [
+                        "obj-53",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-53",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-54",
+                        0
+                    ],
+                    "destination": [
+                        "obj-55",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-55",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-56",
+                        0
+                    ],
+                    "destination": [
+                        "obj-57",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-57",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-58",
+                        0
+                    ],
+                    "destination": [
+                        "obj-59",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-59",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-60",
+                        0
+                    ],
+                    "destination": [
+                        "obj-61",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-61",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-63",
+                        0
+                    ],
+                    "destination": [
+                        "obj-64",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-64",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-65",
+                        0
+                    ],
+                    "destination": [
+                        "obj-66",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-66",
+                        0
+                    ],
+                    "destination": [
+                        "obj-14",
                         0
                     ]
                 }
