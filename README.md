@@ -6,6 +6,12 @@ A workspace for building Max 9 patches with Codex and [ersatzben/maxmsp-mcp](htt
 
 Ask Codex **“Create a new Max patch called My Project.”** It will create a folder under `patches/`, copy the [upstream starter](templates/maxmsp/), and link to the project's working file, `patch.maxpat`. Open it in Max and ask Codex for help when you want it.
 
+## Shared Max patches
+
+The [Max patch library](library/) contains reusable patchers. In Max, open **Options → File Preferences** and add the `library` folder from your local checkout once per machine. This lets Max find shared patchers by name, including when it saves a `bpatcher` reference without its relative path.
+
+[Nord Remote](library/nord.remote.maxpat) is used by the [Nord Drum 3P sequencer](patches/nord-drum-3p/patch.maxpat) and the [remote demo](patches/nord.remote/patch.maxpat). To use it in another patch, create a `nord.remote` object or load `nord.remote.maxpat` in a `bpatcher`. Commit and push edits to the library file, then pull and reopen the host patches on your other machines.
+
 ## Connect a patch to MCP
 
 1. Open the project’s `patch.maxpat` in standalone Max 9. On the **install** tab, click **script npm install** once per project copy.
