@@ -1,13 +1,13 @@
 # Nord Drum 3P Remote
 
-Open [patch.maxpat](patch.maxpat) in Max 9 for six pad panels, a shared Kit FX panel, and a 16-step sequencer. The demo and other host patches load the same [reusable remote](../../library/nord.remote.maxpat).
+Open [patch.maxpat](patch.maxpat) in Max 9 for the six-voice editor, kit library, and a 16-step sequencer. Buttons **1–6** switch the voice shown in the editor. Its controls are grouped into Noise, Click, Voice Sends, Tone, Mix, and EQ and Distortion. The kit selector and the shared **Kit FX** controls stay visible as you switch voices.
 
 ## First use
 
-1. In Max, add this checkout's `library` folder under **Options → File Preferences**. Do this once per machine so Max can find `nord.remote` by name.
+1. In Max, add this checkout's `library` folder under **Options → File Preferences**. Do this once per machine so the editor can find its shared voice and kit panels by name.
 2. Connect your interface's MIDI Out to the Nord's MIDI In. On the Nord, use global MIDI channel **11** for triggering pads and individual channels **5–10** for pad controls. Set **CC** to **Receive** or **Send/Receive**.
 3. Open the demo's **main** tab and lock the patch. The MIDI output defaults to **Steinberg UR44-1**. If your interface name differs, edit the **MIDI output port** message and click it.
-4. Click an **Audition** button to check playback. Pick a section on that pad's panel to edit its sound. The six audition notes are `60 62 64 65 67 69` on global channel 11.
+4. Click an **Audition** note to check playback. Use the editor's numbered voice buttons to choose which voice to edit. The six audition notes are `60 62 64 65 67 69` on global channel 11.
 
 ## Play and save a sequence
 
@@ -17,15 +17,19 @@ Click cells in the **Step Sequencer** and turn on **Run**. Rows 1–6 select pad
 
 ## Recall and capture kits
 
-The **Nord Kit** panel above the six pads opens the shared library of 296 kits. Pick a kit in the menu or click `loadkit A01` or `loadkit A02`. Recall sends the complete kit to the configured MIDI output and silently updates **Tone Decay** on all six pads. The remaining fields still need a SysEx mapping. The **Nord read** counters show which panel values Max has read.
+The **Nord Kit** section at the top of the editor opens the shared library of 296 kits. Pick a kit in the menu or click `loadkit A01` or `loadkit A02`. Recall sends the complete kit to the configured MIDI output and silently updates **Tone Decay** for all six voices. The remaining fields still need a SysEx mapping. The **Nord read** counts cover the selected voice and the shared FX.
 
 Click **Save Kit As…** and enter a new name. On the Nord, use **Shift + MIDI** to find **Send**, then press **Drum Kit Select**. The new preset is selected in the menu as soon as the dump is saved. Each preset gets its own `.syx` file next to `library/nord-kits/nord-kits.json`. If the name already exists, choose another name.
 
 **Capture Kit** uses a timestamped name. For automation, send `savekit "My Kit"` before triggering Send Dump. The existing `capture "My Kit"` example also accepts a name.
 
-To reuse the kit panel, load [nord.kit.maxpat](../../library/nord.kit.maxpat) once per Nord in a `bpatcher`. Connect the Nord's raw MIDI input to its inlet and its first outlet to the Nord's `midiout`. Connect the second outlet to your pad and Kit FX panels for silent readback. The remaining outlets report status and byte count. Send `loadkit <id>` to its inlet for automation. If you relocate the library, send `library "<folder path>"` with the folder containing `nord-kits.json`.
+## Reuse the editor in another patch
 
-## Reuse the remote in another patch
+Load [nord.editor.maxpat](../../library/nord.editor.maxpat) in one `bpatcher` per Nord. Use a presentation rectangle of **688 × 476**. Send `port "<output name>"` and `inputport "<input name>"` to the left inlet to set the MIDI interface. The default global channel is **11**. Set the bpatcher's first argument to a different global channel if needed.
+
+The left inlet accepts voice, parameter, and kit messages including `pad 2`, `param 2 noise_filter_freq 64`, `kit delay_feedback 32`, and `loadkit A02`. Send MIDI note numbers to the right inlet, or send `note <number>` to the left inlet. The outlets report incoming CC as `value CC channel`, Program Change, kit status, and SysEx byte count. If you relocate the preset library, send `library "<folder path>"` with the folder containing `nord-kits.json`.
+
+## Reuse a compact remote
 
 Load `nord.remote.maxpat` in a `bpatcher` for the panel, or use a `nord.remote` abstraction for message-only control. Send messages to its left inlet.
 
@@ -37,7 +41,7 @@ Pad panels have **Quick**, **Tone**, **Tone Mod**, **Noise**, **Click / Mix**, a
 
 ## Send automation messages
 
-Click **Automation Examples** in the demo to build a message for any implemented parameter. Set the pad, parameter, and value, then click the generated message to send it. The example window also has a selectable panel for trying `pad`, `randomize`, `commands`, and simulated MIDI readback. The **Commands** button on any panel lists its parameters and values in the Max Console. Hover over a control in the locked panel to see its message syntax.
+Click **Automation Examples** in the demo to build a message for any implemented parameter. Set the pad, parameter, and value, then click the generated message to send it to the editor. The example window also lets you try `pad`, `randomize`, `commands`, and simulated MIDI readback. The **Commands** button lists the available parameters and values in the Max Console. Hover over a control in the locked editor to see its message syntax.
 
 The **Filter LFO** sends `param 2 noise_filter_freq <value>` while **Run** is on. **Rate** is in Hz. **Center** and **Depth** use MIDI CC units. **Sine** sweeps the filter, and **Stepped Random** picks one value per cycle and holds it. The readout shows the last value sent. When you turn **Run** off, the filter stays at that value.
 

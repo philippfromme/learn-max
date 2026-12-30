@@ -36,7 +36,12 @@
                                 "box": {
                                     "id": "obj-109",
                                     "maxclass": "bpatcher",
-                                    "patching_rect": [ 20, 191, 680, 88 ],
+                                    "patching_rect": [
+                                        20,
+                                        191,
+                                        688,
+                                        476
+                                    ],
                                     "args": [],
                                     "bgmode": 0,
                                     "border": 1,
@@ -45,76 +50,103 @@
                                     "enablevscroll": 0,
                                     "lockeddragscroll": 0,
                                     "lockedsize": 0,
-                                    "name": "Patcher:/../../library/nord.kit.maxpat",
-                                    "numinlets": 1,
+                                    "name": "Patcher:/../../library/nord.editor.maxpat",
+                                    "numinlets": 2,
                                     "numoutlets": 4,
-                                    "offset": [ 0, 0 ],
+                                    "offset": [
+                                        0,
+                                        0
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 20, 191, 680, 88 ],
-                                    "varname": "nord_kit",
+                                    "presentation_rect": [
+                                        20,
+                                        191,
+                                        688,
+                                        476
+                                    ],
+                                    "varname": "nord_editor",
                                     "viewvisibility": 1,
-                                    "outlettype": [ "int", "", "", "int" ]
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-110",
-                                    "maxclass": "newobj",
-                                    "patching_rect": [ 1110, 928, 190, 22 ],
-                                    "text": "midiout \"Steinberg UR44-1\"",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "outlettype": []
+                                    "outlettype": [
+                                        "",
+                                        "int",
+                                        "",
+                                        "int"
+                                    ]
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-111",
                                     "maxclass": "message",
-                                    "patching_rect": [ 180, 157, 94, 22 ],
+                                    "patching_rect": [
+                                        180,
+                                        157,
+                                        94,
+                                        22
+                                    ],
                                     "text": "loadkit A01",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "outlettype": [ "" ],
+                                    "outlettype": [
+                                        ""
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 180, 157, 94, 22 ]
+                                    "presentation_rect": [
+                                        180,
+                                        157,
+                                        94,
+                                        22
+                                    ]
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-112",
                                     "maxclass": "message",
-                                    "patching_rect": [ 282, 157, 94, 22 ],
+                                    "patching_rect": [
+                                        282,
+                                        157,
+                                        94,
+                                        22
+                                    ],
                                     "text": "loadkit A02",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "outlettype": [ "" ],
+                                    "outlettype": [
+                                        ""
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 282, 157, 94, 22 ]
+                                    "presentation_rect": [
+                                        282,
+                                        157,
+                                        94,
+                                        22
+                                    ]
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-113",
                                     "maxclass": "message",
-                                    "patching_rect": [ 384, 157, 120, 22 ],
+                                    "patching_rect": [
+                                        384,
+                                        157,
+                                        120,
+                                        22
+                                    ],
                                     "text": "capture \"My Kit\"",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "outlettype": [ "" ],
+                                    "outlettype": [
+                                        ""
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 384, 157, 120, 22 ]
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-106",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 8,
-                                    "outlettype": [ "", "", "", "int", "int", "", "int", "" ],
-                                    "patching_rect": [ 1320, 625, 70, 22 ],
-                                    "text": "midiparse"
+                                    "presentation_rect": [
+                                        384,
+                                        157,
+                                        120,
+                                        22
+                                    ]
                                 }
                             },
                             {
@@ -123,12 +155,25 @@
                                     "maxclass": "number",
                                     "numinlets": 1,
                                     "numoutlets": 2,
-                                    "outlettype": [ "", "bang" ],
+                                    "outlettype": [
+                                        "",
+                                        "bang"
+                                    ],
                                     "ignoreclick": 1,
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 1320, 655, 52, 22 ],
+                                    "patching_rect": [
+                                        1320,
+                                        655,
+                                        52,
+                                        22
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 772, 180, 52, 22 ]
+                                    "presentation_rect": [
+                                        772,
+                                        180,
+                                        52,
+                                        22
+                                    ]
                                 }
                             },
                             {
@@ -137,9 +182,19 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 1378, 656, 149, 20 ],
+                                    "patching_rect": [
+                                        1378,
+                                        656,
+                                        149,
+                                        20
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 830, 181, 149, 20 ],
+                                    "presentation_rect": [
+                                        830,
+                                        181,
+                                        149,
+                                        20
+                                    ],
                                     "text": "Program Change"
                                 }
                             },
@@ -166,7 +221,7 @@
                                     "presentation": 1,
                                     "presentation_rect": [
                                         772,
-                                        792,
+                                        698,
                                         124,
                                         22
                                     ],
@@ -245,7 +300,7 @@
                                     "presentation": 1,
                                     "presentation_rect": [
                                         897,
-                                        735,
+                                        641,
                                         127,
                                         22
                                     ],
@@ -299,7 +354,7 @@
                                     "presentation": 1,
                                     "presentation_rect": [
                                         772,
-                                        765,
+                                        671,
                                         270,
                                         20
                                     ]
@@ -730,7 +785,7 @@
                                                         180,
                                                         20
                                                     ],
-                                                    "text": "Selectable remote",
+                                                    "text": "Voice commands",
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         20,
@@ -903,47 +958,13 @@
                                                         625,
                                                         20
                                                     ],
-                                                    "text": "The midi example simulates Pad 2 readback. Select Pad 2 to see the dial update.",
+                                                    "text": "Use pad 2, then midi 6 50 80 to test silent readback in the editor.",
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         20,
                                                         237,
                                                         625,
                                                         20
-                                                    ]
-                                                }
-                                            },
-                                            {
-                                                "box": {
-                                                    "id": "obj-19",
-                                                    "maxclass": "bpatcher",
-                                                    "numinlets": 1,
-                                                    "numoutlets": 0,
-                                                    "outlettype": [],
-                                                    "patching_rect": [
-                                                        20,
-                                                        294,
-                                                        680,
-                                                        94
-                                                    ],
-                                                    "name": "Patcher:/../../library/nord.remote.maxpat",
-                                                    "varname": "automation_example_selectable",
-                                                    "offset": [
-                                                        0,
-                                                        0
-                                                    ],
-                                                    "border": 1,
-                                                    "bgmode": 0,
-                                                    "clickthrough": 0,
-                                                    "enablehscroll": 0,
-                                                    "enablevscroll": 0,
-                                                    "viewvisibility": 1,
-                                                    "presentation": 1,
-                                                    "presentation_rect": [
-                                                        20,
-                                                        264,
-                                                        680,
-                                                        94
                                                     ]
                                                 }
                                             },
@@ -999,7 +1020,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         20,
-                                                        377,
+                                                        272,
                                                         96,
                                                         20
                                                     ]
@@ -1021,7 +1042,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         118,
-                                                        377,
+                                                        272,
                                                         281,
                                                         20
                                                     ]
@@ -1043,7 +1064,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         48,
-                                                        407,
+                                                        302,
                                                         54,
                                                         20
                                                     ]
@@ -1069,7 +1090,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         20,
-                                                        406,
+                                                        301,
                                                         21,
                                                         21
                                                     ],
@@ -1108,7 +1129,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         20,
-                                                        434,
+                                                        329,
                                                         73,
                                                         20
                                                     ]
@@ -1130,7 +1151,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         112,
-                                                        434,
+                                                        329,
                                                         70,
                                                         20
                                                     ]
@@ -1152,7 +1173,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         203,
-                                                        434,
+                                                        329,
                                                         70,
                                                         20
                                                     ]
@@ -1174,7 +1195,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         294,
-                                                        434,
+                                                        329,
                                                         129,
                                                         20
                                                     ]
@@ -1201,7 +1222,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         20,
-                                                        459,
+                                                        354,
                                                         74,
                                                         17
                                                     ],
@@ -1241,7 +1262,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         112,
-                                                        459,
+                                                        354,
                                                         74,
                                                         17
                                                     ],
@@ -1281,7 +1302,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         203,
-                                                        459,
+                                                        354,
                                                         74,
                                                         17
                                                     ],
@@ -1322,7 +1343,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         294,
-                                                        457,
+                                                        352,
                                                         147,
                                                         22
                                                     ],
@@ -1361,7 +1382,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         20,
-                                                        490,
+                                                        385,
                                                         164,
                                                         22
                                                     ]
@@ -1388,7 +1409,7 @@
                                                     "presentation": 1,
                                                     "presentation_rect": [
                                                         195,
-                                                        489,
+                                                        384,
                                                         59,
                                                         22
                                                     ]
@@ -3466,7 +3487,7 @@
                                                         0
                                                     ],
                                                     "destination": [
-                                                        "obj-19",
+                                                        "obj-25",
                                                         0
                                                     ]
                                                 }
@@ -3478,7 +3499,7 @@
                                                         0
                                                     ],
                                                     "destination": [
-                                                        "obj-19",
+                                                        "obj-25",
                                                         0
                                                     ]
                                                 }
@@ -3490,7 +3511,7 @@
                                                         0
                                                     ],
                                                     "destination": [
-                                                        "obj-19",
+                                                        "obj-25",
                                                         0
                                                     ]
                                                 }
@@ -3502,7 +3523,7 @@
                                                         0
                                                     ],
                                                     "destination": [
-                                                        "obj-19",
+                                                        "obj-25",
                                                         0
                                                     ]
                                                 }
@@ -3514,7 +3535,7 @@
                                                         0
                                                     ],
                                                     "destination": [
-                                                        "obj-19",
+                                                        "obj-25",
                                                         0
                                                     ]
                                                 }
@@ -3526,19 +3547,7 @@
                                                         0
                                                     ],
                                                     "destination": [
-                                                        "obj-19",
-                                                        0
-                                                    ]
-                                                }
-                                            },
-                                            {
-                                                "patchline": {
-                                                    "source": [
-                                                        "obj-24",
-                                                        0
-                                                    ],
-                                                    "destination": [
-                                                        "obj-19",
+                                                        "obj-25",
                                                         0
                                                     ]
                                                 }
@@ -3732,62 +3741,6 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-79",
-                                    "maxclass": "newobj",
-                                    "numinlets": 3,
-                                    "numoutlets": 3,
-                                    "outlettype": [
-                                        "",
-                                        "",
-                                        ""
-                                    ],
-                                    "patching_rect": [
-                                        1110,
-                                        100,
-                                        79,
-                                        22
-                                    ],
-                                    "text": "buddy 3"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-80",
-                                    "maxclass": "newobj",
-                                    "numinlets": 3,
-                                    "numoutlets": 1,
-                                    "outlettype": [
-                                        ""
-                                    ],
-                                    "patching_rect": [
-                                        1110,
-                                        130,
-                                        79,
-                                        22
-                                    ],
-                                    "text": "pack i i i"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-81",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [
-                                        ""
-                                    ],
-                                    "patching_rect": [
-                                        1215,
-                                        130,
-                                        100,
-                                        22
-                                    ],
-                                    "text": "midi $3 $2 $1"
-                                }
-                            },
-                            {
-                                "box": {
                                     "id": "obj-82",
                                     "maxclass": "message",
                                     "numinlets": 2,
@@ -3857,7 +3810,7 @@
                                     "presentation": 1,
                                     "presentation_rect": [
                                         772,
-                                        638,
+                                        544,
                                         230,
                                         20
                                     ],
@@ -3882,11 +3835,11 @@
                                     "presentation": 1,
                                     "presentation_rect": [
                                         772,
-                                        666,
+                                        572,
                                         180,
                                         22
                                     ],
-                                    "text": "port \"Steinberg UR44-1\""
+                                    "text": "inputport \"Steinberg UR44-1\""
                                 }
                             },
                             {
@@ -3905,24 +3858,6 @@
                                         22
                                     ],
                                     "text": "loadbang"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-88",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "outlettype": [
-                                        "int"
-                                    ],
-                                    "patching_rect": [
-                                        1110,
-                                        641,
-                                        175,
-                                        22
-                                    ],
-                                    "text": "midiin \"Steinberg UR44-1\""
                                 }
                             },
                             {
@@ -3946,7 +3881,7 @@
                                     "presentation": 1,
                                     "presentation_rect": [
                                         772,
-                                        704,
+                                        610,
                                         53,
                                         22
                                     ]
@@ -3967,7 +3902,7 @@
                                     "presentation": 1,
                                     "presentation_rect": [
                                         831,
-                                        705,
+                                        611,
                                         170,
                                         20
                                     ],
@@ -3995,7 +3930,7 @@
                                     "presentation": 1,
                                     "presentation_rect": [
                                         772,
-                                        735,
+                                        641,
                                         114,
                                         22
                                     ],
@@ -4254,45 +4189,6 @@
                                         22
                                     ],
                                     "text": "clear"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [
-                                        "kit",
-                                        11
-                                    ],
-                                    "bgmode": 0,
-                                    "border": 1,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-72",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "Patcher:/../../library/nord.remote.maxpat",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "offset": [
-                                        0,
-                                        0
-                                    ],
-                                    "patching_rect": [
-                                        772,
-                                        527,
-                                        264,
-                                        94
-                                    ],
-                                    "presentation": 1,
-                                    "presentation_rect": [
-                                        772,
-                                        527,
-                                        264,
-                                        94
-                                    ],
-                                    "varname": "nord_remote_kit_fx",
-                                    "viewvisibility": 1
                                 }
                             },
                             {
@@ -5717,26 +5613,6 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-15",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 3,
-                                    "outlettype": [
-                                        "int",
-                                        "int",
-                                        "int"
-                                    ],
-                                    "patching_rect": [
-                                        772,
-                                        123,
-                                        194,
-                                        22
-                                    ],
-                                    "text": "ctlin \"Steinberg UR44-1\""
-                                }
-                            },
-                            {
-                                "box": {
                                     "id": "obj-16",
                                     "maxclass": "number",
                                     "numinlets": 1,
@@ -5837,85 +5713,20 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 713, 269, 58, 20 ],
+                                    "patching_rect": [
+                                        20,
+                                        680,
+                                        68,
+                                        22
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 713, 269, 58, 20 ],
+                                    "presentation_rect": [
+                                        20,
+                                        680,
+                                        68,
+                                        22
+                                    ],
                                     "text": "Audition"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-21",
-                                    "maxclass": "newobj",
-                                    "numinlets": 3,
-                                    "numoutlets": 2,
-                                    "outlettype": [
-                                        "float",
-                                        "float"
-                                    ],
-                                    "patching_rect": [
-                                        802,
-                                        761,
-                                        110,
-                                        22
-                                    ],
-                                    "text": "makenote 100 50"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-22",
-                                    "maxclass": "newobj",
-                                    "numinlets": 3,
-                                    "numoutlets": 0,
-                                    "patching_rect": [
-                                        802,
-                                        811,
-                                        110,
-                                        22
-                                    ],
-                                    "text": "noteout"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-23",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "outlettype": [
-                                        ""
-                                    ],
-                                    "patching_rect": [
-                                        928,
-                                        761,
-                                        83,
-                                        22
-                                    ],
-                                    "text": "loadmess 11"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ 1 ],
-                                    "bgmode": 0,
-                                    "border": 1,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-24",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "Patcher:/../../library/nord.remote.maxpat",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "offset": [ 0, 0 ],
-                                    "patching_rect": [ 20, 295, 680, 94 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 20, 295, 680, 94 ],
-                                    "varname": "nord_remote_pad_1",
-                                    "viewvisibility": 1
                                 }
                             },
                             {
@@ -5924,34 +5735,23 @@
                                     "maxclass": "message",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 717, 329, 36, 22 ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "patching_rect": [
+                                        95,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 717, 329, 36, 22 ],
+                                    "presentation_rect": [
+                                        95,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "text": "60"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ 2 ],
-                                    "bgmode": 0,
-                                    "border": 1,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-26",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "Patcher:/../../library/nord.remote.maxpat",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "offset": [ 0, 0 ],
-                                    "patching_rect": [ 20, 398, 680, 94 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 20, 398, 680, 94 ],
-                                    "varname": "nord_remote_pad_2",
-                                    "viewvisibility": 1
                                 }
                             },
                             {
@@ -5960,34 +5760,23 @@
                                     "maxclass": "message",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 717, 432, 36, 22 ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "patching_rect": [
+                                        142,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 717, 432, 36, 22 ],
+                                    "presentation_rect": [
+                                        142,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "text": "62"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ 3 ],
-                                    "bgmode": 0,
-                                    "border": 1,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-28",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "Patcher:/../../library/nord.remote.maxpat",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "offset": [ 0, 0 ],
-                                    "patching_rect": [ 20, 501, 680, 94 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 20, 501, 680, 94 ],
-                                    "varname": "nord_remote_pad_3",
-                                    "viewvisibility": 1
                                 }
                             },
                             {
@@ -5996,34 +5785,23 @@
                                     "maxclass": "message",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 717, 535, 36, 22 ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "patching_rect": [
+                                        189,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 717, 535, 36, 22 ],
+                                    "presentation_rect": [
+                                        189,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "text": "64"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ 4 ],
-                                    "bgmode": 0,
-                                    "border": 1,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-30",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "Patcher:/../../library/nord.remote.maxpat",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "offset": [ 0, 0 ],
-                                    "patching_rect": [ 20, 604, 680, 94 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 20, 604, 680, 94 ],
-                                    "varname": "nord_remote_pad_4",
-                                    "viewvisibility": 1
                                 }
                             },
                             {
@@ -6032,34 +5810,23 @@
                                     "maxclass": "message",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 717, 638, 36, 22 ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "patching_rect": [
+                                        236,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 717, 638, 36, 22 ],
+                                    "presentation_rect": [
+                                        236,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "text": "65"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ 5 ],
-                                    "bgmode": 0,
-                                    "border": 1,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-32",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "Patcher:/../../library/nord.remote.maxpat",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "offset": [ 0, 0 ],
-                                    "patching_rect": [ 20, 707, 680, 94 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 20, 707, 680, 94 ],
-                                    "varname": "nord_remote_pad_5",
-                                    "viewvisibility": 1
                                 }
                             },
                             {
@@ -6068,34 +5835,23 @@
                                     "maxclass": "message",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 717, 741, 36, 22 ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "patching_rect": [
+                                        283,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 717, 741, 36, 22 ],
+                                    "presentation_rect": [
+                                        283,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "text": "67"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "args": [ 6 ],
-                                    "bgmode": 0,
-                                    "border": 1,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-34",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "Patcher:/../../library/nord.remote.maxpat",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "offset": [ 0, 0 ],
-                                    "patching_rect": [ 20, 810, 680, 94 ],
-                                    "presentation": 1,
-                                    "presentation_rect": [ 20, 810, 680, 94 ],
-                                    "varname": "nord_remote_pad_6",
-                                    "viewvisibility": 1
                                 }
                             },
                             {
@@ -6104,10 +5860,22 @@
                                     "maxclass": "message",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 717, 844, 36, 22 ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "patching_rect": [
+                                        330,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 717, 844, 36, 22 ],
+                                    "presentation_rect": [
+                                        330,
+                                        680,
+                                        36,
+                                        22
+                                    ],
                                     "text": "69"
                                 }
                             }
@@ -6115,94 +5883,38 @@
                         "lines": [
                             {
                                 "patchline": {
-                                    "source": [ "obj-109", 0 ],
-                                    "destination": [ "obj-110", 0 ]
+                                    "source": [
+                                        "obj-111",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        0
+                                    ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-11", 0 ],
-                                    "destination": [ "obj-110", 0 ],
-                                    "order": 9
+                                    "source": [
+                                        "obj-112",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        0
+                                    ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-111", 0 ],
-                                    "destination": [ "obj-109", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-112", 0 ],
-                                    "destination": [ "obj-109", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-113", 0 ],
-                                    "destination": [ "obj-109", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-109", 1 ],
-                                    "destination": [ "obj-24", 0 ],
-                                    "order": 0
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-109", 1 ],
-                                    "destination": [ "obj-26", 0 ],
-                                    "order": 1
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-109", 1 ],
-                                    "destination": [ "obj-28", 0 ],
-                                    "order": 2
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-109", 1 ],
-                                    "destination": [ "obj-30", 0 ],
-                                    "order": 3
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-109", 1 ],
-                                    "destination": [ "obj-32", 0 ],
-                                    "order": 4
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-109", 1 ],
-                                    "destination": [ "obj-34", 0 ],
-                                    "order": 5
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-109", 1 ],
-                                    "destination": [ "obj-72", 0 ],
-                                    "order": 6
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-88", 0 ],
-                                    "destination": [ "obj-106", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-106", 3 ],
-                                    "destination": [ "obj-107", 0 ]
+                                    "source": [
+                                        "obj-113",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        0
+                                    ]
                                 }
                             },
                             {
@@ -6231,8 +5943,14 @@
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-105", 0 ],
-                                    "destination": [ "obj-109", 0 ]
+                                    "source": [
+                                        "obj-105",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        0
+                                    ]
                                 }
                             },
                             {
@@ -6249,14 +5967,26 @@
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-101", 0 ],
-                                    "destination": [ "obj-109", 0 ]
+                                    "source": [
+                                        "obj-101",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        0
+                                    ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-109", 2 ],
-                                    "destination": [ "obj-102", 0 ]
+                                    "source": [
+                                        "obj-109",
+                                        2
+                                    ],
+                                    "destination": [
+                                        "obj-102",
+                                        0
+                                    ]
                                 }
                             },
                             {
@@ -6297,401 +6027,12 @@
                             },
                             {
                                 "patchline": {
-                                    "source": [
-                                        "obj-11",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-99",
-                                        0
-                                    ],
-                                    "order": 8
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-81",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-99",
-                                        0
-                                    ],
-                                    "order": 7
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-99",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-72",
-                                        0
-                                    ],
-                                    "order": 0
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-99",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-24",
-                                        0
-                                    ],
-                                    "order": 1
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-99",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-26",
-                                        0
-                                    ],
-                                    "order": 2
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-99",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-28",
-                                        0
-                                    ],
-                                    "order": 3
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-99",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-30",
-                                        0
-                                    ],
-                                    "order": 4
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-99",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-32",
-                                        0
-                                    ],
-                                    "order": 5
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-99",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-34",
-                                        0
-                                    ],
-                                    "order": 6
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-22",
-                                        0
-                                    ],
-                                    "order": 0,
-                                    "source": [
-                                        "obj-11",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-24",
-                                        0
-                                    ],
-                                    "order": 6,
-                                    "source": [
-                                        "obj-11",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-26",
-                                        0
-                                    ],
-                                    "order": 5,
-                                    "source": [
-                                        "obj-11",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-28",
-                                        0
-                                    ],
-                                    "order": 4,
-                                    "source": [
-                                        "obj-11",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-30",
-                                        0
-                                    ],
-                                    "order": 3,
-                                    "source": [
-                                        "obj-11",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-32",
-                                        0
-                                    ],
-                                    "order": 2,
-                                    "source": [
-                                        "obj-11",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-34",
-                                        0
-                                    ],
-                                    "order": 1,
-                                    "source": [
-                                        "obj-11",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-72",
-                                        0
-                                    ],
-                                    "order": 7,
-                                    "source": [
-                                        "obj-11",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [
                                         "obj-11",
                                         0
                                     ],
                                     "source": [
                                         "obj-12",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-79",
-                                        2
-                                    ],
-                                    "source": [
-                                        "obj-15",
-                                        2
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-79",
-                                        1
-                                    ],
-                                    "source": [
-                                        "obj-15",
-                                        1
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-79",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-15",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-26",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-2",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-22",
-                                        1
-                                    ],
-                                    "source": [
-                                        "obj-21",
-                                        1
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-22",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-21",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-22",
-                                        2
-                                    ],
-                                    "source": [
-                                        "obj-23",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-21",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-25",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-21",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-27",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-21",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-29",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-26",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-3",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-21",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-31",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-21",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-33",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-21",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-35",
                                         0
                                     ]
                                 }
@@ -6716,18 +6057,6 @@
                                     ],
                                     "source": [
                                         "obj-39",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-26",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-4",
                                         0
                                     ]
                                 }
@@ -7049,30 +6378,6 @@
                             {
                                 "patchline": {
                                     "destination": [
-                                        "obj-26",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-6",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-26",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-7",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
                                         "obj-42",
                                         0
                                     ],
@@ -7157,171 +6462,6 @@
                             {
                                 "patchline": {
                                     "destination": [
-                                        "obj-80",
-                                        2
-                                    ],
-                                    "source": [
-                                        "obj-79",
-                                        2
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-80",
-                                        1
-                                    ],
-                                    "source": [
-                                        "obj-79",
-                                        1
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-80",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-79",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-26",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-8",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-81",
-                                        0
-                                    ],
-                                    "order": 0,
-                                    "source": [
-                                        "obj-80",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-82",
-                                        0
-                                    ],
-                                    "order": 1,
-                                    "source": [
-                                        "obj-80",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-24",
-                                        0
-                                    ],
-                                    "order": 5,
-                                    "source": [
-                                        "obj-81",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-26",
-                                        0
-                                    ],
-                                    "order": 4,
-                                    "source": [
-                                        "obj-81",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-28",
-                                        0
-                                    ],
-                                    "order": 3,
-                                    "source": [
-                                        "obj-81",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-30",
-                                        0
-                                    ],
-                                    "order": 2,
-                                    "source": [
-                                        "obj-81",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-32",
-                                        0
-                                    ],
-                                    "order": 1,
-                                    "source": [
-                                        "obj-81",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-34",
-                                        0
-                                    ],
-                                    "order": 0,
-                                    "source": [
-                                        "obj-81",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-72",
-                                        0
-                                    ],
-                                    "order": 6,
-                                    "source": [
-                                        "obj-81",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
                                         "obj-83",
                                         0
                                     ],
@@ -7370,32 +6510,6 @@
                             {
                                 "patchline": {
                                     "destination": [
-                                        "obj-15",
-                                        0
-                                    ],
-                                    "order": 1,
-                                    "source": [
-                                        "obj-86",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-88",
-                                        0
-                                    ],
-                                    "order": 0,
-                                    "source": [
-                                        "obj-86",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
                                         "obj-86",
                                         0
                                     ],
@@ -7407,14 +6521,14 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-109", 0 ],
-                                    "source": [ "obj-88", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-90", 0 ],
-                                    "source": [ "obj-109", 3 ]
+                                    "destination": [
+                                        "obj-90",
+                                        0
+                                    ],
+                                    "source": [
+                                        "obj-109",
+                                        3
+                                    ]
                                 }
                             },
                             {
@@ -7455,8 +6569,146 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-109", 0 ],
-                                    "source": [ "obj-95", 0 ]
+                                    "destination": [
+                                        "obj-109",
+                                        0
+                                    ],
+                                    "source": [
+                                        "obj-95",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-11",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-86",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-99",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-109",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-82",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-109",
+                                        1
+                                    ],
+                                    "destination": [
+                                        "obj-107",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-25",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        1
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-27",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        1
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-29",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        1
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-31",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        1
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-33",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        1
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-35",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-109",
+                                        1
+                                    ]
                                 }
                             }
                         ]
@@ -13942,705 +13194,63 @@
             }
         ],
         "parameters": {
-            "obj-1::obj-24::obj-16": [ "Tone Pitch[5]", "Tone Pitch", 0 ],
-            "obj-1::obj-24::obj-18": [ "Noise Filter Type[5]", "Noise Filter Type", 0 ],
-            "obj-1::obj-24::obj-2": [ "Pad[5]", "Pad", 0 ],
-            "obj-1::obj-24::obj-21": [ "Section", "Section", 0 ],
-            "obj-1::obj-24::obj-24": [ "Tone Level", "Tone Level", 0 ],
-            "obj-1::obj-24::obj-26": [ "Tone Freq", "Tone Freq", 0 ],
-            "obj-1::obj-24::obj-28": [ "Tone Dyn Filter", "Tone Dyn Filter", 0 ],
-            "obj-1::obj-24::obj-3": [ "Tone Decay[5]", "Tone Decay", 0 ],
-            "obj-1::obj-24::obj-30": [ "Bend Amount", "Bend Amount", 0 ],
-            "obj-1::obj-24::obj-32": [ "Bend Time", "Bend Time", 0 ],
-            "obj-1::obj-24::obj-34": [ "Noise Dyn Filter", "Noise Dyn Filter", 0 ],
-            "obj-1::obj-24::obj-36": [ "Resonance", "Resonance", 0 ],
-            "obj-1::obj-24::obj-38": [ "Noise Decay", "Noise Decay", 0 ],
-            "obj-1::obj-24::obj-4": [ "Noise Level[5]", "Noise Level", 0 ],
-            "obj-1::obj-24::obj-40": [ "Click Level", "Click Level", 0 ],
-            "obj-1::obj-24::obj-42": [ "Pad Level", "Pad Level", 0 ],
-            "obj-1::obj-24::obj-44": [ "Pan", "Pan", 0 ],
-            "obj-1::obj-24::obj-46": [ "EQ Freq", "EQ Freq", 0 ],
-            "obj-1::obj-24::obj-48": [ "EQ Gain", "EQ Gain", 0 ],
-            "obj-1::obj-24::obj-5": [ "Noise Filter Freq[5]", "Noise Filter Freq", 0 ],
-            "obj-1::obj-24::obj-50": [ "Dist Amount", "Dist Amount", 0 ],
-            "obj-1::obj-24::obj-52": [ "Delay Amount", "Delay Amount", 0 ],
-            "obj-1::obj-24::obj-54": [ "Reverb Amount", "Reverb Amount", 0 ],
-            "obj-1::obj-24::obj-56": [ "Delay Rate", "Delay Rate", 0 ],
-            "obj-1::obj-24::obj-58": [ "Delay Feedback", "Delay Feedback", 0 ],
-            "obj-1::obj-24::obj-60": [ "Reverb Color", "Reverb Color", 0 ],
-            "obj-1::obj-24::obj-63": [ "Randomize Voice[1]", "Randomize Voice", 0 ],
-            "obj-1::obj-26::obj-16": [ "Tone Pitch[4]", "Tone Pitch", 0 ],
-            "obj-1::obj-26::obj-18": [ "Noise Filter Type[4]", "Noise Filter Type", 0 ],
-            "obj-1::obj-26::obj-2": [ "Pad[4]", "Pad", 0 ],
-            "obj-1::obj-26::obj-21": [ "Section[1]", "Section", 0 ],
-            "obj-1::obj-26::obj-24": [ "Tone Level[1]", "Tone Level", 0 ],
-            "obj-1::obj-26::obj-26": [ "Tone Freq[1]", "Tone Freq", 0 ],
-            "obj-1::obj-26::obj-28": [ "Tone Dyn Filter[1]", "Tone Dyn Filter", 0 ],
-            "obj-1::obj-26::obj-3": [ "Tone Decay[4]", "Tone Decay", 0 ],
-            "obj-1::obj-26::obj-30": [ "Bend Amount[1]", "Bend Amount", 0 ],
-            "obj-1::obj-26::obj-32": [ "Bend Time[1]", "Bend Time", 0 ],
-            "obj-1::obj-26::obj-34": [ "Noise Dyn Filter[1]", "Noise Dyn Filter", 0 ],
-            "obj-1::obj-26::obj-36": [ "Resonance[1]", "Resonance", 0 ],
-            "obj-1::obj-26::obj-38": [ "Noise Decay[1]", "Noise Decay", 0 ],
-            "obj-1::obj-26::obj-4": [ "Noise Level[4]", "Noise Level", 0 ],
-            "obj-1::obj-26::obj-40": [ "Click Level[1]", "Click Level", 0 ],
-            "obj-1::obj-26::obj-42": [ "Pad Level[1]", "Pad Level", 0 ],
-            "obj-1::obj-26::obj-44": [ "Pan[1]", "Pan", 0 ],
-            "obj-1::obj-26::obj-46": [ "EQ Freq[1]", "EQ Freq", 0 ],
-            "obj-1::obj-26::obj-48": [ "EQ Gain[1]", "EQ Gain", 0 ],
-            "obj-1::obj-26::obj-5": [ "Noise Filter Freq[4]", "Noise Filter Freq", 0 ],
-            "obj-1::obj-26::obj-50": [ "Dist Amount[1]", "Dist Amount", 0 ],
-            "obj-1::obj-26::obj-52": [ "Delay Amount[1]", "Delay Amount", 0 ],
-            "obj-1::obj-26::obj-54": [ "Reverb Amount[1]", "Reverb Amount", 0 ],
-            "obj-1::obj-26::obj-56": [ "Delay Rate[1]", "Delay Rate", 0 ],
-            "obj-1::obj-26::obj-58": [ "Delay Feedback[1]", "Delay Feedback", 0 ],
-            "obj-1::obj-26::obj-60": [ "Reverb Color[1]", "Reverb Color", 0 ],
-            "obj-1::obj-26::obj-63": [ "Randomize Voice[2]", "Randomize Voice", 0 ],
-            "obj-1::obj-28::obj-16": [ "Tone Pitch[3]", "Tone Pitch", 0 ],
-            "obj-1::obj-28::obj-18": [ "Noise Filter Type[3]", "Noise Filter Type", 0 ],
-            "obj-1::obj-28::obj-2": [ "Pad[3]", "Pad", 0 ],
-            "obj-1::obj-28::obj-21": [ "Section[2]", "Section", 0 ],
-            "obj-1::obj-28::obj-24": [ "Tone Level[2]", "Tone Level", 0 ],
-            "obj-1::obj-28::obj-26": [ "Tone Freq[2]", "Tone Freq", 0 ],
-            "obj-1::obj-28::obj-28": [ "Tone Dyn Filter[2]", "Tone Dyn Filter", 0 ],
-            "obj-1::obj-28::obj-3": [ "Tone Decay[3]", "Tone Decay", 0 ],
-            "obj-1::obj-28::obj-30": [ "Bend Amount[2]", "Bend Amount", 0 ],
-            "obj-1::obj-28::obj-32": [ "Bend Time[2]", "Bend Time", 0 ],
-            "obj-1::obj-28::obj-34": [ "Noise Dyn Filter[2]", "Noise Dyn Filter", 0 ],
-            "obj-1::obj-28::obj-36": [ "Resonance[2]", "Resonance", 0 ],
-            "obj-1::obj-28::obj-38": [ "Noise Decay[2]", "Noise Decay", 0 ],
-            "obj-1::obj-28::obj-4": [ "Noise Level[3]", "Noise Level", 0 ],
-            "obj-1::obj-28::obj-40": [ "Click Level[2]", "Click Level", 0 ],
-            "obj-1::obj-28::obj-42": [ "Pad Level[2]", "Pad Level", 0 ],
-            "obj-1::obj-28::obj-44": [ "Pan[2]", "Pan", 0 ],
-            "obj-1::obj-28::obj-46": [ "EQ Freq[2]", "EQ Freq", 0 ],
-            "obj-1::obj-28::obj-48": [ "EQ Gain[2]", "EQ Gain", 0 ],
-            "obj-1::obj-28::obj-5": [ "Noise Filter Freq[3]", "Noise Filter Freq", 0 ],
-            "obj-1::obj-28::obj-50": [ "Dist Amount[2]", "Dist Amount", 0 ],
-            "obj-1::obj-28::obj-52": [ "Delay Amount[2]", "Delay Amount", 0 ],
-            "obj-1::obj-28::obj-54": [ "Reverb Amount[2]", "Reverb Amount", 0 ],
-            "obj-1::obj-28::obj-56": [ "Delay Rate[2]", "Delay Rate", 0 ],
-            "obj-1::obj-28::obj-58": [ "Delay Feedback[2]", "Delay Feedback", 0 ],
-            "obj-1::obj-28::obj-60": [ "Reverb Color[2]", "Reverb Color", 0 ],
-            "obj-1::obj-28::obj-63": [ "Randomize Voice[3]", "Randomize Voice", 0 ],
-            "obj-1::obj-30::obj-16": [ "Tone Pitch[2]", "Tone Pitch", 0 ],
-            "obj-1::obj-30::obj-18": [ "Noise Filter Type[2]", "Noise Filter Type", 0 ],
-            "obj-1::obj-30::obj-2": [ "Pad[2]", "Pad", 0 ],
-            "obj-1::obj-30::obj-21": [ "Section[3]", "Section", 0 ],
-            "obj-1::obj-30::obj-24": [ "Tone Level[3]", "Tone Level", 0 ],
-            "obj-1::obj-30::obj-26": [ "Tone Freq[3]", "Tone Freq", 0 ],
-            "obj-1::obj-30::obj-28": [ "Tone Dyn Filter[3]", "Tone Dyn Filter", 0 ],
-            "obj-1::obj-30::obj-3": [ "Tone Decay[2]", "Tone Decay", 0 ],
-            "obj-1::obj-30::obj-30": [ "Bend Amount[3]", "Bend Amount", 0 ],
-            "obj-1::obj-30::obj-32": [ "Bend Time[3]", "Bend Time", 0 ],
-            "obj-1::obj-30::obj-34": [ "Noise Dyn Filter[3]", "Noise Dyn Filter", 0 ],
-            "obj-1::obj-30::obj-36": [ "Resonance[3]", "Resonance", 0 ],
-            "obj-1::obj-30::obj-38": [ "Noise Decay[3]", "Noise Decay", 0 ],
-            "obj-1::obj-30::obj-4": [ "Noise Level[2]", "Noise Level", 0 ],
-            "obj-1::obj-30::obj-40": [ "Click Level[3]", "Click Level", 0 ],
-            "obj-1::obj-30::obj-42": [ "Pad Level[3]", "Pad Level", 0 ],
-            "obj-1::obj-30::obj-44": [ "Pan[3]", "Pan", 0 ],
-            "obj-1::obj-30::obj-46": [ "EQ Freq[3]", "EQ Freq", 0 ],
-            "obj-1::obj-30::obj-48": [ "EQ Gain[3]", "EQ Gain", 0 ],
-            "obj-1::obj-30::obj-5": [ "Noise Filter Freq[2]", "Noise Filter Freq", 0 ],
-            "obj-1::obj-30::obj-50": [ "Dist Amount[3]", "Dist Amount", 0 ],
-            "obj-1::obj-30::obj-52": [ "Delay Amount[3]", "Delay Amount", 0 ],
-            "obj-1::obj-30::obj-54": [ "Reverb Amount[3]", "Reverb Amount", 0 ],
-            "obj-1::obj-30::obj-56": [ "Delay Rate[3]", "Delay Rate", 0 ],
-            "obj-1::obj-30::obj-58": [ "Delay Feedback[3]", "Delay Feedback", 0 ],
-            "obj-1::obj-30::obj-60": [ "Reverb Color[3]", "Reverb Color", 0 ],
-            "obj-1::obj-30::obj-63": [ "Randomize Voice[4]", "Randomize Voice", 0 ],
-            "obj-1::obj-32::obj-16": [ "Tone Pitch[1]", "Tone Pitch", 0 ],
-            "obj-1::obj-32::obj-18": [ "Noise Filter Type[1]", "Noise Filter Type", 0 ],
-            "obj-1::obj-32::obj-2": [ "Pad[1]", "Pad", 0 ],
-            "obj-1::obj-32::obj-21": [ "Section[4]", "Section", 0 ],
-            "obj-1::obj-32::obj-24": [ "Tone Level[4]", "Tone Level", 0 ],
-            "obj-1::obj-32::obj-26": [ "Tone Freq[4]", "Tone Freq", 0 ],
-            "obj-1::obj-32::obj-28": [ "Tone Dyn Filter[4]", "Tone Dyn Filter", 0 ],
-            "obj-1::obj-32::obj-3": [ "Tone Decay[1]", "Tone Decay", 0 ],
-            "obj-1::obj-32::obj-30": [ "Bend Amount[4]", "Bend Amount", 0 ],
-            "obj-1::obj-32::obj-32": [ "Bend Time[4]", "Bend Time", 0 ],
-            "obj-1::obj-32::obj-34": [ "Noise Dyn Filter[4]", "Noise Dyn Filter", 0 ],
-            "obj-1::obj-32::obj-36": [ "Resonance[4]", "Resonance", 0 ],
-            "obj-1::obj-32::obj-38": [ "Noise Decay[4]", "Noise Decay", 0 ],
-            "obj-1::obj-32::obj-4": [ "Noise Level[1]", "Noise Level", 0 ],
-            "obj-1::obj-32::obj-40": [ "Click Level[4]", "Click Level", 0 ],
-            "obj-1::obj-32::obj-42": [ "Pad Level[4]", "Pad Level", 0 ],
-            "obj-1::obj-32::obj-44": [ "Pan[4]", "Pan", 0 ],
-            "obj-1::obj-32::obj-46": [ "EQ Freq[4]", "EQ Freq", 0 ],
-            "obj-1::obj-32::obj-48": [ "EQ Gain[4]", "EQ Gain", 0 ],
-            "obj-1::obj-32::obj-5": [ "Noise Filter Freq[1]", "Noise Filter Freq", 0 ],
-            "obj-1::obj-32::obj-50": [ "Dist Amount[4]", "Dist Amount", 0 ],
-            "obj-1::obj-32::obj-52": [ "Delay Amount[4]", "Delay Amount", 0 ],
-            "obj-1::obj-32::obj-54": [ "Reverb Amount[4]", "Reverb Amount", 0 ],
-            "obj-1::obj-32::obj-56": [ "Delay Rate[4]", "Delay Rate", 0 ],
-            "obj-1::obj-32::obj-58": [ "Delay Feedback[4]", "Delay Feedback", 0 ],
-            "obj-1::obj-32::obj-60": [ "Reverb Color[4]", "Reverb Color", 0 ],
-            "obj-1::obj-32::obj-63": [ "Randomize Voice[5]", "Randomize Voice", 0 ],
-            "obj-1::obj-34::obj-16": [ "Tone Pitch", "Tone Pitch", 0 ],
-            "obj-1::obj-34::obj-18": [ "Noise Filter Type", "Noise Filter Type", 0 ],
-            "obj-1::obj-34::obj-2": [ "Pad", "Pad", 0 ],
-            "obj-1::obj-34::obj-21": [ "Section[5]", "Section", 0 ],
-            "obj-1::obj-34::obj-24": [ "Tone Level[5]", "Tone Level", 0 ],
-            "obj-1::obj-34::obj-26": [ "Tone Freq[5]", "Tone Freq", 0 ],
-            "obj-1::obj-34::obj-28": [ "Tone Dyn Filter[5]", "Tone Dyn Filter", 0 ],
-            "obj-1::obj-34::obj-3": [ "Tone Decay", "Tone Decay", 0 ],
-            "obj-1::obj-34::obj-30": [ "Bend Amount[5]", "Bend Amount", 0 ],
-            "obj-1::obj-34::obj-32": [ "Bend Time[5]", "Bend Time", 0 ],
-            "obj-1::obj-34::obj-34": [ "Noise Dyn Filter[5]", "Noise Dyn Filter", 0 ],
-            "obj-1::obj-34::obj-36": [ "Resonance[5]", "Resonance", 0 ],
-            "obj-1::obj-34::obj-38": [ "Noise Decay[5]", "Noise Decay", 0 ],
-            "obj-1::obj-34::obj-4": [ "Noise Level", "Noise Level", 0 ],
-            "obj-1::obj-34::obj-40": [ "Click Level[5]", "Click Level", 0 ],
-            "obj-1::obj-34::obj-42": [ "Pad Level[5]", "Pad Level", 0 ],
-            "obj-1::obj-34::obj-44": [ "Pan[5]", "Pan", 0 ],
-            "obj-1::obj-34::obj-46": [ "EQ Freq[5]", "EQ Freq", 0 ],
-            "obj-1::obj-34::obj-48": [ "EQ Gain[5]", "EQ Gain", 0 ],
-            "obj-1::obj-34::obj-5": [ "Noise Filter Freq", "Noise Filter Freq", 0 ],
-            "obj-1::obj-34::obj-50": [ "Dist Amount[5]", "Dist Amount", 0 ],
-            "obj-1::obj-34::obj-52": [ "Delay Amount[5]", "Delay Amount", 0 ],
-            "obj-1::obj-34::obj-54": [ "Reverb Amount[5]", "Reverb Amount", 0 ],
-            "obj-1::obj-34::obj-56": [ "Delay Rate[5]", "Delay Rate", 0 ],
-            "obj-1::obj-34::obj-58": [ "Delay Feedback[5]", "Delay Feedback", 0 ],
-            "obj-1::obj-34::obj-60": [ "Reverb Color[5]", "Reverb Color", 0 ],
-            "obj-1::obj-34::obj-63": [ "Randomize Voice[6]", "Randomize Voice", 0 ],
-            "obj-1::obj-37": [ "Sequencer Run", "Sequencer Run", 0 ],
-            "obj-1::obj-39": [ "Sequencer BPM", "Sequencer BPM", 0 ],
-            "obj-1::obj-72::obj-16": [ "Tone Pitch[6]", "Tone Pitch", 0 ],
-            "obj-1::obj-72::obj-18": [ "Noise Filter Type[6]", "Noise Filter Type", 0 ],
-            "obj-1::obj-72::obj-2": [ "Pad[6]", "Pad", 0 ],
-            "obj-1::obj-72::obj-21": [ "Section[6]", "Section", 0 ],
-            "obj-1::obj-72::obj-24": [ "Tone Level[6]", "Tone Level", 0 ],
-            "obj-1::obj-72::obj-26": [ "Tone Freq[6]", "Tone Freq", 0 ],
-            "obj-1::obj-72::obj-28": [ "Tone Dyn Filter[6]", "Tone Dyn Filter", 0 ],
-            "obj-1::obj-72::obj-3": [ "Tone Decay[6]", "Tone Decay", 0 ],
-            "obj-1::obj-72::obj-30": [ "Bend Amount[6]", "Bend Amount", 0 ],
-            "obj-1::obj-72::obj-32": [ "Bend Time[6]", "Bend Time", 0 ],
-            "obj-1::obj-72::obj-34": [ "Noise Dyn Filter[6]", "Noise Dyn Filter", 0 ],
-            "obj-1::obj-72::obj-36": [ "Resonance[6]", "Resonance", 0 ],
-            "obj-1::obj-72::obj-38": [ "Noise Decay[6]", "Noise Decay", 0 ],
-            "obj-1::obj-72::obj-4": [ "Noise Level[6]", "Noise Level", 0 ],
-            "obj-1::obj-72::obj-40": [ "Click Level[6]", "Click Level", 0 ],
-            "obj-1::obj-72::obj-42": [ "Pad Level[6]", "Pad Level", 0 ],
-            "obj-1::obj-72::obj-44": [ "Pan[6]", "Pan", 0 ],
-            "obj-1::obj-72::obj-46": [ "EQ Freq[6]", "EQ Freq", 0 ],
-            "obj-1::obj-72::obj-48": [ "EQ Gain[6]", "EQ Gain", 0 ],
-            "obj-1::obj-72::obj-5": [ "Noise Filter Freq[6]", "Filter Freq", 0 ],
-            "obj-1::obj-72::obj-50": [ "Dist Amount[6]", "Dist Amount", 0 ],
-            "obj-1::obj-72::obj-52": [ "Delay Amount[6]", "Delay Amount", 0 ],
-            "obj-1::obj-72::obj-54": [ "Reverb Amount[6]", "Reverb Amount", 0 ],
-            "obj-1::obj-72::obj-56": [ "Delay Rate[6]", "Delay Rate", 0 ],
-            "obj-1::obj-72::obj-58": [ "Delay Feedback[6]", "Delay Feedback", 0 ],
-            "obj-1::obj-72::obj-60": [ "Reverb Color[6]", "Reverb Color", 0 ],
-            "obj-1::obj-72::obj-63": [ "Randomize Voice", "Randomize Voice", 0 ],
-            "obj-1::obj-73": [ "Clear Grid", "Clear Grid", 0 ],
-            "obj-1::obj-75": [ "Export Patterns", "Export Patterns", 0 ],
-            "obj-1::obj-76": [ "Import Patterns", "Import Patterns", 0 ],
-            "obj-1::obj-92": [ "Save Kit Dump", "Save Kit Dump", 0 ],
+            "obj-1::obj-37": [
+                "Sequencer Run",
+                "Sequencer Run",
+                0
+            ],
+            "obj-1::obj-39": [
+                "Sequencer BPM",
+                "Sequencer BPM",
+                0
+            ],
+            "obj-1::obj-73": [
+                "Clear Grid",
+                "Clear Grid",
+                0
+            ],
+            "obj-1::obj-75": [
+                "Export Patterns",
+                "Export Patterns",
+                0
+            ],
+            "obj-1::obj-76": [
+                "Import Patterns",
+                "Import Patterns",
+                0
+            ],
+            "obj-1::obj-92": [
+                "Save Kit Dump",
+                "Save Kit Dump",
+                0
+            ],
             "parameterbanks": {
                 "0": {
                     "index": 0,
                     "name": "",
-                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
-                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                    "parameters": [
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-"
+                    ],
+                    "buttons": [
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-",
+                        "-"
+                    ]
                 }
             },
-            "parameter_overrides": {
-                "obj-1::obj-24::obj-16": {
-                    "parameter_longname": "Tone Pitch[5]"
-                },
-                "obj-1::obj-24::obj-18": {
-                    "parameter_longname": "Noise Filter Type[5]"
-                },
-                "obj-1::obj-24::obj-2": {
-                    "parameter_longname": "Pad[5]"
-                },
-                "obj-1::obj-24::obj-3": {
-                    "parameter_longname": "Tone Decay[5]"
-                },
-                "obj-1::obj-24::obj-4": {
-                    "parameter_longname": "Noise Level[5]"
-                },
-                "obj-1::obj-24::obj-5": {
-                    "parameter_longname": "Noise Filter Freq[5]",
-                    "parameter_shortname": "Noise Filter Freq"
-                },
-                "obj-1::obj-24::obj-63": {
-                    "parameter_longname": "Randomize Voice[1]"
-                },
-                "obj-1::obj-26::obj-16": {
-                    "parameter_longname": "Tone Pitch[4]"
-                },
-                "obj-1::obj-26::obj-18": {
-                    "parameter_longname": "Noise Filter Type[4]"
-                },
-                "obj-1::obj-26::obj-2": {
-                    "parameter_longname": "Pad[4]"
-                },
-                "obj-1::obj-26::obj-21": {
-                    "parameter_longname": "Section[1]"
-                },
-                "obj-1::obj-26::obj-24": {
-                    "parameter_longname": "Tone Level[1]"
-                },
-                "obj-1::obj-26::obj-26": {
-                    "parameter_longname": "Tone Freq[1]"
-                },
-                "obj-1::obj-26::obj-28": {
-                    "parameter_longname": "Tone Dyn Filter[1]"
-                },
-                "obj-1::obj-26::obj-3": {
-                    "parameter_longname": "Tone Decay[4]"
-                },
-                "obj-1::obj-26::obj-30": {
-                    "parameter_longname": "Bend Amount[1]"
-                },
-                "obj-1::obj-26::obj-32": {
-                    "parameter_longname": "Bend Time[1]"
-                },
-                "obj-1::obj-26::obj-34": {
-                    "parameter_longname": "Noise Dyn Filter[1]"
-                },
-                "obj-1::obj-26::obj-36": {
-                    "parameter_longname": "Resonance[1]"
-                },
-                "obj-1::obj-26::obj-38": {
-                    "parameter_longname": "Noise Decay[1]"
-                },
-                "obj-1::obj-26::obj-4": {
-                    "parameter_longname": "Noise Level[4]"
-                },
-                "obj-1::obj-26::obj-40": {
-                    "parameter_longname": "Click Level[1]"
-                },
-                "obj-1::obj-26::obj-42": {
-                    "parameter_longname": "Pad Level[1]"
-                },
-                "obj-1::obj-26::obj-44": {
-                    "parameter_longname": "Pan[1]"
-                },
-                "obj-1::obj-26::obj-46": {
-                    "parameter_longname": "EQ Freq[1]"
-                },
-                "obj-1::obj-26::obj-48": {
-                    "parameter_longname": "EQ Gain[1]"
-                },
-                "obj-1::obj-26::obj-5": {
-                    "parameter_longname": "Noise Filter Freq[4]",
-                    "parameter_shortname": "Noise Filter Freq"
-                },
-                "obj-1::obj-26::obj-50": {
-                    "parameter_longname": "Dist Amount[1]"
-                },
-                "obj-1::obj-26::obj-52": {
-                    "parameter_longname": "Delay Amount[1]"
-                },
-                "obj-1::obj-26::obj-54": {
-                    "parameter_longname": "Reverb Amount[1]"
-                },
-                "obj-1::obj-26::obj-56": {
-                    "parameter_longname": "Delay Rate[1]"
-                },
-                "obj-1::obj-26::obj-58": {
-                    "parameter_longname": "Delay Feedback[1]"
-                },
-                "obj-1::obj-26::obj-60": {
-                    "parameter_longname": "Reverb Color[1]"
-                },
-                "obj-1::obj-26::obj-63": {
-                    "parameter_longname": "Randomize Voice[2]"
-                },
-                "obj-1::obj-28::obj-16": {
-                    "parameter_longname": "Tone Pitch[3]"
-                },
-                "obj-1::obj-28::obj-18": {
-                    "parameter_longname": "Noise Filter Type[3]"
-                },
-                "obj-1::obj-28::obj-2": {
-                    "parameter_longname": "Pad[3]"
-                },
-                "obj-1::obj-28::obj-21": {
-                    "parameter_longname": "Section[2]"
-                },
-                "obj-1::obj-28::obj-24": {
-                    "parameter_longname": "Tone Level[2]"
-                },
-                "obj-1::obj-28::obj-26": {
-                    "parameter_longname": "Tone Freq[2]"
-                },
-                "obj-1::obj-28::obj-28": {
-                    "parameter_longname": "Tone Dyn Filter[2]"
-                },
-                "obj-1::obj-28::obj-3": {
-                    "parameter_longname": "Tone Decay[3]"
-                },
-                "obj-1::obj-28::obj-30": {
-                    "parameter_longname": "Bend Amount[2]"
-                },
-                "obj-1::obj-28::obj-32": {
-                    "parameter_longname": "Bend Time[2]"
-                },
-                "obj-1::obj-28::obj-34": {
-                    "parameter_longname": "Noise Dyn Filter[2]"
-                },
-                "obj-1::obj-28::obj-36": {
-                    "parameter_longname": "Resonance[2]"
-                },
-                "obj-1::obj-28::obj-38": {
-                    "parameter_longname": "Noise Decay[2]"
-                },
-                "obj-1::obj-28::obj-4": {
-                    "parameter_longname": "Noise Level[3]"
-                },
-                "obj-1::obj-28::obj-40": {
-                    "parameter_longname": "Click Level[2]"
-                },
-                "obj-1::obj-28::obj-42": {
-                    "parameter_longname": "Pad Level[2]"
-                },
-                "obj-1::obj-28::obj-44": {
-                    "parameter_longname": "Pan[2]"
-                },
-                "obj-1::obj-28::obj-46": {
-                    "parameter_longname": "EQ Freq[2]"
-                },
-                "obj-1::obj-28::obj-48": {
-                    "parameter_longname": "EQ Gain[2]"
-                },
-                "obj-1::obj-28::obj-5": {
-                    "parameter_longname": "Noise Filter Freq[3]",
-                    "parameter_shortname": "Noise Filter Freq"
-                },
-                "obj-1::obj-28::obj-50": {
-                    "parameter_longname": "Dist Amount[2]"
-                },
-                "obj-1::obj-28::obj-52": {
-                    "parameter_longname": "Delay Amount[2]"
-                },
-                "obj-1::obj-28::obj-54": {
-                    "parameter_longname": "Reverb Amount[2]"
-                },
-                "obj-1::obj-28::obj-56": {
-                    "parameter_longname": "Delay Rate[2]"
-                },
-                "obj-1::obj-28::obj-58": {
-                    "parameter_longname": "Delay Feedback[2]"
-                },
-                "obj-1::obj-28::obj-60": {
-                    "parameter_longname": "Reverb Color[2]"
-                },
-                "obj-1::obj-28::obj-63": {
-                    "parameter_longname": "Randomize Voice[3]"
-                },
-                "obj-1::obj-30::obj-16": {
-                    "parameter_longname": "Tone Pitch[2]"
-                },
-                "obj-1::obj-30::obj-18": {
-                    "parameter_longname": "Noise Filter Type[2]"
-                },
-                "obj-1::obj-30::obj-2": {
-                    "parameter_longname": "Pad[2]"
-                },
-                "obj-1::obj-30::obj-21": {
-                    "parameter_longname": "Section[3]"
-                },
-                "obj-1::obj-30::obj-24": {
-                    "parameter_longname": "Tone Level[3]"
-                },
-                "obj-1::obj-30::obj-26": {
-                    "parameter_longname": "Tone Freq[3]"
-                },
-                "obj-1::obj-30::obj-28": {
-                    "parameter_longname": "Tone Dyn Filter[3]"
-                },
-                "obj-1::obj-30::obj-3": {
-                    "parameter_longname": "Tone Decay[2]"
-                },
-                "obj-1::obj-30::obj-30": {
-                    "parameter_longname": "Bend Amount[3]"
-                },
-                "obj-1::obj-30::obj-32": {
-                    "parameter_longname": "Bend Time[3]"
-                },
-                "obj-1::obj-30::obj-34": {
-                    "parameter_longname": "Noise Dyn Filter[3]"
-                },
-                "obj-1::obj-30::obj-36": {
-                    "parameter_longname": "Resonance[3]"
-                },
-                "obj-1::obj-30::obj-38": {
-                    "parameter_longname": "Noise Decay[3]"
-                },
-                "obj-1::obj-30::obj-4": {
-                    "parameter_longname": "Noise Level[2]"
-                },
-                "obj-1::obj-30::obj-40": {
-                    "parameter_longname": "Click Level[3]"
-                },
-                "obj-1::obj-30::obj-42": {
-                    "parameter_longname": "Pad Level[3]"
-                },
-                "obj-1::obj-30::obj-44": {
-                    "parameter_longname": "Pan[3]"
-                },
-                "obj-1::obj-30::obj-46": {
-                    "parameter_longname": "EQ Freq[3]"
-                },
-                "obj-1::obj-30::obj-48": {
-                    "parameter_longname": "EQ Gain[3]"
-                },
-                "obj-1::obj-30::obj-5": {
-                    "parameter_longname": "Noise Filter Freq[2]",
-                    "parameter_shortname": "Noise Filter Freq"
-                },
-                "obj-1::obj-30::obj-50": {
-                    "parameter_longname": "Dist Amount[3]"
-                },
-                "obj-1::obj-30::obj-52": {
-                    "parameter_longname": "Delay Amount[3]"
-                },
-                "obj-1::obj-30::obj-54": {
-                    "parameter_longname": "Reverb Amount[3]"
-                },
-                "obj-1::obj-30::obj-56": {
-                    "parameter_longname": "Delay Rate[3]"
-                },
-                "obj-1::obj-30::obj-58": {
-                    "parameter_longname": "Delay Feedback[3]"
-                },
-                "obj-1::obj-30::obj-60": {
-                    "parameter_longname": "Reverb Color[3]"
-                },
-                "obj-1::obj-30::obj-63": {
-                    "parameter_longname": "Randomize Voice[4]"
-                },
-                "obj-1::obj-32::obj-16": {
-                    "parameter_longname": "Tone Pitch[1]"
-                },
-                "obj-1::obj-32::obj-18": {
-                    "parameter_longname": "Noise Filter Type[1]"
-                },
-                "obj-1::obj-32::obj-2": {
-                    "parameter_longname": "Pad[1]"
-                },
-                "obj-1::obj-32::obj-21": {
-                    "parameter_longname": "Section[4]"
-                },
-                "obj-1::obj-32::obj-24": {
-                    "parameter_longname": "Tone Level[4]"
-                },
-                "obj-1::obj-32::obj-26": {
-                    "parameter_longname": "Tone Freq[4]"
-                },
-                "obj-1::obj-32::obj-28": {
-                    "parameter_longname": "Tone Dyn Filter[4]"
-                },
-                "obj-1::obj-32::obj-3": {
-                    "parameter_longname": "Tone Decay[1]"
-                },
-                "obj-1::obj-32::obj-30": {
-                    "parameter_longname": "Bend Amount[4]"
-                },
-                "obj-1::obj-32::obj-32": {
-                    "parameter_longname": "Bend Time[4]"
-                },
-                "obj-1::obj-32::obj-34": {
-                    "parameter_longname": "Noise Dyn Filter[4]"
-                },
-                "obj-1::obj-32::obj-36": {
-                    "parameter_longname": "Resonance[4]"
-                },
-                "obj-1::obj-32::obj-38": {
-                    "parameter_longname": "Noise Decay[4]"
-                },
-                "obj-1::obj-32::obj-4": {
-                    "parameter_longname": "Noise Level[1]"
-                },
-                "obj-1::obj-32::obj-40": {
-                    "parameter_longname": "Click Level[4]"
-                },
-                "obj-1::obj-32::obj-42": {
-                    "parameter_longname": "Pad Level[4]"
-                },
-                "obj-1::obj-32::obj-44": {
-                    "parameter_longname": "Pan[4]"
-                },
-                "obj-1::obj-32::obj-46": {
-                    "parameter_longname": "EQ Freq[4]"
-                },
-                "obj-1::obj-32::obj-48": {
-                    "parameter_longname": "EQ Gain[4]"
-                },
-                "obj-1::obj-32::obj-5": {
-                    "parameter_longname": "Noise Filter Freq[1]",
-                    "parameter_shortname": "Noise Filter Freq"
-                },
-                "obj-1::obj-32::obj-50": {
-                    "parameter_longname": "Dist Amount[4]"
-                },
-                "obj-1::obj-32::obj-52": {
-                    "parameter_longname": "Delay Amount[4]"
-                },
-                "obj-1::obj-32::obj-54": {
-                    "parameter_longname": "Reverb Amount[4]"
-                },
-                "obj-1::obj-32::obj-56": {
-                    "parameter_longname": "Delay Rate[4]"
-                },
-                "obj-1::obj-32::obj-58": {
-                    "parameter_longname": "Delay Feedback[4]"
-                },
-                "obj-1::obj-32::obj-60": {
-                    "parameter_longname": "Reverb Color[4]"
-                },
-                "obj-1::obj-32::obj-63": {
-                    "parameter_longname": "Randomize Voice[5]"
-                },
-                "obj-1::obj-34::obj-21": {
-                    "parameter_longname": "Section[5]"
-                },
-                "obj-1::obj-34::obj-24": {
-                    "parameter_longname": "Tone Level[5]"
-                },
-                "obj-1::obj-34::obj-26": {
-                    "parameter_longname": "Tone Freq[5]"
-                },
-                "obj-1::obj-34::obj-28": {
-                    "parameter_longname": "Tone Dyn Filter[5]"
-                },
-                "obj-1::obj-34::obj-30": {
-                    "parameter_longname": "Bend Amount[5]"
-                },
-                "obj-1::obj-34::obj-32": {
-                    "parameter_longname": "Bend Time[5]"
-                },
-                "obj-1::obj-34::obj-34": {
-                    "parameter_longname": "Noise Dyn Filter[5]"
-                },
-                "obj-1::obj-34::obj-36": {
-                    "parameter_longname": "Resonance[5]"
-                },
-                "obj-1::obj-34::obj-38": {
-                    "parameter_longname": "Noise Decay[5]"
-                },
-                "obj-1::obj-34::obj-40": {
-                    "parameter_longname": "Click Level[5]"
-                },
-                "obj-1::obj-34::obj-42": {
-                    "parameter_longname": "Pad Level[5]"
-                },
-                "obj-1::obj-34::obj-44": {
-                    "parameter_longname": "Pan[5]"
-                },
-                "obj-1::obj-34::obj-46": {
-                    "parameter_longname": "EQ Freq[5]"
-                },
-                "obj-1::obj-34::obj-48": {
-                    "parameter_longname": "EQ Gain[5]"
-                },
-                "obj-1::obj-34::obj-5": {
-                    "parameter_shortname": "Noise Filter Freq"
-                },
-                "obj-1::obj-34::obj-50": {
-                    "parameter_longname": "Dist Amount[5]"
-                },
-                "obj-1::obj-34::obj-52": {
-                    "parameter_longname": "Delay Amount[5]"
-                },
-                "obj-1::obj-34::obj-54": {
-                    "parameter_longname": "Reverb Amount[5]"
-                },
-                "obj-1::obj-34::obj-56": {
-                    "parameter_longname": "Delay Rate[5]"
-                },
-                "obj-1::obj-34::obj-58": {
-                    "parameter_longname": "Delay Feedback[5]"
-                },
-                "obj-1::obj-34::obj-60": {
-                    "parameter_longname": "Reverb Color[5]"
-                },
-                "obj-1::obj-34::obj-63": {
-                    "parameter_longname": "Randomize Voice[6]"
-                },
-                "obj-1::obj-72::obj-16": {
-                    "parameter_longname": "Tone Pitch[6]"
-                },
-                "obj-1::obj-72::obj-18": {
-                    "parameter_longname": "Noise Filter Type[6]"
-                },
-                "obj-1::obj-72::obj-2": {
-                    "parameter_longname": "Pad[6]"
-                },
-                "obj-1::obj-72::obj-21": {
-                    "parameter_longname": "Section[6]"
-                },
-                "obj-1::obj-72::obj-24": {
-                    "parameter_longname": "Tone Level[6]"
-                },
-                "obj-1::obj-72::obj-26": {
-                    "parameter_longname": "Tone Freq[6]"
-                },
-                "obj-1::obj-72::obj-28": {
-                    "parameter_longname": "Tone Dyn Filter[6]"
-                },
-                "obj-1::obj-72::obj-3": {
-                    "parameter_longname": "Tone Decay[6]"
-                },
-                "obj-1::obj-72::obj-30": {
-                    "parameter_longname": "Bend Amount[6]"
-                },
-                "obj-1::obj-72::obj-32": {
-                    "parameter_longname": "Bend Time[6]"
-                },
-                "obj-1::obj-72::obj-34": {
-                    "parameter_longname": "Noise Dyn Filter[6]"
-                },
-                "obj-1::obj-72::obj-36": {
-                    "parameter_longname": "Resonance[6]"
-                },
-                "obj-1::obj-72::obj-38": {
-                    "parameter_longname": "Noise Decay[6]"
-                },
-                "obj-1::obj-72::obj-4": {
-                    "parameter_longname": "Noise Level[6]"
-                },
-                "obj-1::obj-72::obj-40": {
-                    "parameter_longname": "Click Level[6]"
-                },
-                "obj-1::obj-72::obj-42": {
-                    "parameter_longname": "Pad Level[6]"
-                },
-                "obj-1::obj-72::obj-44": {
-                    "parameter_longname": "Pan[6]"
-                },
-                "obj-1::obj-72::obj-46": {
-                    "parameter_longname": "EQ Freq[6]"
-                },
-                "obj-1::obj-72::obj-48": {
-                    "parameter_longname": "EQ Gain[6]"
-                },
-                "obj-1::obj-72::obj-5": {
-                    "parameter_longname": "Noise Filter Freq[6]"
-                },
-                "obj-1::obj-72::obj-50": {
-                    "parameter_longname": "Dist Amount[6]"
-                },
-                "obj-1::obj-72::obj-52": {
-                    "parameter_longname": "Delay Amount[6]"
-                },
-                "obj-1::obj-72::obj-54": {
-                    "parameter_longname": "Reverb Amount[6]"
-                },
-                "obj-1::obj-72::obj-56": {
-                    "parameter_longname": "Delay Rate[6]"
-                },
-                "obj-1::obj-72::obj-58": {
-                    "parameter_longname": "Delay Feedback[6]"
-                },
-                "obj-1::obj-72::obj-60": {
-                    "parameter_longname": "Reverb Color[6]"
-                }
-            },
+            "parameter_overrides": {},
             "inherited_shortname": 1
         },
         "autosave": 0
