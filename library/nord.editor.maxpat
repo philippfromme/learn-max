@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 34.0, 77.0, 1545.0, 921.0 ],
+        "rect": [ 34.0, 77.0, 1852.0, 921.0 ],
         "openinpresentation": 1,
         "boxes": [
             {
@@ -45,7 +45,7 @@
                     "outlettype": [ "", "", "", "" ],
                     "patching_rect": [ 4.0, 4.0, 680.0, 42.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 4.0, 19.730941704035875, 657.8713968957871, 45.67627494456763 ],
+                    "presentation_rect": [ 5.2427267854097295, 19.730941704035875, 656.6039631100606, 45.644599303135884 ],
                     "varname": "kit",
                     "viewvisibility": 1
                 }
@@ -370,7 +370,7 @@
                     "numoutlets": 0,
                     "patching_rect": [ 6.0, 6.0, 676.0, 38.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 6.0, 20.62780269058296, 674.6503496503497, 44.84304932735426 ],
+                    "presentation_rect": [ 5.2427267854097295, 20.62780269058296, 675.245078092639, 44.84304932735426 ],
                     "rounded": 6,
                     "varname": "kit_surface"
                 }
