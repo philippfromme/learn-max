@@ -1,0 +1,156 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 2,
+            "revision": 2,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [
+            100,
+            100,
+            620,
+            550
+        ],
+        "boxes": [
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "text": "in 1",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        30,
+                        25,
+                        38,
+                        22
+                    ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-2",
+                    "maxclass": "newobj",
+                    "text": "in 2",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        528,
+                        25,
+                        38,
+                        22
+                    ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-3",
+                    "maxclass": "codebox",
+                    "code": "Param bpm(120, min=60, max=200);\nParam deck_running(0, min=0, max=1);\nParam roll_epoch(0);\nParam roll_on(0, min=0, max=1);\nParam roll_mix(100, min=0, max=100);\nParam roll_fade(4, min=1, max=20);\nParam roll_beats(0.25, min=0.125, max=1);\n\nData roll_audio(262144, 2);\nHistory write_index(0), recorded(0), roll_start(0), roll_offset(0);\nHistory roll_length(1), roll_amount(0), previous_epoch(0);\nHistory mix_amount(1);\nbeat_samples = 60 * samplerate / bpm;\nrequested_length = clamp(floor(beat_samples * roll_beats), 1, dim(roll_audio) - 1);\nfade_samples = max(1, floor(0.004 * samplerate));\nroll_request = roll_on && deck_running;\nmix_amount = mix(mix_amount, roll_mix / 100, 1 - exp(-1 / (0.012 * samplerate)));\ncleared = roll_epoch != previous_epoch;\nprevious_epoch = roll_epoch;\n\n// Freeze the latest complete slice while held. The source deck keeps playing.\nif (cleared || !deck_running) {\n    recorded = 0;\n    roll_amount = 0;\n}\nis_rolling = roll_amount > 0;\nif (roll_request && !is_rolling && recorded >= requested_length) {\n    roll_length = requested_length;\n    roll_start = wrap(write_index - roll_length, 0, dim(roll_audio));\n    roll_offset = 0;\n    is_rolling = 1;\n    recorded = 0;\n}\n\nroll_left = in1;\nroll_right = in2;\nif (is_rolling) {\n    index = wrap(roll_start + roll_offset, 0, dim(roll_audio));\n    seam = min(max(1, roll_fade * samplerate / 1000), roll_length * 0.125);\n    edge_gain = clamp(min(roll_offset, roll_length - 1 - roll_offset) / seam, 0, 1);\n    roll_amount = clamp(roll_amount + (roll_request ? 1 : -1) / fade_samples, 0, 1);\n    roll_left = mix(in1, peek(roll_audio, index, 0) * edge_gain, roll_amount * mix_amount);\n    roll_right = mix(in2, peek(roll_audio, index, 1) * edge_gain, roll_amount * mix_amount);\n    roll_offset = (roll_offset + 1) % roll_length;\n} else if (deck_running) {\n    poke(roll_audio, in1, write_index, 0);\n    poke(roll_audio, in2, write_index, 1);\n    write_index = (write_index + 1) % dim(roll_audio);\n    recorded = min(recorded + 1, dim(roll_audio));\n}\n\nout1 = roll_left - in1;\nout2 = roll_right - in2;\n",
+                    "numinlets": 2,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        ""
+                    ],
+                    "patching_rect": [
+                        30,
+                        65,
+                        536,
+                        390
+                    ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "text": "out 1",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [
+                        30,
+                        475,
+                        42,
+                        22
+                    ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-5",
+                    "maxclass": "newobj",
+                    "text": "out 2",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [
+                        528,
+                        475,
+                        42,
+                        22
+                    ]
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [
+                        "obj-3",
+                        0
+                    ],
+                    "source": [
+                        "obj-1",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [
+                        "obj-3",
+                        1
+                    ],
+                    "source": [
+                        "obj-2",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [
+                        "obj-4",
+                        0
+                    ],
+                    "source": [
+                        "obj-3",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [
+                        "obj-5",
+                        0
+                    ],
+                    "source": [
+                        "obj-3",
+                        1
+                    ]
+                }
+            }
+        ]
+    }
+}
