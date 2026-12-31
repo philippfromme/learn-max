@@ -17,7 +17,9 @@ Click cells in the **Step Sequencer** and turn on **Run**. Rows 1–6 select pad
 
 ## Recall and capture kits
 
-The **Nord Kit** section at the top of the editor opens the shared library of 296 kits. Pick a kit in the menu or click `loadkit A01` or `loadkit A02`. Recall sends the complete kit to the configured MIDI output and silently updates **Tone Decay** for all six voices. The remaining fields still need a SysEx mapping. The **Nord read** counts cover the selected voice and the shared FX.
+The **Kit** section at the top of the editor opens the shared library of 296 kits. Pick a kit in the menu, step through the list with **◀** and **▶**, or click `loadkit A01` or `loadkit A02`. Recall sends the complete kit to the configured MIDI output and silently updates the editor's 21 settings for each of the six voices and three shared FX settings. The kit status reports an incomplete read when some settings could not be decoded.
+
+**Delay Time** shows the stored rate in milliseconds. **Rate CC** sends the existing CC 44 control. Turning that dial or receiving a Rate CC from the Nord clears the time display until the next kit dump or recall, since the conversion from CC 44 to milliseconds is still unverified.
 
 Click **Save Kit As…** and enter a new name. On the Nord, use **Shift + MIDI** to find **Send**, then press **Drum Kit Select**. The new preset is selected in the menu as soon as the dump is saved. Each preset gets its own `.syx` file next to `library/nord-kits/nord-kits.json`. If the name already exists, choose another name.
 
@@ -25,9 +27,13 @@ Click **Save Kit As…** and enter a new name. On the Nord, use **Shift + MIDI**
 
 ## Reuse the editor in another patch
 
-Load [nord.editor.maxpat](../../library/nord.editor.maxpat) in one `bpatcher` per Nord. Use a presentation rectangle of **688 × 476**. Send `port "<output name>"` and `inputport "<input name>"` to the left inlet to set the MIDI interface. The default global channel is **11**. Set the bpatcher's first argument to a different global channel if needed.
+Load [nord.editor.maxpat](../../library/nord.editor.maxpat) in one `bpatcher` per Nord. Use a presentation rectangle of **688 × 270**. Send `port "<output name>"` and `inputport "<input name>"` to the left inlet to set the MIDI interface. The default global channel is **11**. Set the bpatcher's first argument to a different global channel if needed.
 
 The left inlet accepts voice, parameter, and kit messages including `pad 2`, `param 2 noise_filter_freq 64`, `kit delay_feedback 32`, and `loadkit A02`. Send MIDI note numbers to the right inlet, or send `note <number>` to the left inlet. The outlets report incoming CC as `value CC channel`, Program Change, kit status, and SysEx byte count. If you relocate the preset library, send `library "<folder path>"` with the folder containing `nord-kits.json`.
+
+## Move the dials
+
+Open [nord.remote.maxpat](../../library/nord.remote.maxpat) directly in Max. It opens with the full voice and FX panel in Presentation Mode. Unlock the patch, drag the controls, and save. Reopen any host patch that uses the editor to see the saved layout. To move the whole voice panel or the kit selector, edit [nord.editor.maxpat](../../library/nord.editor.maxpat).
 
 ## Reuse a compact remote
 
@@ -51,24 +57,29 @@ The **Filter LFO** sends `param 2 noise_filter_freq <value>` while **Run** is on
 | `param 2 tone_pitch 60.5` | Sets Tone Pitch using the two pitch CCs. |
 | `kit delay_feedback 32` | Sets shared Delay Feedback through the Kit FX panel. |
 | `pad 2` | Selects pad 2 in a panel with no pad argument. |
-| `randomize` | Changes every implemented parameter on that panel's pad across all pages. |
+| `randomize` | Randomizes every implemented parameter on the selected voice. |
+| `randomize_all` | Randomizes all six voices. |
+| `mutate` | Nudges the selected voice's known settings by up to 8 CC units or one semitone for Tone Pitch. |
+| `mutate_all` | Applies the same small changes across all six voices. |
 | `commands` | Shows the messages and ranges supported by the panel. |
 | `port "Steinberg UR44-1"` | Selects the panel's MIDI output. |
 | `midi 6 50 80` | Updates the panel as if Max received CC 50 with value 80 on MIDI channel 6. This is readback and sends no MIDI to the Nord. |
 
+Use the four buttons beside the voice selector for the same actions. **Mutate** and **Mutate All** skip settings the editor has neither set nor read for the current kit, and keep the Noise Filter Type. Both **All** actions target the voices. Shared Kit FX settings are independent.
+
 ## Read values from the Nord
 
-Connect **Nord MIDI Out → interface MIDI In** and set the Nord's CC mode to **Send/Receive**. Set **Nord MIDI Return** in the demo if your input port differs from the default. Select a pad with the Nord's **Channel Select** buttons and turn a parameter on the hardware. The corresponding dial in Max updates silently, and **Nord read** counts the values received for that pad.
+Connect **Nord MIDI Out → interface MIDI In** and set the Nord's CC mode to **Send/Receive**. Set **Nord MIDI Return** in the demo if your input port differs from the default. Select a pad with the Nord's **Channel Select** buttons and turn a parameter on the hardware. The corresponding dial in Max updates silently.
 
 To forward CCs from another host patch, send `midi <channel> <CC> <value>` to the remote. Individual channels 5–10 identify pads directly. For pad edits on the global channel, CC 70 from the Nord's **Channel Select** buttons identifies the target pad. Shared Kit FX uses the global channel.
 
-To inspect a kit dump, click **Read from Nord** in the demo and use **Send Dump** on the Nord. You can also choose a saved `.syx` with **Open Kit Dump**. Both commands update the **Tone Decay** dials silently. Use **Save Kit Dump** to export the complete SysEx to a file of your choice. [Nord Drum 3P manual](https://images.equipboard.com/uploads/item/manual/48392/nord-drum-3p-manual.pdf#page=14)
+To inspect a kit dump, click **Read from Nord** in the demo and use **Send Dump** on the Nord. You can also choose a saved `.syx` with **Open Kit Dump**. Both commands update the editor silently. Use **Save Kit Dump** to export the complete SysEx to a file of your choice. [Nord Drum 3P manual](https://images.equipboard.com/uploads/item/manual/48392/nord-drum-3p-manual.pdf#page=14)
 
 To verify another field, capture the same kit twice. Change only the parameter being measured and record the pad and both values shown on the Nord. Save each dump under a different filename.
 
 ## Parameter reference
 
-Most continuous dials use raw CC values **0–127**. Tone Pitch uses **0–127.5** in half-semitone steps. The Tone Decay dial shows the Nord's **0–50** scale, while `param <pad> tone_decay <value>` still accepts raw CC values **0–127**. The table covers the complete MIDI CC chart, including controls that are still planned. [Nord Drum 3P MIDI CC list](https://images.equipboard.com/uploads/item/manual/48392/nord-drum-3p-manual.pdf#page=15)
+The full editor dials use the Nord's display ranges, with Pan shown as signed left and right steps. Automation messages `param <pad> <parameter> <value>` and `kit <parameter> <value>` still use raw CC values **0–127** for continuous controls. Tone Pitch uses **0–127.5** in half-semitone steps, and menus use their item index. The editor scales between dial and CC ranges linearly. The table includes controls that are still planned. [Nord Drum 3P MIDI CC list](https://images.equipboard.com/uploads/item/manual/48392/nord-drum-3p-manual.pdf#page=15)
 
 | Group | Parameter key | CC | Scope | Control | Remote |
 |---|---|---:|---|---|---|
