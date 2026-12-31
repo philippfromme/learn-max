@@ -1,5 +1,5 @@
 inlets = 1;
-outlets = 6;
+outlets = 8;
 
 const effects = {
     filter: { target: 0, enabled: 0 },
@@ -25,8 +25,32 @@ const sentTempos = [null, null];
 let manualBpm = 120;
 let followDeck = true;
 
+function playingBpm(deck) {
+    return deck.bpm * (1 + deck.pitch / 100);
+}
+playingBpm.local = 1;
+
+function sync(index) {
+    if (index !== 0 && index !== 1) return;
+    const deck = decks[index];
+    const reference = playingBpm(decks[1 - index]);
+    if (!(deck.bpm > 0 && reference > 0)) {
+        outlet(4 + index, "set", "Set both BPMs");
+        return;
+    }
+
+    const requiredPitch = 100 * (reference / deck.bpm - 1);
+    // Keep Sync within the same ±8% range as the deck pitch faders.
+    const pitch = Math.max(-8, Math.min(8, requiredPitch));
+    outlet(6 + index, pitch);
+    if (Math.abs(requiredPitch - pitch) > 0.000001) {
+        const closest = deck.bpm * (1 + pitch / 100);
+        outlet(4 + index, "set", "Limit · " + closest.toFixed(2) + " BPM");
+    }
+}
+
 function updateTempos() {
-    const playingTempos = decks.map(deck => deck.bpm * (1 + deck.pitch / 100));
+    const playingTempos = decks.map(playingBpm);
     const tempos = playingTempos.map(bpm => followDeck && bpm > 0 ? bpm : manualBpm);
     for (let i = 0; i < tempos.length; i++) {
         if (tempos[i] !== sentTempos[i]) {

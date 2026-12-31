@@ -4058,8 +4058,8 @@
                                     "id": "obj-311",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
-                                    "numoutlets": 6,
-                                    "outlettype": [ "", "", "", "", "", "" ],
+                                    "numoutlets": 8,
+                                    "outlettype": [ "", "", "", "", "", "", "", "" ],
                                     "patching_rect": [ 2030, 1890, 152, 22 ],
                                     "text": "v8 dj-fx-controls.js"
                                 }
@@ -6367,6 +6367,102 @@
                                     "presentation": 1,
                                     "presentation_rect": [ 599, 301, 101, 15 ],
                                     "varname": "deck_b_playing_bpm"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "activebgcolor": [ 0.5607843137254902, 0.5607843137254902, 0.5607843137254902, 1 ],
+                                    "activebgoncolor": [ 1, 0.6941176470588235, 0.011764705882352941, 1 ],
+                                    "activetextcolor": [ 0.09803921568627451, 0.09803921568627451, 0.09803921568627451, 1 ],
+                                    "activetextoncolor": [ 0.09803921568627451, 0.09803921568627451, 0.09803921568627451, 1 ],
+                                    "fontsize": 10,
+                                    "hint": "Match this deck’s tempo to the other deck with a one-time pitch adjustment. Both decks need a BPM. Pitch is limited to ±8%.",
+                                    "id": "obj-447",
+                                    "maxclass": "live.text",
+                                    "mode": 0,
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 2490, 1130, 57, 19 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 295, 420, 57, 19 ],
+                                    "rounded": 2,
+                                    "saved_attribute_attributes": {
+                                        "activebgcolor": {
+                                            "expression": ""
+                                        },
+                                        "activebgoncolor": {
+                                            "expression": ""
+                                        },
+                                        "activetextcolor": {
+                                            "expression": ""
+                                        },
+                                        "activetextoncolor": {
+                                            "expression": ""
+                                        }
+                                    },
+                                    "text": "Sync",
+                                    "varname": "deck_a_sync"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "message",
+                                    "text": "sync 0",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2490, 1160, 54, 22 ],
+                                    "id": "obj-448"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "activebgcolor": [ 0.5607843137254902, 0.5607843137254902, 0.5607843137254902, 1 ],
+                                    "activebgoncolor": [ 1, 0.6941176470588235, 0.011764705882352941, 1 ],
+                                    "activetextcolor": [ 0.09803921568627451, 0.09803921568627451, 0.09803921568627451, 1 ],
+                                    "activetextoncolor": [ 0.09803921568627451, 0.09803921568627451, 0.09803921568627451, 1 ],
+                                    "fontsize": 10,
+                                    "hint": "Match this deck’s tempo to the other deck with a one-time pitch adjustment. Both decks need a BPM. Pitch is limited to ±8%.",
+                                    "id": "obj-449",
+                                    "maxclass": "live.text",
+                                    "mode": 0,
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 2625, 1130, 57, 19 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 643, 420, 57, 19 ],
+                                    "rounded": 2,
+                                    "saved_attribute_attributes": {
+                                        "activebgcolor": {
+                                            "expression": ""
+                                        },
+                                        "activebgoncolor": {
+                                            "expression": ""
+                                        },
+                                        "activetextcolor": {
+                                            "expression": ""
+                                        },
+                                        "activetextoncolor": {
+                                            "expression": ""
+                                        }
+                                    },
+                                    "text": "Sync",
+                                    "varname": "deck_b_sync"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "message",
+                                    "text": "sync 1",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2625, 1160, 54, 22 ],
+                                    "id": "obj-450"
                                 }
                             },
                             {
@@ -9043,6 +9139,42 @@
                                 "patchline": {
                                     "destination": [ "obj-446", 0 ],
                                     "source": [ "obj-311", 5 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-448", 0 ],
+                                    "source": [ "obj-447", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-311", 0 ],
+                                    "source": [ "obj-448", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-107", 0 ],
+                                    "source": [ "obj-311", 6 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-450", 0 ],
+                                    "source": [ "obj-449", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-311", 0 ],
+                                    "source": [ "obj-450", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-151", 0 ],
+                                    "source": [ "obj-311", 7 ]
                                 }
                             },
                             {
