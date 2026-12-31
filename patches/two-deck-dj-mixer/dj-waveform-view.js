@@ -1,14 +1,16 @@
 inlets = 1;
-outlets = 6;
+outlets = 8;
 
-const zoomLevelsMs = [Infinity, 30000, 8000, 2000, 500];
-let zoomLevel = 2;
+const zoomLevelsMs = [Infinity, 30000, 8000, 4000, 2000, 500];
+let zoomLevel = zoomLevelsMs.indexOf(4000);
 let durationMs = 0;
 let positionMs = 0;
 let viewStart = -1;
 let viewLength = -1;
 let dragView = null;
 let acceptPlayheadAfter = 0;
+let markerStart = 0;
+let nativeLineCleared = false;
 
 function duration(milliseconds) {
     durationMs = Number.isFinite(milliseconds) ? Math.max(0, milliseconds) : 0;
@@ -84,11 +86,31 @@ function render() {
             outlet(1, start);
         }
     }
-    outlet(3, "line", durationMs ? positionMs : -1);
+    if (!nativeLineCleared) {
+        outlet(3, "line", -1);
+        nativeLineCleared = true;
+    }
     outlet(4, positionMs);
     outlet(5, "set", formatTime(positionMs));
+    markPosition();
 }
 render.local = 1;
+
+function markPosition() {
+    // Draw a narrow playhead on waveform~'s own surface.
+    const widthMs = durationMs && viewLength > 0 ? viewLength / 300 : 0;
+    const start = clamp(positionMs - widthMs / 2, 0, Math.max(0, durationMs - widthMs));
+    const end = clamp(start + widthMs, 0, durationMs);
+    if (start < markerStart) {
+        outlet(6, start);
+        outlet(7, end);
+    } else {
+        outlet(7, end);
+        outlet(6, start);
+    }
+    markerStart = start;
+}
+markPosition.local = 1;
 
 function formatTime(milliseconds) {
     const total = Math.floor(milliseconds);

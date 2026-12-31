@@ -1,5 +1,5 @@
 inlets = 1;
-outlets = 8;
+outlets = 9;
 
 const effects = {
     filter: { target: 0, enabled: 0 },
@@ -24,6 +24,12 @@ const decks = [{ bpm: 0, pitch: 0 }, { bpm: 0, pitch: 0 }];
 const sentTempos = [null, null];
 let manualBpm = 120;
 let followDeck = true;
+
+function cycle(effect) {
+    if (effect !== "filter" && effect !== "echo" && effect !== "reverb") return;
+    // The target parameter sends the resulting index back through *_target.
+    outlet(8, effect, (effects[effect].target + 1) % 3);
+}
 
 function playingBpm(deck) {
     return deck.bpm * (1 + deck.pitch / 100);
@@ -60,13 +66,13 @@ function updateTempos() {
         outlet(4 + i, "set", playingTempos[i] > 0 ? "Now " + playingTempos[i].toFixed(2) + " BPM" : "Now — BPM");
     }
 
-    // Both racks run independently, so each enabled effect follows its target.
+    // With both decks targeted, the two echo racks still use their own tempos.
+    const describeTempo = i => (i === 0 ? "A " : "B ") +
+        Number(tempos[i].toFixed(1)) + (decks[i].bpm ? "" : "*");
     for (const [effect, index] of [["echo", 2], ["roll", 3]]) {
         const target = effects[effect].target;
-        const value = Number(tempos[target].toFixed(1)) + " BPM";
-        const label = followDeck ? (target === 0 ? "A " : "B ") + value + (decks[target].bpm ? "" : "*")
-            : "Manual " + value;
-        outlet(index, "set", label);
+        const label = target === 2 ? describeTempo(0) + " / " + describeTempo(1) : describeTempo(target);
+        outlet(index, "set", followDeck ? label + " BPM" : "Manual " + Number(tempos[0].toFixed(1)) + " BPM");
     }
 }
 updateTempos.local = 1;
@@ -109,11 +115,17 @@ function anything(value) {
     if (!Object.prototype.hasOwnProperty.call(effects, effect) || (control !== "target" && control !== "on")) return;
     const state = effects[effect];
     if (control === "target") {
-        state.target = value === 1 ? 1 : 0;
+        if (value !== 0 && value !== 1 && (value !== 2 || effect === "roll")) return;
+        state.target = value;
         if (effect === "echo" || effect === "roll") updateTempos();
     } else state.enabled = value === 1 ? 1 : 0;
 
-    // Close the other deck's send before opening the selected one.
-    outlet(1 - state.target, effect + "_on", 0);
-    outlet(state.target, effect + "_on", state.enabled);
+    if (state.target === 2) {
+        outlet(0, effect + "_on", state.enabled);
+        outlet(1, effect + "_on", state.enabled);
+    } else {
+        // Close the other deck's send before opening the selected one.
+        outlet(1 - state.target, effect + "_on", 0);
+        outlet(state.target, effect + "_on", state.enabled);
+    }
 }

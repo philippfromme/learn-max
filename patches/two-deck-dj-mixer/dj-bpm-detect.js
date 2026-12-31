@@ -154,24 +154,18 @@ function estimateTempo(excerpts, featureRate) {
     const minimumLag = Math.ceil(60 * featureRate / 200);
     const maximumLag = Math.floor(60 * featureRate / 65);
     const correlations = new Float64Array(maximumLag * 3 + 2);
-    const curves = excerpts.map(onsetCurve);
-    let activeExcerpts = 0;
-    for (const curve of curves) {
+    const activeExcerpts = [];
+    for (const excerpt of excerpts) {
+        const curve = onsetCurve(excerpt);
         if (curve.length < maximumLag * 5 ||
             curve.reduce((sum, value) => sum + value * value, 0) / curve.length < 0.0001) continue;
-        activeExcerpts++;
+        activeExcerpts.push(excerpt);
         for (let lag = Math.floor(minimumLag / 3) - 1; lag < correlations.length; lag++) {
-            let product = 0, a = 0, b = 0;
-            for (let i = lag; i < curve.length; i++) {
-                const x = curve[i], y = curve[i - lag];
-                product += x * y;
-                a += x * x;
-                b += y * y;
-            }
-            if (a && b) correlations[lag] += product / Math.sqrt(a * b);
+            correlations[lag] += normalizedCorrelation(curve, lag);
         }
     }
-    if (!activeExcerpts) return 0;
+    const count = activeExcerpts.length;
+    if (!count) return 0;
 
     // A plausible beat should recur at the next beat and subsequent multiples.
     // A stronger half-lag peak is evidence that this candidate skips beats.
@@ -181,7 +175,7 @@ function estimateTempo(excerpts, featureRate) {
         const subdivision = Math.max(correlationAt(correlations, lag / 2), correlationAt(correlations, lag / 3));
         const bpm = 60 * featureRate / lag;
         const score = (strength + 0.5 * correlationAt(correlations, lag * 2) + 0.2 * correlationAt(correlations, lag * 3)
-            - 0.65 * Math.max(0, subdivision - 0.55 * strength)) / activeExcerpts
+            - 0.65 * Math.max(0, subdivision - 0.55 * strength)) / count
             - 0.055 * Math.abs(Math.log2(bpm / 120));
         if (score > bestScore) {
             bestScore = score;
@@ -189,8 +183,33 @@ function estimateTempo(excerpts, featureRate) {
             peakStrength = strength;
         }
     }
-    if (peakStrength / activeExcerpts < 0.2 || bestScore < 0.3) return 0;
-    return Math.round(600 * featureRate / peak) / 10;
+    if (peakStrength / count < 0.2 || bestScore < 0.3) return 0;
+    let bpm = 60 * featureRate / peak;
+    // Alternating accents can favor every other kick in the full-band score.
+    // Require recurring low-band onsets between those beats before doubling.
+    if (bpm < 90 && activeExcerpts.filter(excerpt => hasDoubleTimeKick(excerpt, peak)).length > count / 2) {
+        bpm *= 2;
+    }
+    return Math.round(bpm * 10) / 10;
+}
+
+function normalizedCorrelation(curve, lag) {
+    let product = 0, currentEnergy = 0, shiftedEnergy = 0;
+    for (let i = lag; i < curve.length; i++) {
+        const current = curve[i], shifted = curve[i - lag];
+        product += current * shifted;
+        currentEnergy += current * current;
+        shiftedEnergy += shifted * shifted;
+    }
+    const energy = Math.sqrt(currentEnergy * shiftedEnergy);
+    return energy ? product / energy : 0;
+}
+
+function hasDoubleTimeKick(excerpt, slowLag) {
+    const kickOnsets = onsetCurve([excerpt[0]]);
+    const slow = normalizedCorrelation(kickOnsets, Math.round(slowLag));
+    const fast = normalizedCorrelation(kickOnsets, Math.round(slowLag / 2));
+    return fast >= Math.max(0.30, 0.38 * slow);
 }
 
 function correlationAt(correlations, lag) {
@@ -201,3 +220,4 @@ function correlationAt(correlations, lag) {
 }
 
 beginExcerpt.local = analyzeChunk.local = analysisFailed.local = onsetCurve.local = estimateTempo.local = correlationAt.local = 1;
+normalizedCorrelation.local = hasDoubleTimeKick.local = 1;
