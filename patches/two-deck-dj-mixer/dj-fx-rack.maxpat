@@ -508,7 +508,7 @@
                 "box": {
                     "id": "obj-27",
                     "maxclass": "newobj",
-                    "text": "expr 60. * $f1 / $f2",
+                    "text": "expr min(5., 60. * $f1 / $f2)",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [
@@ -517,7 +517,7 @@
                     "patching_rect": [
                         914,
                         265,
-                        129,
+                        168,
                         22
                     ]
                 }

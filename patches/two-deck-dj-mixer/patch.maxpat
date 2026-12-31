@@ -414,7 +414,7 @@
                                     "numoutlets": 0,
                                     "patching_rect": [ 40.0, 62.0, 85.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 40.0, 62.0, 85.0, 20.0 ],
+                                    "presentation_rect": [ 40, 62, 62, 20 ],
                                     "text": "Deck A",
                                     "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                 }
@@ -770,7 +770,7 @@
                                     "numoutlets": 0,
                                     "patching_rect": [ 388.0, 62.0, 85.0, 20.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 388.0, 62.0, 85.0, 20.0 ],
+                                    "presentation_rect": [ 388, 62, 62, 20 ],
                                     "text": "Deck B",
                                     "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                 }
@@ -4016,10 +4016,10 @@
                                     "numoutlets": 0,
                                     "patching_rect": [ 2410, 1701, 145, 19 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 540, 706, 63, 19 ],
+                                    "presentation_rect": [ 539, 706, 73, 19 ],
                                     "fontsize": 11,
                                     "fontface": 0,
-                                    "text": "FX BPM",
+                                    "text": "Manual BPM",
                                     "textcolor": [ 0.88, 0.88, 0.88, 1 ]
                                 }
                             },
@@ -4058,8 +4058,8 @@
                                     "id": "obj-311",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "" ],
+                                    "numoutlets": 6,
+                                    "outlettype": [ "", "", "", "", "", "" ],
                                     "patching_rect": [ 2030, 1890, 152, 22 ],
                                     "text": "v8 dj-fx-controls.js"
                                 }
@@ -5477,7 +5477,7 @@
                             {
                                 "box": {
                                     "id": "obj-398",
-                                    "hint": "FX BPM",
+                                    "hint": "Shared tempo in Manual mode and fallback when a target deck has no detected BPM.",
                                     "maxclass": "live.numbox",
                                     "numinlets": 1,
                                     "numoutlets": 2,
@@ -6009,6 +6009,368 @@
                             },
                             {
                                 "box": {
+                                    "activebgcolor": [ 0.5607843137254902, 0.5607843137254902, 0.5607843137254902, 1 ],
+                                    "activebgoncolor": [ 1, 0.6941176470588235, 0.011764705882352941, 1 ],
+                                    "activetextcolor": [ 0.09803921568627451, 0.09803921568627451, 0.09803921568627451, 1 ],
+                                    "activetextoncolor": [ 0.09803921568627451, 0.09803921568627451, 0.09803921568627451, 1 ],
+                                    "fontsize": 10,
+                                    "hint": "Use each FX target deck’s pitch-adjusted BPM, or use the shared Manual BPM.",
+                                    "id": "obj-424",
+                                    "maxclass": "live.text",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1900, 1090, 118, 20 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 289, 501, 118, 20 ],
+                                    "rounded": 2,
+                                    "saved_attribute_attributes": {
+                                        "activebgcolor": {
+                                            "expression": ""
+                                        },
+                                        "activebgoncolor": {
+                                            "expression": ""
+                                        },
+                                        "activetextcolor": {
+                                            "expression": ""
+                                        },
+                                        "activetextoncolor": {
+                                            "expression": ""
+                                        },
+                                        "valueof": {
+                                            "parameter_type": 2,
+                                            "parameter_mmax": 1,
+                                            "parameter_enum": [ "Manual BPM", "Follow Deck BPM" ],
+                                            "parameter_longname": "FX Tempo Mode",
+                                            "parameter_shortname": "FX Tempo",
+                                            "parameter_initial_enable": 1,
+                                            "parameter_initial": [ 1 ]
+                                        }
+                                    },
+                                    "text": "Manual BPM",
+                                    "texton": "Follow Deck BPM",
+                                    "varname": "fx_follow_deck"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "prepend follow_deck",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 1900, 1124, 140, 22 ],
+                                    "id": "obj-425"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "loadmess 1",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 1900, 1057, 79, 22 ],
+                                    "id": "obj-426"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "text": "A 120 BPM*",
+                                    "fontsize": 10,
+                                    "textcolor": [ 0.88, 0.88, 0.88, 1 ],
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "presentation": 1,
+                                    "presentation_rect": [ 255, 618, 101, 17 ],
+                                    "patching_rect": [ 2070, 1090, 120, 18 ],
+                                    "textjustification": 2,
+                                    "hint": "The tempo for the effect’s target deck. An asterisk marks the Manual BPM fallback.",
+                                    "varname": "fx_echo_tempo",
+                                    "id": "obj-427"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "text": "A 120 BPM*",
+                                    "fontsize": 10,
+                                    "textcolor": [ 0.88, 0.88, 0.88, 1 ],
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "presentation": 1,
+                                    "presentation_rect": [ 600, 618, 96, 17 ],
+                                    "patching_rect": [ 2205, 1090, 120, 18 ],
+                                    "textjustification": 2,
+                                    "hint": "The tempo for the effect’s target deck. An asterisk marks the Manual BPM fallback.",
+                                    "varname": "fx_roll_tempo",
+                                    "id": "obj-428"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "text": "Set BPM",
+                                    "fontsize": 10,
+                                    "textcolor": [ 0.88, 0.88, 0.88, 1 ],
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "presentation": 1,
+                                    "presentation_rect": [ 103, 64, 53, 18 ],
+                                    "patching_rect": [ 2086, 1340, 96, 18 ],
+                                    "hint": "Detected tempo, an override, or an invitation to enter BPM when detection is unavailable.",
+                                    "varname": "deck_a_bpm_status",
+                                    "id": "obj-429"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "text": "BPM",
+                                    "fontsize": 10,
+                                    "textcolor": [ 0.88, 0.88, 0.88, 1 ],
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "presentation": 1,
+                                    "presentation_rect": [ 249, 116, 30, 18 ],
+                                    "patching_rect": [ 2012, 1340, 50, 18 ],
+                                    "id": "obj-430"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "hint": "File tempo before pitch adjustment. Enter an override, or enter 0 to use Manual BPM.",
+                                    "id": "obj-431",
+                                    "maxclass": "live.numbox",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "float" ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1900, 1340, 70, 19 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 204, 116, 44, 18 ],
+                                    "saved_attribute_attributes": {
+                                        "valueof": {
+                                            "parameter_longname": "Deck A BPM",
+                                            "parameter_shortname": "BPM",
+                                            "parameter_type": 0,
+                                            "parameter_unitstyle": 1,
+                                            "parameter_mmin": 0,
+                                            "parameter_mmax": 300,
+                                            "parameter_modmode": 0,
+                                            "parameter_initial": [ 0 ],
+                                            "parameter_initial_enable": 1
+                                        }
+                                    },
+                                    "varname": "deck_a_bpm"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "deferlow",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 1900, 1220, 66, 22 ],
+                                    "id": "obj-432"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "v8 dj-bpm-detect.js deckA",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 1900, 1254, 170, 22 ],
+                                    "id": "obj-433"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "prepend set",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 1900, 1290, 84, 22 ],
+                                    "id": "obj-434"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "prepend deck_a_bpm",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2000, 1290, 150, 22 ],
+                                    "id": "obj-435"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "prepend deck_a_pitch",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2075, 1254, 150, 22 ],
+                                    "id": "obj-436"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "text": "Set BPM",
+                                    "fontsize": 10,
+                                    "textcolor": [ 0.88, 0.88, 0.88, 1 ],
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "presentation": 1,
+                                    "presentation_rect": [ 451, 64, 53, 18 ],
+                                    "patching_rect": [ 2446, 1340, 96, 18 ],
+                                    "hint": "Detected tempo, an override, or an invitation to enter BPM when detection is unavailable.",
+                                    "varname": "deck_b_bpm_status",
+                                    "id": "obj-437"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "comment",
+                                    "text": "BPM",
+                                    "fontsize": 10,
+                                    "textcolor": [ 0.88, 0.88, 0.88, 1 ],
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "presentation": 1,
+                                    "presentation_rect": [ 597, 116, 30, 18 ],
+                                    "patching_rect": [ 2372, 1340, 50, 18 ],
+                                    "id": "obj-438"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "hint": "File tempo before pitch adjustment. Enter an override, or enter 0 to use Manual BPM.",
+                                    "id": "obj-439",
+                                    "maxclass": "live.numbox",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "float" ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 2260, 1340, 70, 19 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 552, 116, 44, 18 ],
+                                    "saved_attribute_attributes": {
+                                        "valueof": {
+                                            "parameter_longname": "Deck B BPM",
+                                            "parameter_shortname": "BPM",
+                                            "parameter_type": 0,
+                                            "parameter_unitstyle": 1,
+                                            "parameter_mmin": 0,
+                                            "parameter_mmax": 300,
+                                            "parameter_modmode": 0,
+                                            "parameter_initial": [ 0 ],
+                                            "parameter_initial_enable": 1
+                                        }
+                                    },
+                                    "varname": "deck_b_bpm"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "deferlow",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2260, 1220, 66, 22 ],
+                                    "id": "obj-440"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "v8 dj-bpm-detect.js deckB",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 2260, 1254, 170, 22 ],
+                                    "id": "obj-441"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "prepend set",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2260, 1290, 84, 22 ],
+                                    "id": "obj-442"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "prepend deck_b_bpm",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2360, 1290, 150, 22 ],
+                                    "id": "obj-443"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "maxclass": "newobj",
+                                    "text": "prepend deck_b_pitch",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2435, 1254, 150, 22 ],
+                                    "id": "obj-444"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-445",
+                                    "maxclass": "comment",
+                                    "text": "Now — BPM",
+                                    "fontsize": 10,
+                                    "textjustification": 2,
+                                    "textcolor": [ 0.88, 0.88, 0.88, 1 ],
+                                    "hint": "Detected or entered BPM adjusted by the deck’s pitch fader. Momentary nudge does not change this readout.",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 2340, 1090, 131, 18 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 251, 301, 101, 15 ],
+                                    "varname": "deck_a_playing_bpm"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-446",
+                                    "maxclass": "comment",
+                                    "text": "Now — BPM",
+                                    "fontsize": 10,
+                                    "textjustification": 2,
+                                    "textcolor": [ 0.88, 0.88, 0.88, 1 ],
+                                    "hint": "Detected or entered BPM adjusted by the deck’s pitch fader. Momentary nudge does not change this readout.",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 2476, 1090, 131, 18 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 599, 301, 101, 15 ],
+                                    "varname": "deck_b_playing_bpm"
+                                }
+                            },
+                            {
+                                "box": {
                                     "id": "obj-249",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
@@ -6267,7 +6629,7 @@
                                     "numoutlets": 0,
                                     "patching_rect": [ 1410.0, 1330.0, 103.0, 18.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 252.0, 116.0, 100.0, 18.0 ],
+                                    "presentation_rect": [ 279, 116, 73, 18 ],
                                     "text": "0:00.700",
                                     "textcolor": [ 0.83, 0.83, 0.83, 1.0 ],
                                     "varname": "deck_a_position_label"
@@ -6401,7 +6763,7 @@
                                     "numoutlets": 0,
                                     "patching_rect": [ 1752.0, 1330.0, 103.0, 18.0 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 600.0, 116.0, 100.0, 18.0 ],
+                                    "presentation_rect": [ 627, 116, 73, 18 ],
                                     "text": "0:00.000",
                                     "textcolor": [ 0.83, 0.83, 0.83, 1.0 ],
                                     "varname": "deck_b_position_label"
@@ -8511,6 +8873,176 @@
                                 "patchline": {
                                     "destination": [ "obj-311", 0 ],
                                     "source": [ "obj-423", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-424", 0 ],
+                                    "source": [ "obj-426", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-425", 0 ],
+                                    "source": [ "obj-424", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-311", 0 ],
+                                    "source": [ "obj-425", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-427", 0 ],
+                                    "source": [ "obj-311", 2 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-428", 0 ],
+                                    "source": [ "obj-311", 3 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-432", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-43", 1 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-433", 0 ],
+                                    "source": [ "obj-432", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-433", 0 ],
+                                    "source": [ "obj-431", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-434", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-433", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-435", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-433", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-429", 0 ],
+                                    "source": [ "obj-433", 1 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-431", 0 ],
+                                    "source": [ "obj-434", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-311", 0 ],
+                                    "source": [ "obj-435", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-436", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-107", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-311", 0 ],
+                                    "source": [ "obj-436", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-440", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-65", 1 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-441", 0 ],
+                                    "source": [ "obj-440", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-441", 0 ],
+                                    "source": [ "obj-439", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-442", 0 ],
+                                    "order": 0,
+                                    "source": [ "obj-441", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-443", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-441", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-437", 0 ],
+                                    "source": [ "obj-441", 1 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-439", 0 ],
+                                    "source": [ "obj-442", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-311", 0 ],
+                                    "source": [ "obj-443", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-444", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-151", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-311", 0 ],
+                                    "source": [ "obj-444", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-445", 0 ],
+                                    "source": [ "obj-311", 4 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-446", 0 ],
+                                    "source": [ "obj-311", 5 ]
                                 }
                             },
                             {
