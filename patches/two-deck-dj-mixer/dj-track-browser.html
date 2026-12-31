@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track Browser</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --panel: #292929;
+      --field: #1b1b1b;
+      --rule: #454545;
+      --text: #ededed;
+      --muted: #bfbfbf;
+      --active: #ffb32b;
+      color: var(--text);
+      background: #373737;
+      font: 13px/1.35 Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 360px; height: 100vh; display: flex; padding: 12px; }
+    main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+    .tools, .searchbar, footer { display: flex; gap: 8px; align-items: center; }
+    .tools { min-height: 28px; }
+    #folder { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); }
+    .searchbar, .results { background: var(--panel); border-radius: 6px; }
+    .searchbar { padding: 8px; }
+    #search { flex: 1; min-width: 0; background: var(--field); color: var(--text); border: 1px solid var(--rule); border-radius: 3px; padding: 6px 8px; font: inherit; }
+    button { font: inherit; white-space: nowrap; color: var(--text); background: #484848; border: 1px solid #5b5b5b; border-radius: 4px; padding: 4px 8px; }
+    button:hover:not(:disabled) { background: #565656; border-color: #858585; }
+    button:disabled { opacity: .48; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--active); outline-offset: 2px; }
+    #choose { font-weight: 600; }
+    .results { min-height: 0; flex: 1; overflow: auto; }
+    table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; }
+    col:nth-child(1) { width: 36%; }
+    col:nth-child(2) { width: 21%; }
+    col:nth-child(4) { width: 143px; }
+    th { position: sticky; top: 0; z-index: 1; padding: 7px 10px; text-align: left; background: #303030; border-bottom: 1px solid var(--rule); }
+    td { padding: 5px 10px; height: 33px; border-bottom: 1px solid #373737; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    td:nth-child(2), td:nth-child(3) { color: var(--muted); }
+    tr:hover td { background: #303030; }
+    .track-title { display: flex; align-items: center; gap: 8px; }
+    .track-title > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .artwork { flex: 0 0 30px; height: 30px; overflow: hidden; border-radius: 3px; background: var(--field); }
+    .artwork img { width: 100%; height: 100%; object-fit: cover; }
+    td.actions { text-align: right; white-space: nowrap; }
+    td.actions button + button { margin-left: 5px; }
+    td.empty { color: var(--muted); text-align: center; padding: 28px 8px; }
+    footer { color: var(--muted); min-height: 28px; }
+    #status { flex: 1; min-width: 0; }
+    #page { margin: 0 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tools">
+      <button id="choose" type="button">Choose folder…</button>
+      <span id="folder">No folder chosen</span>
+    </div>
+    <div class="searchbar">
+      <label for="search">Search</label>
+      <input id="search" type="search" placeholder="Title, artist or album" autocomplete="off" disabled>
+      <button id="shuffle" type="button" disabled title="Show a random selection from the whole folder">Shuffle</button>
+    </div>
+    <section class="results" aria-label="Tracks">
+      <table>
+        <colgroup><col><col><col><col></colgroup>
+        <thead><tr><th scope="col">Title</th><th scope="col">Artist</th><th scope="col">Album</th><th scope="col">Load to deck</th></tr></thead>
+        <tbody id="tracks"></tbody>
+      </table>
+    </section>
+    <footer>
+      <span id="status" role="status"></span>
+      <button id="prev" type="button" disabled>Previous</button>
+      <span id="page" hidden></span>
+      <button id="next" type="button" disabled>Next</button>
+    </footer>
+  </main>
+  <script>
+    const byId = id => document.getElementById(id);
+    const choose = byId("choose");
+    const folder = byId("folder");
+    const search = byId("search");
+    const shuffle = byId("shuffle");
+    const rows = byId("tracks");
+    const status = byId("status");
+    const prev = byId("prev");
+    const next = byId("next");
+    const pageLabel = byId("page");
+    let request = 0;
+    let size = 0;
+    let matches = 0;
+    let page = 0;
+    let pageSize = 30;
+    let busy = false;
+    let debounce;
+    let fragment;
+    let shuffled = false;
+
+    function empty(message) {
+      const row = rows.insertRow();
+      const cell = row.insertCell();
+      cell.colSpan = 4;
+      cell.className = "empty";
+      cell.textContent = message;
+    }
+
+    function discardResults() {
+      request++;
+      rows.replaceChildren();
+      pageLabel.hidden = true;
+      prev.disabled = next.disabled = true;
+    }
+
+    function browse(destination, mode = "search") {
+      if (busy) return;
+      discardResults();
+      shuffled = mode === "shuffle";
+      window.max.outlet("browse", request, destination, mode, search.value);
+    }
+
+    function makeRow(id, title, artist, album, relativePath) {
+      const row = document.createElement("tr");
+      const titleCell = row.insertCell();
+      titleCell.title = relativePath;
+      const titleAndCover = document.createElement("div");
+      titleAndCover.className = "track-title";
+      const cover = document.createElement("span");
+      cover.className = "artwork";
+      cover.setAttribute("aria-hidden", "true");
+      const image = document.createElement("img");
+      image.id = "cover-" + id;
+      image.alt = "";
+      image.hidden = true;
+      image.addEventListener("load", () => { image.hidden = false; });
+      cover.append(image);
+      const titleText = document.createElement("span");
+      titleText.textContent = title;
+      titleAndCover.append(cover, titleText);
+      titleCell.append(titleAndCover);
+      for (const value of [artist, album]) {
+        const cell = row.insertCell();
+        cell.textContent = value || "—";
+        cell.title = value;
+      }
+      const actions = row.insertCell();
+      actions.className = "actions";
+      for (const deck of ["a", "b"]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Load " + deck.toUpperCase();
+        button.setAttribute("aria-label", "Load " + title + " to Deck " + deck.toUpperCase());
+        button.addEventListener("click", () => window.max.outlet("load_track", deck, id));
+        actions.append(button);
+      }
+      return row;
+    }
+
+    empty("Choose a folder to browse tracks.");
+    if (window.max) {
+      choose.addEventListener("click", () => window.max.outlet("choose_folder"));
+      search.addEventListener("input", () => {
+        clearTimeout(debounce);
+        discardResults();
+        debounce = setTimeout(() => browse(0), 120);
+      });
+      shuffle.addEventListener("click", () => {
+        clearTimeout(debounce);
+        search.value = "";
+        browse(0, "shuffle");
+      });
+      prev.addEventListener("click", () => browse(page - 1));
+      next.addEventListener("click", () => browse(page + 1));
+      window.max.bindInlet("scan_begin", directory => {
+        busy = true;
+        search.disabled = shuffle.disabled = true;
+        discardResults();
+        folder.textContent = folder.title = directory;
+        status.textContent = "Scanning folder…";
+      });
+      window.max.bindInlet("scan_progress", count => {
+        status.textContent = "Scanning · " + count + " tracks";
+      });
+      window.max.bindInlet("scan_end", (directory, count) => {
+        busy = false;
+        folder.textContent = folder.title = directory;
+        search.disabled = shuffle.disabled = count === 0;
+        browse(0);
+      });
+      window.max.bindInlet("browser_error", message => {
+        busy = false;
+        status.textContent = message;
+      });
+      window.max.bindInlet("load_requested", (deck, title) => {
+        status.textContent = "Sent to Deck " + deck.toUpperCase() + " · " + title;
+      });
+      window.max.bindInlet("result_begin", (token, currentPage, count, total, limit) => {
+        if (token !== request) return;
+        page = currentPage;
+        matches = count;
+        size = total;
+        pageSize = limit;
+        fragment = document.createDocumentFragment();
+      });
+      window.max.bindInlet("result_track", (token, id, title, artist, album, relativePath) => {
+        if (token === request && fragment) fragment.append(makeRow(id, title, artist, album, relativePath));
+      });
+      window.max.bindInlet("result_end", token => {
+        if (token !== request || !fragment) return;
+        rows.replaceChildren(fragment);
+        fragment = null;
+        if (!matches) empty(size ? "No tracks match your search." : "No supported audio files in this folder.");
+        const pages = Math.ceil(matches / pageSize);
+        pageLabel.hidden = pages < 2;
+        pageLabel.textContent = (page + 1) + " / " + Math.max(1, pages);
+        prev.disabled = page === 0;
+        next.disabled = page + 1 >= pages;
+        const countLabel = matches + (matches === 1 ? " track" : " tracks");
+        if (shuffled) status.textContent = countLabel + " shuffled · " + size + " in folder";
+        else status.textContent = matches === size ? countLabel : matches + " of " + size + " tracks";
+      });
+      window.max.bindInlet("result_cover", (token, id, url) => {
+        if (token !== request) return;
+        const image = byId("cover-" + id);
+        if (image) image.src = url;
+      });
+      window.max.outlet("browser_ready");
+    } else {
+      choose.disabled = true;
+    }
+  </script>
+</body>
+</html>
