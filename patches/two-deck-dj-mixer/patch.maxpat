@@ -350,7 +350,7 @@
                                     "fontface": 1,
                                     "fontname": "Arial",
                                     "fontsize": 12,
-                                    "hint": "Reeko - Bad mood EP - 01 Empty Streets (Original Mix).mp3",
+                                    "hint": "No file loaded",
                                     "id": "obj-36",
                                     "lines": 1,
                                     "maxclass": "textedit",
@@ -363,7 +363,7 @@
                                     "presentation_rect": [ 138, 196, 222, 24 ],
                                     "readonly": 1,
                                     "rounded": 0,
-                                    "text": "\"Reeko - Bad mood EP - 01 Empty Streets (Original Mix).mp3\"",
+                                    "text": "No file loaded",
                                     "textcolor": [ 0.94, 0.94, 0.94, 1 ],
                                     "wordwrap": 0
                                 }
@@ -664,7 +664,7 @@
                                     "numoutlets": 3,
                                     "outlettype": [ "signal", "signal", "signal" ],
                                     "patching_rect": [ 40.0, 600.0, 217.0, 22.0 ],
-                                    "text": "groove~ deckA 2 @loop 0"
+                                    "text": "groove~ deckA 2 @loop 0 @timestretch 1 @quality better @followglobaltempo 0"
                                 }
                             },
                             {
@@ -768,7 +768,7 @@
                                     "fontface": 1,
                                     "fontname": "Arial",
                                     "fontsize": 12,
-                                    "hint": "Regis - Blood Witness - 02 Blood Witness (Edit).mp3",
+                                    "hint": "No file loaded",
                                     "id": "obj-58",
                                     "lines": 1,
                                     "maxclass": "textedit",
@@ -781,7 +781,7 @@
                                     "presentation_rect": [ 696, 196, 222, 24 ],
                                     "readonly": 1,
                                     "rounded": 0,
-                                    "text": "\"Regis - Blood Witness - 02 Blood Witness (Edit).mp3\"",
+                                    "text": "No file loaded",
                                     "textcolor": [ 0.94, 0.94, 0.94, 1 ],
                                     "wordwrap": 0
                                 }
@@ -1082,7 +1082,7 @@
                                     "numoutlets": 3,
                                     "outlettype": [ "signal", "signal", "signal" ],
                                     "patching_rect": [ 388.0, 600.0, 217.0, 22.0 ],
-                                    "text": "groove~ deckB 2 @loop 0"
+                                    "text": "groove~ deckB 2 @loop 0 @timestretch 1 @quality better @followglobaltempo 0"
                                 }
                             },
                             {
@@ -1474,17 +1474,17 @@
                                     "bordercolor": [ 0.39, 0.39, 0.39, 1 ],
                                     "fontname": "Arial",
                                     "fontsize": 11,
-                                    "hint": "Shows whether a cue has been set for this track. The adjacent time is in seconds.",
+                                    "hint": "Shows whether a cue has been saved. Its fixed marker is shown on the waveform.",
                                     "id": "obj-104",
                                     "maxclass": "live.text",
-                                    "mode": 1,
+                                    "mode": 0,
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
                                     "parameter_enable": 0,
                                     "patching_rect": [ 203, 240, 56, 19 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 158, 340, 45, 21 ],
+                                    "presentation_rect": [ 158, 340, 48, 21 ],
                                     "rounded": 3,
                                     "saved_attribute_attributes": {
                                         "activebgcolor": {
@@ -1508,7 +1508,7 @@
                                     },
                                     "text": "No cue",
                                     "ignoreclick": 1,
-                                    "texton": "Cue set"
+                                    "varname": "deck_a_cue_status"
                                 }
                             },
                             {
@@ -2216,17 +2216,17 @@
                                     "bordercolor": [ 0.39, 0.39, 0.39, 1 ],
                                     "fontname": "Arial",
                                     "fontsize": 11,
-                                    "hint": "Shows whether a cue has been set for this track. The adjacent time is in seconds.",
+                                    "hint": "Shows whether a cue has been saved. Its fixed marker is shown on the waveform.",
                                     "id": "obj-148",
                                     "maxclass": "live.text",
-                                    "mode": 1,
+                                    "mode": 0,
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
                                     "parameter_enable": 0,
                                     "patching_rect": [ 551, 240, 56, 19 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 716, 340, 45, 21 ],
+                                    "presentation_rect": [ 716, 340, 48, 21 ],
                                     "rounded": 3,
                                     "saved_attribute_attributes": {
                                         "activebgcolor": {
@@ -2250,7 +2250,7 @@
                                     },
                                     "text": "No cue",
                                     "ignoreclick": 1,
-                                    "texton": "Cue set"
+                                    "varname": "deck_b_cue_status"
                                 }
                             },
                             {
@@ -3953,7 +3953,7 @@
                                     "numoutlets": 0,
                                     "patching_rect": [ 2078, 1772, 112, 19 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 270, 510, 57, 19 ],
+                                    "presentation_rect": [ 270, 457, 54, 19 ],
                                     "text": "Division",
                                     "textcolor": [ 0.94, 0.94, 0.94, 1 ]
                                 }
@@ -3969,7 +3969,7 @@
                                     "numoutlets": 0,
                                     "patching_rect": [ 2410, 1772, 112, 19 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 760, 510, 57, 19 ],
+                                    "presentation_rect": [ 760, 457, 54, 19 ],
                                     "text": "Division",
                                     "textcolor": [ 0.94, 0.94, 0.94, 1 ]
                                 }
@@ -4221,7 +4221,7 @@
                                     "parameter_enable": 1,
                                     "patching_rect": [ 1961, 1714, 52, 51 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 79, 457, 52, 51 ],
+                                    "presentation_rect": [ 134, 457, 52, 51 ],
                                     "saved_attribute_attributes": {
                                         "activedialcolor": {
                                             "expression": ""
@@ -4288,7 +4288,7 @@
                                     "parameter_enable": 1,
                                     "patching_rect": [ 2013, 1714, 52, 51 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 134, 457, 52, 51 ],
+                                    "presentation_rect": [ 189, 457, 52, 51 ],
                                     "saved_attribute_attributes": {
                                         "activedialcolor": {
                                             "expression": ""
@@ -4351,7 +4351,7 @@
                                     "saved_attribute_attributes": {
                                         "valueof": {
                                             "parameter_enum": [ "Deck A", "Deck B", "Both" ],
-                                            "parameter_initial": [ 0 ],
+                                            "parameter_initial": [ 2 ],
                                             "parameter_initial_enable": 1,
                                             "parameter_longname": "Filter A/B Target",
                                             "parameter_mmax": 2,
@@ -4481,7 +4481,7 @@
                                     "parameter_enable": 0,
                                     "patching_rect": [ 2078, 1794, 142, 21 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 332, 509, 93, 21 ],
+                                    "presentation_rect": [ 270, 479, 51, 21 ],
                                     "textcolor": [ 0.94, 0.94, 0.94, 1 ],
                                     "varname": "fx_echo_beats"
                                 }
@@ -4535,7 +4535,7 @@
                                     "parameter_enable": 1,
                                     "patching_rect": [ 2082, 1714, 64, 51 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 270, 457, 59, 51 ],
+                                    "presentation_rect": [ 381, 457, 53, 51 ],
                                     "saved_attribute_attributes": {
                                         "activedialcolor": {
                                             "expression": ""
@@ -4602,7 +4602,7 @@
                                     "parameter_enable": 1,
                                     "patching_rect": [ 2150, 1714, 64, 51 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 339, 457, 59, 51 ],
+                                    "presentation_rect": [ 437, 457, 53, 51 ],
                                     "saved_attribute_attributes": {
                                         "activedialcolor": {
                                             "expression": ""
@@ -4665,7 +4665,7 @@
                                     "saved_attribute_attributes": {
                                         "valueof": {
                                             "parameter_enum": [ "Deck A", "Deck B", "Both" ],
-                                            "parameter_initial": [ 0 ],
+                                            "parameter_initial": [ 2 ],
                                             "parameter_initial_enable": 1,
                                             "parameter_longname": "Echo A/B Target",
                                             "parameter_mmax": 2,
@@ -5057,7 +5057,7 @@
                                     "saved_attribute_attributes": {
                                         "valueof": {
                                             "parameter_enum": [ "Deck A", "Deck B", "Both" ],
-                                            "parameter_initial": [ 0 ],
+                                            "parameter_initial": [ 2 ],
                                             "parameter_initial_enable": 1,
                                             "parameter_longname": "Reverb A/B Target",
                                             "parameter_mmax": 2,
@@ -5187,7 +5187,7 @@
                                     "parameter_enable": 0,
                                     "patching_rect": [ 2410, 1794, 142, 21 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 822, 509, 95, 21 ],
+                                    "presentation_rect": [ 760, 479, 51, 21 ],
                                     "textcolor": [ 0.94, 0.94, 0.94, 1 ],
                                     "varname": "fx_roll_beats"
                                 }
@@ -5676,7 +5676,7 @@
                                     "parameter_enable": 1,
                                     "patching_rect": [ 1909, 1770, 52, 51 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 189, 457, 52, 51 ],
+                                    "presentation_rect": [ 79, 457, 52, 51 ],
                                     "saved_attribute_attributes": {
                                         "activedialcolor": {
                                             "expression": ""
@@ -5743,7 +5743,7 @@
                                     "parameter_enable": 1,
                                     "patching_rect": [ 2180, 1714, 52, 51 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 408, 457, 65, 51 ],
+                                    "presentation_rect": [ 325, 457, 53, 51 ],
                                     "saved_attribute_attributes": {
                                         "activedialcolor": {
                                             "expression": ""
@@ -5810,7 +5810,7 @@
                                     "parameter_enable": 1,
                                     "patching_rect": [ 2413, 1707, 63, 51 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 760, 457, 63, 51 ],
+                                    "presentation_rect": [ 815, 457, 52, 51 ],
                                     "saved_attribute_attributes": {
                                         "activedialcolor": {
                                             "expression": ""
@@ -5877,7 +5877,7 @@
                                     "parameter_enable": 1,
                                     "patching_rect": [ 2487, 1707, 63, 51 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 832, 457, 63, 51 ],
+                                    "presentation_rect": [ 869, 457, 54, 51 ],
                                     "saved_attribute_attributes": {
                                         "activedialcolor": {
                                             "expression": ""
@@ -5939,8 +5939,8 @@
                                     "numoutlets": 0,
                                     "patching_rect": [ 422, 502, 60, 19 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 354, 396, 58, 19 ],
-                                    "text": "FX Blend",
+                                    "presentation_rect": [ 925, 457, 58, 19 ],
+                                    "text": "All FX Mix",
                                     "textcolor": [ 0.94, 0.94, 0.94, 1 ]
                                 }
                             },
@@ -5960,7 +5960,7 @@
                                     "parameter_enable": 1,
                                     "patching_rect": [ 483, 501, 62, 16 ],
                                     "presentation": 1,
-                                    "presentation_rect": [ 415.5, 397.5, 63, 16 ],
+                                    "presentation_rect": [ 930, 481, 49, 16 ],
                                     "saved_attribute_attributes": {
                                         "activebgcolor": {
                                             "expression": ""
@@ -6101,7 +6101,7 @@
                                     "patching_rect": [ 2070, 1090, 120, 19 ],
                                     "presentation": 1,
                                     "presentation_rect": [ 331, 432, 148, 19 ],
-                                    "text": "A 120 BPM*",
+                                    "text": "A 120* / B 120* BPM",
                                     "textcolor": [ 0.77, 0.77, 0.77, 1 ],
                                     "textjustification": 2,
                                     "varname": "fx_echo_tempo"
@@ -6695,8 +6695,8 @@
                                     "id": "obj-261",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
-                                    "numoutlets": 8,
-                                    "outlettype": [ "", "", "", "", "", "", "", "" ],
+                                    "numoutlets": 9,
+                                    "outlettype": [ "", "", "", "", "", "", "", "", "" ],
                                     "patching_rect": [ 1200, 1330, 204, 22 ],
                                     "saved_object_attributes": {
                                         "embed": 0,
@@ -6826,8 +6826,8 @@
                                     "id": "obj-272",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
-                                    "numoutlets": 8,
-                                    "outlettype": [ "", "", "", "", "", "", "", "" ],
+                                    "numoutlets": 9,
+                                    "outlettype": [ "", "", "", "", "", "", "", "", "" ],
                                     "patching_rect": [ 1542, 1330, 204, 22 ],
                                     "saved_object_attributes": {
                                         "embed": 0,
@@ -7260,7 +7260,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "patching_rect": [ 2890, 823, 100, 22 ],
-                                    "text": "loadmess set 0",
+                                    "text": "loadmess clearcue",
                                     "annotation": "Initialize both cue indicators."
                                 }
                             },
@@ -7290,23 +7290,12 @@
                             {
                                 "box": {
                                     "id": "obj-490",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "patching_rect": [ 2810, 942, 55, 22 ],
-                                    "text": "set 1"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-491",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 2901, 942, 55, 22 ],
-                                    "text": "set 0"
+                                    "text": "prepend cue"
                                 }
                             },
                             {
@@ -7335,23 +7324,12 @@
                             {
                                 "box": {
                                     "id": "obj-494",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "patching_rect": [ 3035, 942, 55, 22 ],
-                                    "text": "set 1"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-495",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 3126, 942, 55, 22 ],
-                                    "text": "set 0"
+                                    "text": "prepend cue"
                                 }
                             },
                             {
@@ -7435,7 +7413,7 @@
                                     "presentation": 1,
                                     "presentation_rect": [ 26, 531, 76, 22 ],
                                     "rounded": 3,
-                                    "text": "Deck A",
+                                    "text": "Both",
                                     "textcolor": [ 0.22132706688846737, 0.22132700636182528, 0.22132702217840383, 1 ],
                                     "varname": "fx_filter_target_cycle",
                                     "mode": 0
@@ -7494,7 +7472,7 @@
                                     "presentation": 1,
                                     "presentation_rect": [ 270, 532, 76, 21 ],
                                     "rounded": 3,
-                                    "text": "Deck A",
+                                    "text": "Both",
                                     "textcolor": [ 0.22132706688846737, 0.22132700636182528, 0.22132702217840383, 1 ],
                                     "varname": "fx_echo_target_cycle",
                                     "mode": 0
@@ -7553,7 +7531,7 @@
                                     "presentation": 1,
                                     "presentation_rect": [ 515, 531, 76, 22 ],
                                     "rounded": 3,
-                                    "text": "Deck A",
+                                    "text": "Both",
                                     "textcolor": [ 0.22132706688846737, 0.22132700636182528, 0.22132702217840383, 1 ],
                                     "varname": "fx_reverb_target_cycle",
                                     "mode": 0
@@ -7655,9 +7633,183 @@
                                     "fontsize": 11,
                                     "textcolor": [ 0.94, 0.94, 0.94, 1 ]
                                 }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-517",
+                                    "maxclass": "live.text",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "mode": 1,
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 2820, 1010, 76, 23 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 280, 339, 76, 23 ],
+                                    "text": "Key Lock",
+                                    "texton": "Key Lock",
+                                    "hint": "Keep the original key while changing this deck's tempo.",
+                                    "varname": "deck_a_key_lock",
+                                    "fontname": "Arial",
+                                    "fontsize": 11,
+                                    "rounded": 3,
+                                    "activebgcolor": [ 0.31, 0.31, 0.31, 1 ],
+                                    "activebgoncolor": [ 1, 0.7, 0.17, 1 ],
+                                    "activetextcolor": [ 0.94, 0.94, 0.94, 1 ],
+                                    "activetextoncolor": [ 0.1, 0.1, 0.1, 1 ],
+                                    "bordercolor": [ 0.39, 0.39, 0.39, 1 ],
+                                    "saved_attribute_attributes": {
+                                        "activebgcolor": { "expression": "" },
+                                        "activebgoncolor": { "expression": "" },
+                                        "activetextcolor": { "expression": "" },
+                                        "activetextoncolor": { "expression": "" },
+                                        "valueof": {
+                                            "parameter_enum": [ "Off", "On" ],
+                                            "parameter_initial": [ 1 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_longname": "Deck A Key Lock",
+                                            "parameter_shortname": "Key Lock",
+                                            "parameter_mmax": 1,
+                                            "parameter_type": 2
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-518",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2820, 1040, 135, 22 ],
+                                    "text": "prepend timestretch"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-519",
+                                    "maxclass": "live.text",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "mode": 1,
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 2970, 1010, 76, 23 ],
+                                    "presentation": 1,
+                                    "presentation_rect": [ 839, 339, 76, 23 ],
+                                    "text": "Key Lock",
+                                    "texton": "Key Lock",
+                                    "hint": "Keep the original key while changing this deck's tempo.",
+                                    "varname": "deck_b_key_lock",
+                                    "fontname": "Arial",
+                                    "fontsize": 11,
+                                    "rounded": 3,
+                                    "activebgcolor": [ 0.31, 0.31, 0.31, 1 ],
+                                    "activebgoncolor": [ 1, 0.7, 0.17, 1 ],
+                                    "activetextcolor": [ 0.94, 0.94, 0.94, 1 ],
+                                    "activetextoncolor": [ 0.1, 0.1, 0.1, 1 ],
+                                    "bordercolor": [ 0.39, 0.39, 0.39, 1 ],
+                                    "saved_attribute_attributes": {
+                                        "activebgcolor": { "expression": "" },
+                                        "activebgoncolor": { "expression": "" },
+                                        "activetextcolor": { "expression": "" },
+                                        "activetextoncolor": { "expression": "" },
+                                        "valueof": {
+                                            "parameter_enum": [ "Off", "On" ],
+                                            "parameter_initial": [ 1 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_longname": "Deck B Key Lock",
+                                            "parameter_shortname": "Key Lock",
+                                            "parameter_mmax": 1,
+                                            "parameter_type": 2
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-520",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2970, 1040, 135, 22 ],
+                                    "text": "prepend timestretch"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-521",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2810, 900, 175, 22 ],
+                                    "text": "loadmess set No file loaded"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-522",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 2995, 900, 245, 22 ],
+                                    "text": "loadmess sendbox hint \"No file loaded\""
+                                }
                             }
                         ],
                         "lines": [
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-36", 0 ],
+                                    "source": [ "obj-521", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-58", 0 ],
+                                    "source": [ "obj-521", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-36", 0 ],
+                                    "source": [ "obj-522", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-58", 0 ],
+                                    "source": [ "obj-522", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-518", 0 ],
+                                    "source": [ "obj-517", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-49", 0 ],
+                                    "source": [ "obj-518", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-520", 0 ],
+                                    "source": [ "obj-519", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-71", 0 ],
+                                    "source": [ "obj-520", 0 ]
+                                }
+                            },
                             {
                                 "patchline": {
                                     "destination": [ "obj-264", 0 ],
@@ -11056,26 +11208,13 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-104", 0 ],
+                                    "destination": [ "obj-261", 0 ],
                                     "source": [ "obj-490", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-491", 0 ],
-                                    "order": 2,
-                                    "source": [ "obj-47", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-104", 0 ],
-                                    "source": [ "obj-491", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-104", 0 ],
+                                    "destination": [ "obj-261", 0 ],
                                     "source": [ "obj-487", 0 ]
                                 }
                             },
@@ -11107,26 +11246,13 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-148", 0 ],
+                                    "destination": [ "obj-272", 0 ],
                                     "source": [ "obj-494", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-495", 0 ],
-                                    "order": 2,
-                                    "source": [ "obj-69", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-148", 0 ],
-                                    "source": [ "obj-495", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-148", 0 ],
+                                    "destination": [ "obj-272", 0 ],
                                     "source": [ "obj-487", 0 ]
                                 }
                             },
@@ -11278,6 +11404,18 @@
                                 "patchline": {
                                     "destination": [ "obj-144", 3 ],
                                     "source": [ "obj-272", 7 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-104", 0 ],
+                                    "source": [ "obj-261", 8 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-148", 0 ],
+                                    "source": [ "obj-272", 8 ]
                                 }
                             }
                         ]
@@ -17794,6 +17932,8 @@
             "obj-1::obj-372": [ "Reverb A/B Target", "Reverb A/B Target", 0 ],
             "obj-1::obj-377": [ "Reverb On/Off", "Reverb On/Off", 0 ],
             "obj-1::obj-38": [ "Deck A Play", "Deck A Play", 0 ],
+            "obj-1::obj-517": [ "Deck A Key Lock", "Key Lock", 0 ],
+            "obj-1::obj-519": [ "Deck B Key Lock", "Key Lock", 0 ],
             "obj-1::obj-386": [ "Beat Roll A/B Target", "Beat Roll A/B Target", 0 ],
             "obj-1::obj-391": [ "Beat Roll Hold", "Beat Roll Hold", 0 ],
             "obj-1::obj-398": [ "FX BPM", "BPM", 0 ],

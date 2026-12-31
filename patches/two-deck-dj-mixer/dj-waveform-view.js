@@ -1,5 +1,5 @@
 inlets = 1;
-outlets = 8;
+outlets = 9;
 
 const zoomLevelsMs = [Infinity, 30000, 8000, 4000, 2000, 500];
 let zoomLevel = zoomLevelsMs.indexOf(4000);
@@ -10,7 +10,6 @@ let viewLength = -1;
 let dragView = null;
 let acceptPlayheadAfter = 0;
 let markerStart = 0;
-let nativeLineCleared = false;
 
 function duration(milliseconds) {
     durationMs = Number.isFinite(milliseconds) ? Math.max(0, milliseconds) : 0;
@@ -19,7 +18,24 @@ function duration(milliseconds) {
     viewLength = -1;
     dragView = null;
     acceptPlayheadAfter = 0;
+    clearcue();
     render();
+}
+
+function clearcue() {
+    outlet(3, "line", -1);
+    outlet(8, "text", "No cue");
+    outlet(8, "activebgcolor", 0.31, 0.31, 0.31, 1);
+    outlet(8, "activetextcolor", 0.94, 0.94, 0.94, 1);
+}
+
+function cue(milliseconds) {
+    if (!durationMs || !Number.isFinite(milliseconds)) return;
+    // waveform~ keeps its line at this absolute time as the view scrolls.
+    outlet(3, "line", clamp(milliseconds, 0, durationMs));
+    outlet(8, "text", "Cue set");
+    outlet(8, "activebgcolor", 1, 0.7, 0.17, 1);
+    outlet(8, "activetextcolor", 0.1, 0.1, 0.1, 1);
 }
 
 function zoom(index) {
@@ -85,10 +101,6 @@ function render() {
             viewStart = start;
             outlet(1, start);
         }
-    }
-    if (!nativeLineCleared) {
-        outlet(3, "line", -1);
-        nativeLineCleared = true;
     }
     outlet(4, positionMs);
     outlet(5, "set", formatTime(positionMs));

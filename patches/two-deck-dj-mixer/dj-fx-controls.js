@@ -2,9 +2,9 @@ inlets = 1;
 outlets = 9;
 
 const effects = {
-    filter: { target: 0, enabled: 0 },
-    echo: { target: 0, enabled: 0 },
-    reverb: { target: 0, enabled: 0 },
+    filter: { target: 2, enabled: 0 },
+    echo: { target: 2, enabled: 0 },
+    reverb: { target: 2, enabled: 0 },
     roll: { target: 0, enabled: 0 }
 };
 
