@@ -10,7 +10,7 @@ Ask Codex **“Create a new Max patch called My Project.”** It will create a f
 
 The [Max patch library](library/) contains reusable patchers. In Max, open **Options → File Preferences** and add the `library` folder from your local checkout once per machine. This lets Max find shared patchers by name, including when it saves a `bpatcher` reference without its relative path.
 
-[Nord Editor](library/nord.editor.maxpat) combines the six voices, kit library, and shared FX in one reusable panel. Try it in the [remote demo](patches/nord.remote/patch.maxpat). The [Nord Drum 3P sequencer](patches/nord-drum-3p/patch.maxpat) uses the [compact Nord Remote](library/nord.remote.maxpat). The [Nord Remote README](patches/nord.remote/README.md) covers setup, automation, and the parameter table.
+[Nord Drum 3P Editor](library/nord-drum-3p-editor.maxpat) combines the six voices, kit library, and shared FX in one reusable panel. Try it in the [standalone remote demo](patches/nord-drum-3p-remote/patch.maxpat). The [Nord Drum 3P sequencer](patches/nord-drum-3p/patch.maxpat) uses the [compact Nord Drum 3P Remote](library/nord-drum-3p-remote.maxpat). The [Nord Drum 3P Remote README](patches/nord-drum-3p-remote/README.md) covers setup, automation, and the parameter table. For Ableton Live, use [Nord Drum 3P Remote.amxd](patches/nord-drum-3p-remote-m4l/Nord%20Drum%203P%20Remote.amxd).
 
 ## Connect a patch to MCP
 

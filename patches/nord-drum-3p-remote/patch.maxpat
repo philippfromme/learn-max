@@ -1353,7 +1353,7 @@
                                     "lockeddragscroll": 0,
                                     "lockedsize": 0,
                                     "maxclass": "bpatcher",
-                                    "name": "nord.editor.maxpat",
+                                    "name": "nord-drum-3p-editor.maxpat",
                                     "numinlets": 2,
                                     "numoutlets": 4,
                                     "offset": [ 0.0, 0.0 ],

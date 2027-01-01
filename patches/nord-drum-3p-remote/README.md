@@ -21,23 +21,23 @@ The **Kit** section at the top of the editor opens the shared library of 296 kit
 
 **Delay Time** shows the stored rate in milliseconds. **Rate CC** sends the existing CC 44 control. Turning that dial or receiving a Rate CC from the Nord clears the time display until the next kit dump or recall, since the conversion from CC 44 to milliseconds is still unverified.
 
-Click **Save Kit As…** and enter a new name. On the Nord, use **Shift + MIDI** to find **Send**, then press **Drum Kit Select**. The new preset is selected in the menu as soon as the dump is saved. Each preset gets its own `.syx` file next to `library/nord-kits/nord-kits.json`. If the name already exists, choose another name.
+Click **Save Kit As…** and enter a new name. On the Nord, use **Shift + MIDI** to find **Send**, then press **Drum Kit Select**. The new preset is selected in the menu as soon as the dump is saved. Each preset gets its own `.syx` file next to `library/nord-drum-3p-kits/nord-drum-3p-kits.json`. If the name already exists, choose another name.
 
 **Capture Kit** uses a timestamped name. For automation, send `savekit "My Kit"` before triggering Send Dump. The existing `capture "My Kit"` example also accepts a name.
 
 ## Reuse the editor in another patch
 
-Load [nord.editor.maxpat](../../library/nord.editor.maxpat) in one `bpatcher` per Nord. Use a presentation rectangle of **688 × 270**. Send `port "<output name>"` and `inputport "<input name>"` to the left inlet to set the MIDI interface. The default global channel is **11**. Set the bpatcher's first argument to a different global channel if needed.
+Load [nord-drum-3p-editor.maxpat](../../library/nord-drum-3p-editor.maxpat) in one `bpatcher` per Nord. Use a presentation rectangle of **688 × 270**. Send `port "<output name>"` and `inputport "<input name>"` to the left inlet to set the MIDI interface. The default global channel is **11**. Set the bpatcher's first argument to a different global channel if needed.
 
-The left inlet accepts voice, parameter, and kit messages including `pad 2`, `param 2 noise_filter_freq 64`, `kit delay_feedback 32`, and `loadkit A02`. Send MIDI note numbers to the right inlet, or send `note <number>` to the left inlet. The outlets report incoming CC as `value CC channel`, Program Change, kit status, and SysEx byte count. If you relocate the preset library, send `library "<folder path>"` with the folder containing `nord-kits.json`.
+The left inlet accepts voice, parameter, and kit messages including `pad 2`, `param 2 noise_filter_freq 64`, `kit delay_feedback 32`, and `loadkit A02`. Send MIDI note numbers to the right inlet, or send `note <number>` to the left inlet. The outlets report incoming CC as `value CC channel`, Program Change, kit status, and SysEx byte count. If you relocate the preset library, send `library "<folder path>"` with the folder containing `nord-drum-3p-kits.json`.
 
 ## Move the dials
 
-Open [nord.remote.maxpat](../../library/nord.remote.maxpat) directly in Max. It opens with the full voice and FX panel in Presentation Mode. Unlock the patch, drag the controls, and save. Reopen any host patch that uses the editor to see the saved layout. To move the whole voice panel or the kit selector, edit [nord.editor.maxpat](../../library/nord.editor.maxpat).
+Open [nord-drum-3p-remote.maxpat](../../library/nord-drum-3p-remote.maxpat) directly in Max. It opens with the full voice and FX panel in Presentation Mode. Unlock the patch, drag the controls, and save. Reopen any host patch that uses the editor to see the saved layout. To move the whole voice panel or the kit selector, edit [nord-drum-3p-editor.maxpat](../../library/nord-drum-3p-editor.maxpat).
 
 ## Reuse a compact remote
 
-Load `nord.remote.maxpat` in a `bpatcher` for the panel, or use a `nord.remote` abstraction for message-only control. Send messages to its left inlet.
+Load `nord-drum-3p-remote.maxpat` in a `bpatcher` for the panel, or use a `nord-drum-3p-remote` abstraction for message-only control. Send messages to its left inlet.
 
 - Set **Arguments** to a pad number from **1–6** for a dedicated panel. It ignores `param` messages for other pads.
 - Leave **Arguments** empty for a selectable panel.

@@ -74,7 +74,7 @@
                                     "lockeddragscroll": 0,
                                     "lockedsize": 0,
                                     "maxclass": "bpatcher",
-                                    "name": "Patcher:/../../library/nord.remote.maxpat",
+                                    "name": "Patcher:/../../library/nord-drum-3p-remote.maxpat",
                                     "numinlets": 1,
                                     "numoutlets": 0,
                                     "offset": [ 0.0, 0.0 ],
