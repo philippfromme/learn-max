@@ -88,10 +88,12 @@
 									"fontname": "<Monospaced>",
 									"fontsize": 12,
 									"numinlets": 1,
-									"numoutlets": 3,
+									"numoutlets": 5,
 									"outlettype": [
 										"",
 										"",
+										"",
+										"int",
 										""
 									],
 									"patching_rect": [
@@ -103,7 +105,7 @@
 									"saved_object_attributes": {
 										"parameter_enable": 0
 									},
-									"code": "outlets = 3;\n\nconst panel = this.patcher;\n\nconst selectValues = new Map([[1,0],[2,26],[3,51],[4,77],[5,102],[6,127]]);\nconst parameters = new Map([\n    [50,{\"min\":0,\"max\":50,\"voiceKey\":\"tone_decay\"}],\n    [19,{\"min\":0,\"max\":50,\"voiceKey\":\"tone_level\"}],\n    [31,{\"min\":0,\"max\":127.5,\"fineCC\":63,\"voiceKey\":\"tone_pitch\"}],\n    [52,{\"min\":0,\"max\":50,\"voiceKey\":\"tone_freq\"}],\n    [53,{\"min\":0,\"max\":9,\"voiceKey\":\"tone_dyn_filter\"}],\n    [54,{\"min\":-9,\"max\":50,\"voiceKey\":\"tone_bend_amount\"}],\n    [55,{\"min\":0,\"max\":50,\"voiceKey\":\"tone_bend_time\"}],\n    [46,{\"min\":0,\"max\":127,\"controlKey\":\"tone_wave\"}],\n    [30,{\"min\":0,\"max\":127,\"controlKey\":\"tone_spectra\"}],\n    [49,{\"min\":0,\"max\":127,\"controlKey\":\"tone_decay_mode\"}],\n    [21,{\"min\":0,\"max\":50,\"voiceKey\":\"noise_decay\"}],\n    [18,{\"min\":0,\"max\":50,\"voiceKey\":\"noise_level\"}],\n    [14,{\"min\":0,\"max\":50,\"voiceKey\":\"noise_filter_freq\"}],\n    [17,{\"min\":0,\"max\":20,\"voiceKey\":\"noise_filter_resonance\"}],\n    [16,{\"min\":-9,\"max\":9,\"voiceKey\":\"noise_dyn_filter\"}],\n    [15,{\"min\":0,\"max\":127,\"controlKey\":\"noise_filter_type\"}],\n    [20,{\"min\":0,\"max\":127,\"controlKey\":\"noise_decay_mode\"}],\n    [56,{\"min\":0,\"max\":50,\"voiceKey\":\"click_level\"}],\n    [57,{\"min\":0,\"max\":127,\"controlKey\":\"click_type\"}],\n    [7,{\"min\":0,\"max\":50,\"voiceKey\":\"level\"}],\n    [10,{\"min\":-9,\"max\":9,\"voiceKey\":\"pan\"}],\n    [59,{\"min\":0,\"max\":127,\"controlKey\":\"mono_group\"}],\n    [25,{\"min\":0,\"max\":50,\"voiceKey\":\"eq_freq\"}],\n    [26,{\"min\":-9,\"max\":9,\"voiceKey\":\"eq_gain\"}],\n    [23,{\"min\":0,\"max\":50,\"voiceKey\":\"dist_amount\"}],\n    [24,{\"min\":0,\"max\":127,\"controlKey\":\"dist_type\"}],\n    [47,{\"min\":0,\"max\":50,\"voiceKey\":\"delay_amount\"}],\n    [48,{\"min\":0,\"max\":50,\"voiceKey\":\"reverb_amount\"}],\n    [44,{\"min\":0,\"max\":127,\"shared\":true,\"controlKey\":\"delay_rate\"}],\n    [45,{\"min\":0,\"max\":20,\"shared\":true,\"controlKey\":\"delay_feedback\"}],\n    [13,{\"min\":-9,\"max\":9,\"shared\":true,\"controlKey\":\"reverb_color\"}],\n    [12,{\"min\":0,\"max\":127,\"shared\":true,\"controlKey\":\"reverb_type\"}],\n]);\nconst midiGapMs = 20;\nconst pending = new Map();\nconst knownVoiceValues = new Map();\nconst channelsBySelectValue = new Map(Array.from(selectValues, ([channel, value]) => [value, channel]));\nconst pitchController = 31;\nconst pitchFineController = parameters.get(pitchController).fineCC;\nconst pitchByChannel = new Map();\nlet focusedChannel = 0;\nlet lastFeedbackController;\nlet ready = false;\nlet mutationHintVisible = false;\nlet busy = false;\nlet activeEdit;\nlet messageIndex = 0;\nconst editTask = new Task(sendEdit);\nconst nextTask = new Task(sendNext);\n\nfunction bang() {\n    // Ignore parameter initialization output until live.thisdevice reports readiness.\n    ready = true;\n}\n\nfunction edit(channel, controller, value) {\n    const parameter = parameters.get(controller);\n    if (!ready || !parameter || !Number.isFinite(value) || value < parameter.min || value > parameter.max) return;\n    if (parameter.shared ? channel !== 0 : !selectValues.has(channel)) return;\n\n    const key = channel + \":\" + controller;\n    const stepsPerUnit = parameter.fineCC === undefined ? 1 : 2;\n    const steps = Math.round(value * stepsPerUnit);\n    rememberVoiceValue(parameter, key, steps);\n\n    let messages;\n    if (parameter.fineCC !== undefined) {\n        const halfSteps = steps;\n        messages = [[Math.floor(halfSteps / 2), controller], [(halfSteps % 2) * 64, parameter.fineCC]];\n    } else {\n        const midiValue = Math.ceil((steps - parameter.min) * 127 / (parameter.max - parameter.min));\n        messages = [[midiValue, controller]];\n    }\n\n    // Keep the latest waiting value for each control. The in-flight edit is immutable.\n    pending.set(key, { key, channel, messages });\n    if (!busy) sendNext();\n}\n\nfunction rememberVoiceValue(parameter, key, steps) {\n    if (parameter.voiceKey) {\n        knownVoiceValues.set(key, steps);\n        if (mutationHintVisible) {\n            panel.getnamed(\"variation_status\").message(\"set\", \"\");\n            mutationHintVisible = false;\n        }\n    }\n}\nrememberVoiceValue.local = 1;\n\nfunction feedback(value, controller) {\n    if (!ready || !Number.isInteger(value) || value < 0 || value > 127) return;\n    if (controller !== lastFeedbackController) {\n        panel.getnamed(\"feedback_status\").message(\"set\", \"Receiving Nord MIDI\");\n        lastFeedbackController = controller;\n    }\n    if (controller === 70) {\n        focusedChannel = channelsBySelectValue.get(value) ?? 0;\n        if (focusedChannel) outlet(2, \"follow_channel\", focusedChannel - 1);\n        return;\n    }\n\n    const parameterCC = controller === pitchFineController ? pitchController : controller;\n    const parameter = parameters.get(parameterCC);\n    if (!parameter || (!parameter.shared && focusedChannel === 0)) return;\n\n    const channel = parameter.shared ? 0 : focusedChannel;\n    const key = channel + \":\" + parameterCC;\n    // An outbound edit already waiting for this control takes precedence.\n    if (pending.has(key) || activeEdit?.key === key) return;\n\n    let displayed;\n    if (parameter.fineCC !== undefined) {\n        if (controller === pitchFineController && value !== 0 && value !== 64) return;\n        const pitch = pitchByChannel.get(channel) ?? {};\n        if (controller === pitchController) pitch.coarse = value;\n        else pitch.fine = value;\n        pitchByChannel.set(channel, pitch);\n        if (pitch.coarse === undefined || pitch.fine === undefined) return;\n        displayed = pitch.coarse + pitch.fine / 128;\n    } else {\n        displayed = parameter.min + Math.floor(value * (parameter.max - parameter.min) / 127);\n    }\n\n    const name = parameter.voiceKey ?? parameter.controlKey;\n    const target = parameter.shared ? name : \"pad_\" + channel + \"_\" + name;\n    // Display and store the Nord value without triggering the dial’s MIDI outlet.\n    panel.getnamed(target).message(\"set\", displayed);\n    rememberVoiceValue(parameter, key, parameter.fineCC === undefined ? displayed : displayed * 2);\n}\n\nfunction variation(action, channel) {\n    if (!ready || (action !== \"randomize\" && action !== \"mutate\")) return;\n    if (channel !== 0 && !selectValues.has(channel)) return;\n\n    const voices = channel === 0 ? selectValues.keys() : [channel];\n    let changed = false;\n    for (const voice of voices) {\n        for (const [controller, parameter] of parameters) {\n            if (!parameter.voiceKey) continue;\n\n            const pitch = parameter.fineCC !== undefined;\n            const stepsPerUnit = pitch ? 2 : 1;\n            const minimum = parameter.min * stepsPerUnit;\n            const maximum = parameter.max * stepsPerUnit;\n            let next;\n            if (action === \"mutate\") {\n                const current = knownVoiceValues.get(voice + \":\" + controller);\n                if (current === undefined) continue;\n\n                // Approximate eight MIDI CC units, with at least one display step.\n                const radius = pitch ? 2 : Math.max(1, Math.floor((maximum - minimum) * 8 / 127));\n                const low = Math.max(minimum, current - radius);\n                const high = Math.min(maximum, current + radius);\n                const draw = low + Math.floor(Math.random() * (high - low));\n                next = draw < current ? draw : draw + 1;\n            } else {\n                next = minimum + Math.floor(Math.random() * (maximum - minimum + 1));\n            }\n\n            const value = next / stepsPerUnit;\n            panel.getnamed(\"pad_\" + voice + \"_\" + parameter.voiceKey).message(\"set\", value);\n            edit(voice, controller, value);\n            changed = true;\n        }\n    }\n\n    if (!changed) {\n        panel.getnamed(\"variation_status\").message(\"set\", \"Edit a voice knob first\");\n        mutationHintVisible = true;\n    }\n}\n\nfunction sendNext() {\n    const next = pending.entries().next();\n    if (next.done) {\n        busy = false;\n        return;\n    }\n\n    busy = true;\n    const [key, request] = next.value;\n    pending.delete(key);\n    activeEdit = request;\n    messageIndex = 0;\n\n    if (request.channel === 0) {\n        sendEdit();\n    } else {\n        focusedChannel = request.channel;\n        outlet(0, selectValues.get(request.channel));\n        editTask.schedule(midiGapMs);\n    }\n}\nsendNext.local = 1;\n\nfunction sendEdit() {\n    // unpack sets the controller inlet before the value triggers ctlout.\n    outlet(1, activeEdit.messages[messageIndex++]);\n    if (messageIndex < activeEdit.messages.length) {\n        editTask.schedule(midiGapMs);\n    } else {\n        if (activeEdit.messages.length === 2) {\n            const [[coarse], [fine]] = activeEdit.messages;\n            pitchByChannel.set(activeEdit.channel, { coarse, fine });\n        }\n        activeEdit = undefined;\n        nextTask.schedule(midiGapMs);\n    }\n}\nsendEdit.local = 1;\n"
+									"code": "outlets = 5;\n\nconst panel = this.patcher;\n\nconst selectValues = new Map([[1,0],[2,26],[3,51],[4,77],[5,102],[6,127]]);\nconst parameters = new Map([\n    [50,{\"min\":0,\"max\":50,\"voiceKey\":\"tone_decay\"}],\n    [19,{\"min\":0,\"max\":50,\"voiceKey\":\"tone_level\"}],\n    [31,{\"min\":0,\"max\":127.5,\"fineCC\":63,\"voiceKey\":\"tone_pitch\"}],\n    [52,{\"min\":0,\"max\":50,\"voiceKey\":\"tone_freq\"}],\n    [53,{\"min\":0,\"max\":9,\"voiceKey\":\"tone_dyn_filter\"}],\n    [54,{\"min\":-9,\"max\":50,\"voiceKey\":\"tone_bend_amount\"}],\n    [55,{\"min\":0,\"max\":50,\"voiceKey\":\"tone_bend_time\"}],\n    [46,{\"min\":0,\"max\":127,\"controlKey\":\"tone_wave\"}],\n    [30,{\"min\":0,\"max\":127,\"controlKey\":\"tone_spectra\"}],\n    [49,{\"min\":0,\"max\":127,\"controlKey\":\"tone_decay_mode\"}],\n    [21,{\"min\":0,\"max\":50,\"voiceKey\":\"noise_decay\"}],\n    [18,{\"min\":0,\"max\":50,\"voiceKey\":\"noise_level\"}],\n    [14,{\"min\":0,\"max\":50,\"voiceKey\":\"noise_filter_freq\"}],\n    [17,{\"min\":0,\"max\":20,\"voiceKey\":\"noise_filter_resonance\"}],\n    [16,{\"min\":-9,\"max\":9,\"voiceKey\":\"noise_dyn_filter\"}],\n    [15,{\"min\":0,\"max\":127,\"controlKey\":\"noise_filter_type\"}],\n    [20,{\"min\":0,\"max\":127,\"controlKey\":\"noise_decay_mode\"}],\n    [56,{\"min\":0,\"max\":50,\"voiceKey\":\"click_level\"}],\n    [57,{\"min\":0,\"max\":127,\"controlKey\":\"click_type\"}],\n    [7,{\"min\":0,\"max\":50,\"voiceKey\":\"level\"}],\n    [10,{\"min\":-9,\"max\":9,\"voiceKey\":\"pan\"}],\n    [59,{\"min\":0,\"max\":127,\"controlKey\":\"mono_group\"}],\n    [25,{\"min\":0,\"max\":50,\"voiceKey\":\"eq_freq\"}],\n    [26,{\"min\":-9,\"max\":9,\"voiceKey\":\"eq_gain\"}],\n    [23,{\"min\":0,\"max\":50,\"voiceKey\":\"dist_amount\"}],\n    [24,{\"min\":0,\"max\":127,\"controlKey\":\"dist_type\"}],\n    [47,{\"min\":0,\"max\":50,\"voiceKey\":\"delay_amount\"}],\n    [48,{\"min\":0,\"max\":50,\"voiceKey\":\"reverb_amount\"}],\n    [44,{\"min\":0,\"max\":127,\"shared\":true,\"controlKey\":\"delay_rate\"}],\n    [45,{\"min\":0,\"max\":20,\"shared\":true,\"controlKey\":\"delay_feedback\"}],\n    [13,{\"min\":-9,\"max\":9,\"shared\":true,\"controlKey\":\"reverb_color\"}],\n    [12,{\"min\":0,\"max\":127,\"shared\":true,\"controlKey\":\"reverb_type\"}],\n]);\nconst midiGapMs = 20;\nconst kitGapMs = 120;\nconst controllerByName = new Map(Array.from(parameters, ([cc, definition]) => [definition.voiceKey ?? definition.controlKey, cc]));\nconst pending = new Map();\nconst knownVoiceValues = new Map();\nconst channelsBySelectValue = new Map(Array.from(selectValues, ([channel, value]) => [value, channel]));\nconst pitchController = 31;\nconst pitchFineController = parameters.get(pitchController).fineCC;\nconst pitchByChannel = new Map();\nlet focusedChannel = 0;\nlet lastFeedbackController;\nlet ready = false;\nlet mutationHintVisible = false;\nlet busy = false;\nlet activeEdit;\nlet pendingKit;\nlet messageIndex = 0;\nconst editTask = new Task(sendEdit);\nconst nextTask = new Task(sendNext);\n\nfunction bang() {\n    // Ignore parameter initialization output until live.thisdevice reports readiness.\n    ready = true;\n}\n\nfunction edit(channel, controller, value) {\n    const key = enqueueEdit(channel, controller, value);\n    if (key) outlet(4, \"kit_edits\", key);\n}\n\nfunction enqueueEdit(channel, controller, value) {\n    const parameter = parameters.get(controller);\n    if (!ready || !parameter || !Number.isFinite(value) || value < parameter.min || value > parameter.max) return;\n    if (parameter.shared ? channel !== 0 : !selectValues.has(channel)) return;\n\n    const key = channel + \":\" + controller;\n    const stepsPerUnit = parameter.fineCC === undefined ? 1 : 2;\n    const steps = Math.round(value * stepsPerUnit);\n    rememberVoiceValue(parameter, key, steps);\n\n    let messages;\n    if (parameter.fineCC !== undefined) {\n        const halfSteps = steps;\n        messages = [[Math.floor(halfSteps / 2), controller], [(halfSteps % 2) * 64, parameter.fineCC]];\n    } else {\n        const midiValue = Math.ceil((steps - parameter.min) * 127 / (parameter.max - parameter.min));\n        messages = [[midiValue, controller]];\n    }\n\n    // Keep the latest waiting value for each control. The in-flight edit is immutable.\n    pending.set(key, { key, channel, messages });\n    if (!busy) sendNext();\n    return key;\n}\nenqueueEdit.local = 1;\n\nfunction restore_kit_edits(keys) {\n    if (!ready || typeof keys !== \"string\") return;\n    for (const key of new Set(keys.split(\",\"))) {\n        const match = /^([0-6]):(\\d{1,3})$/.exec(key);\n        if (!match) continue;\n        const channel = Number(match[1]);\n        const controller = Number(match[2]);\n        const parameter = parameters.get(controller);\n        if (!parameter || (parameter.shared ? channel !== 0 : !selectValues.has(channel))) continue;\n\n        const name = parameter.voiceKey ?? parameter.controlKey;\n        const target = parameter.shared ? name : \"pad_\" + channel + \"_\" + name;\n        const stored = panel.getnamed(target).getvalueof();\n        const value = Array.isArray(stored) ? stored[0] : stored;\n        enqueueEdit(channel, controller, value);\n    }\n}\n\nfunction rememberVoiceValue(parameter, key, steps) {\n    if (parameter.voiceKey) {\n        knownVoiceValues.set(key, steps);\n        if (mutationHintVisible) {\n            panel.getnamed(\"variation_status\").message(\"set\", \"\");\n            mutationHintVisible = false;\n        }\n    }\n}\nrememberVoiceValue.local = 1;\n\nfunction feedback(value, controller) {\n    if (!ready || !Number.isInteger(value) || value < 0 || value > 127) return;\n    if (controller !== lastFeedbackController) {\n        panel.getnamed(\"feedback_status\").message(\"set\", \"Receiving Nord MIDI\");\n        lastFeedbackController = controller;\n    }\n    if (controller === 70) {\n        focusedChannel = channelsBySelectValue.get(value) ?? 0;\n        if (focusedChannel) outlet(2, \"follow_channel\", focusedChannel - 1);\n        return;\n    }\n\n    const parameterCC = controller === pitchFineController ? pitchController : controller;\n    const parameter = parameters.get(parameterCC);\n    if (!parameter || (!parameter.shared && focusedChannel === 0)) return;\n\n    const channel = parameter.shared ? 0 : focusedChannel;\n    const key = channel + \":\" + parameterCC;\n    // An outbound edit already waiting for this control takes precedence.\n    if (pending.has(key) || activeEdit?.key === key) return;\n\n    let displayed;\n    if (parameter.fineCC !== undefined) {\n        if (controller === pitchFineController && value !== 0 && value !== 64) return;\n        const pitch = pitchByChannel.get(channel) ?? {};\n        if (controller === pitchController) pitch.coarse = value;\n        else pitch.fine = value;\n        pitchByChannel.set(channel, pitch);\n        if (pitch.coarse === undefined || pitch.fine === undefined) return;\n        displayed = pitch.coarse + pitch.fine / 128;\n    } else {\n        displayed = parameter.min + Math.floor(value * (parameter.max - parameter.min) / 127);\n    }\n\n    const name = parameter.voiceKey ?? parameter.controlKey;\n    const target = parameter.shared ? name : \"pad_\" + channel + \"_\" + name;\n    // Display and store the Nord value without triggering the dial’s MIDI outlet.\n    panel.getnamed(target).message(\"set\", displayed);\n    rememberVoiceValue(parameter, key, parameter.fineCC === undefined ? displayed : displayed * 2);\n}\n\nfunction variation(action, channel) {\n    if (!ready || (action !== \"randomize\" && action !== \"mutate\")) return;\n    if (channel !== 0 && !selectValues.has(channel)) return;\n\n    const voices = channel === 0 ? selectValues.keys() : [channel];\n    const changed = [];\n    for (const voice of voices) {\n        for (const [controller, parameter] of parameters) {\n            if (!parameter.voiceKey) continue;\n\n            const pitch = parameter.fineCC !== undefined;\n            const stepsPerUnit = pitch ? 2 : 1;\n            const minimum = parameter.min * stepsPerUnit;\n            const maximum = parameter.max * stepsPerUnit;\n            let next;\n            if (action === \"mutate\") {\n                const current = knownVoiceValues.get(voice + \":\" + controller);\n                if (current === undefined) continue;\n\n                // Approximate eight MIDI CC units, with at least one display step.\n                const radius = pitch ? 2 : Math.max(1, Math.floor((maximum - minimum) * 8 / 127));\n                const low = Math.max(minimum, current - radius);\n                const high = Math.min(maximum, current + radius);\n                const draw = low + Math.floor(Math.random() * (high - low));\n                next = draw < current ? draw : draw + 1;\n            } else {\n                next = minimum + Math.floor(Math.random() * (maximum - minimum + 1));\n            }\n\n            const value = next / stepsPerUnit;\n            panel.getnamed(\"pad_\" + voice + \"_\" + parameter.voiceKey).message(\"set\", value);\n            const key = enqueueEdit(voice, controller, value);\n            if (key) changed.push(key);\n        }\n    }\n\n    if (changed.length) {\n        outlet(4, \"kit_edits\", changed.join(\",\"));\n    } else {\n        panel.getnamed(\"variation_status\").message(\"set\", \"Edit a voice knob first\");\n        mutationHintVisible = true;\n    }\n}\n\nfunction send_kit(hex) {\n    if (!ready || typeof hex !== \"string\" || !/^f0[0-7][0-9a-f](?:[0-7][0-9a-f]){292}f7$/.test(hex)) return;\n    const bytes = hex.match(/../g).map(pair => parseInt(pair, 16));\n    // The full kit supersedes any older edits still waiting to go out.\n    pending.clear();\n    pendingKit = bytes;\n    if (!busy) sendNext();\n}\n\nfunction kit_read_reset() {\n    knownVoiceValues.clear();\n    pitchByChannel.clear();\n}\n\nfunction read_voice(channel, name, value, updateDials = 1) {\n    const controller = controllerByName.get(name);\n    const parameter = parameters.get(controller);\n    if (!selectValues.has(channel) || !parameter?.voiceKey) return;\n    const key = channel + \":\" + controller;\n    if (updateDials) panel.getnamed(\"pad_\" + channel + \"_\" + name).message(\"set\", value);\n    if (parameter.fineCC !== undefined) {\n        const steps = Math.round(value * 2);\n        pitchByChannel.set(channel, { coarse: Math.floor(steps / 2), fine: (steps % 2) * 64 });\n        rememberVoiceValue(parameter, key, steps);\n    } else {\n        rememberVoiceValue(parameter, key, value);\n    }\n}\n\nfunction read_kit(name, value, updateDials = 1) {\n    // The dump stores delay time in milliseconds; the Delay Rate dial uses raw CC.\n    if (updateDials && (name === \"delay_feedback\" || name === \"reverb_color\")) panel.getnamed(name).message(\"set\", value);\n}\n\nfunction sendNext() {\n    if (pendingKit) {\n        const bytes = pendingKit;\n        pendingKit = null;\n        busy = true;\n        for (const byte of bytes) outlet(3, byte);\n        nextTask.schedule(kitGapMs);\n        return;\n    }\n    const next = pending.entries().next();\n    if (next.done) {\n        busy = false;\n        return;\n    }\n\n    busy = true;\n    const [key, request] = next.value;\n    pending.delete(key);\n    activeEdit = request;\n    messageIndex = 0;\n\n    if (request.channel === 0) {\n        sendEdit();\n    } else {\n        focusedChannel = request.channel;\n        outlet(0, selectValues.get(request.channel));\n        editTask.schedule(midiGapMs);\n    }\n}\nsendNext.local = 1;\n\nfunction sendEdit() {\n    // unpack sets the controller inlet before the value triggers ctlout.\n    outlet(1, activeEdit.messages[messageIndex++]);\n    if (messageIndex < activeEdit.messages.length) {\n        editTask.schedule(midiGapMs);\n    } else {\n        if (activeEdit.messages.length === 2) {\n            const [[coarse], [fine]] = activeEdit.messages;\n            pitchByChannel.set(activeEdit.channel, { coarse, fine });\n        }\n        activeEdit = undefined;\n        nextTask.schedule(midiGapMs);\n    }\n}\nsendEdit.local = 1;\n"
 								}
 							},
 							{
@@ -260,7 +262,7 @@
 									"presentation": 1,
 									"presentation_rect": [
 										6,
-										25,
+										26,
 										460,
 										18
 									],
@@ -10248,8 +10250,8 @@
 									"parameter_enable": 0,
 									"presentation": 1,
 									"presentation_rect": [
-										474,
-										25,
+										490,
+										26,
 										94,
 										18
 									],
@@ -10296,8 +10298,8 @@
 									"parameter_enable": 0,
 									"presentation": 1,
 									"presentation_rect": [
-										572,
-										25,
+										588,
+										26,
 										76,
 										18
 									],
@@ -10344,7 +10346,7 @@
 									"parameter_enable": 0,
 									"presentation": 1,
 									"presentation_rect": [
-										474,
+										490,
 										5,
 										94,
 										18
@@ -10392,7 +10394,7 @@
 									"parameter_enable": 0,
 									"presentation": 1,
 									"presentation_rect": [
-										572,
+										588,
 										5,
 										76,
 										18
@@ -10433,8 +10435,8 @@
 									"numoutlets": 0,
 									"presentation": 1,
 									"presentation_rect": [
-										474,
-										53,
+										490,
+										149,
 										174,
 										18
 									],
@@ -10536,9 +10538,9 @@
 									"varname": "feedback_status",
 									"presentation": 1,
 									"presentation_rect": [
-										474,
-										76,
-										158,
+										560,
+										98,
+										104,
 										18
 									]
 								}
@@ -10555,6 +10557,489 @@
 										681,
 										90,
 										177,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"code": "inlets = 1;\noutlets = 5;\n\nconst header = [0xf0, 0x33, 0x7f, 0x1a, 8, 5, 6, 0, 0, 1];\nconst firstPadOffset = 50;\nconst padBlockSize = 40;\n// Offsets count from the most significant bit of the first packed 7-bit byte.\nconst voiceFields = [\n    // Name, bit offset within a pad block, bit width, maximum encoded value, optional display offset.\n    [\"noise_filter_type\",       3, 3,  6],\n    [\"noise_filter_resonance\",  6, 5, 20],\n    [\"noise_filter_freq\",      11, 6, 50],\n    [\"noise_dyn_filter\",       19, 5, 18, -9],\n    [\"noise_decay\",            36, 6, 50],\n    [\"tone_freq\",              73, 6, 50],\n    [\"tone_dyn_filter\",        81, 4,  9],\n    [\"tone_pitch\",             91, 8, 255],\n    [\"tone_bend_amount\",      100, 6, 59, -9],\n    [\"tone_bend_time\",        106, 6, 50],\n    [\"tone_decay\",            112, 6, 50],\n    [\"click_level\",           127, 6, 50],\n    [\"noise_level\",           139, 6, 50],\n    [\"tone_level\",            145, 6, 50],\n    [\"eq_gain\",               152, 5, 18, -9],\n    [\"eq_freq\",               157, 6, 50],\n    [\"level\",                 163, 6, 50],\n    [\"pan\",                   170, 5, 18, -9],\n    [\"dist_amount\",           175, 6, 50],\n    [\"delay_amount\",          186, 6, 50],\n    [\"reverb_amount\",         192, 6, 50]\n];\nconst sharedFieldCount = 3;\nlet folder = \"\";\nlet presets = new Map();\nlet ids = [];\nlet selectedKit = null;\nlet pending = null;\nlet savedKit = null;\nconst editedControls = new Set();\nlet startupReady = false;\nlet startupResolved = false;\n\nfunction init() {\n    if (startupReady) return;\n    startupReady = true;\n    findLibrary();\n    // The host initializes its stored parameters before live.thisdevice fires.\n    outlet(4, \"bang\");\n}\n\nfunction findLibrary() {\n    if (folder) return;\n    for (let patcher = this.patcher; patcher; patcher = patcher.parentpatcher) {\n        const path = (patcher.filepath || \"\").replace(/\\\\/g, \"/\");\n        if (!path.includes(\"/\")) continue;\n        const base = path.slice(0, path.lastIndexOf(\"/\"));\n        for (const candidate of [base + \"/nord-kits\", base + \"/../../library/nord-kits\"]) {\n            const index = readIndex(candidate);\n            if (index) {\n                folder = candidate;\n                populate(index);\n                return;\n            }\n        }\n    }\n    status(\"Choose the kit library\");\n}\nfindLibrary.local = 1;\n\nfunction library(...parts) {\n    const candidate = parts.join(\" \").replace(/\\\\/g, \"/\").replace(/\\/$/, \"\");\n    const index = readIndex(candidate);\n    if (!index) {\n        status(\"Could not open nord-kits.json\");\n        return;\n    }\n    folder = candidate;\n    populate(index);\n}\n\nfunction readIndex(path) {\n    const file = new File(path + \"/nord-kits.json\", \"read\");\n    if (!file.isopen) return null;\n    try {\n        const chunks = [];\n        while (file.position < file.eof) {\n            const chunk = file.readstring(Math.min(4096, file.eof - file.position));\n            if (!chunk.length) return null;\n            chunks.push(chunk);\n        }\n        const index = JSON.parse(chunks.join(\"\"));\n        return index && typeof index === \"object\" && !Array.isArray(index) ? index : null;\n    } catch (error) {\n        return null;\n    } finally {\n        file.close();\n    }\n}\nreadIndex.local = 1;\n\nfunction listPresets(index) {\n    const entries = new Map(Object.entries(index));\n    const directory = new Folder(folder);\n    try {\n        while (!directory.end) {\n            const filename = directory.filename;\n            const match = filename && /^([a-z0-9][a-z0-9 _-]{0,63})\\.syx$/i.exec(filename);\n            if (match && !hasName(entries, match[1])) entries.set(match[1], { filename });\n            directory.next();\n        }\n    } finally {\n        directory.close();\n    }\n    return entries;\n}\nlistPresets.local = 1;\n\nfunction populate(index) {\n    presets = listPresets(index);\n    refreshMenu();\n    status(\"\");\n}\npopulate.local = 1;\n\nfunction refreshMenu() {\n    const choices = new Set(presets.keys());\n    if (savedKit) choices.add(savedKit.id);\n    ids = Array.from(choices).sort((a, b) => a.localeCompare(b));\n    outlet(0, \"clear\");\n    outlet(0, \"append\", \"No kit selected\");\n    for (const id of ids) outlet(0, \"append\", id);\n    outlet(0, \"set\", ids.indexOf(selectedKit) + 1);\n}\nrefreshMenu.local = 1;\n\nfunction select(index) {\n    if (index === 0) {\n        startupResolved = true;\n        savedKit = null;\n        selectedKit = null;\n        editedControls.clear();\n        outlet(4, \"symbol\", \"none\");\n        refreshMenu();\n        status(\"Kit recall cleared\");\n    } else if (index > 0 && index <= ids.length) {\n        loadkit(ids[index - 1]);\n    }\n}\n\nfunction previous_kit() {\n    stepKit(-1);\n}\n\nfunction next_kit() {\n    stepKit(1);\n}\n\nfunction stepKit(direction) {\n    if (!ids.length) {\n        status(\"No kits available\");\n        return;\n    }\n    const current = ids.indexOf(selectedKit);\n    const next = current === -1\n        ? (direction > 0 ? 0 : ids.length - 1)\n        : (current + direction + ids.length) % ids.length;\n    loadkit(ids[next]);\n}\nstepKit.local = 1;\n\nfunction loadkit(...parts) {\n    const requested = parts.join(\" \");\n    const id = ids.find(candidate => candidate.toLowerCase() === requested.toLowerCase());\n    if (!id) {\n        status(\"Unknown kit · \" + requested);\n        return;\n    }\n    const preset = presets.get(id);\n    let bytes = preset?.filename ? readDump(folder + \"/\" + preset.filename) : decodeHex(preset);\n    if (!validDump(bytes) && savedKit?.id === id) bytes = decodeHex(savedKit.hex);\n    if (!validDump(bytes)) {\n        status(\"Invalid kit dump · \" + id);\n        return;\n    }\n    rememberKit(id, bytes);\n    outlet(2, \"send_kit\", savedKit.hex);\n    outlet(0, \"set\", ids.indexOf(id) + 1);\n    const mapped = applyKit(bytes);\n    status(\"Recall \" + id + incompleteRead(mapped));\n}\n\nfunction decodeHex(hex) {\n    return typeof hex === \"string\" && /^[0-9a-f]{590}$/.test(hex)\n        ? hex.match(/../g).map(pair => parseInt(pair, 16)) : null;\n}\ndecodeHex.local = 1;\n\nfunction rememberKit(id, bytes) {\n    startupResolved = true;\n    selectedKit = id;\n    const hex = bytes.map(byte => byte.toString(16).padStart(2, \"0\")).join(\"\");\n    savedKit = { id, hex };\n    editedControls.clear();\n    storeSnapshot();\n}\nrememberKit.local = 1;\n\nfunction storeSnapshot() {\n    const edits = Array.from(editedControls).join(\",\");\n    outlet(4, \"symbol\", JSON.stringify({ ...savedKit, edits }));\n}\nstoreSnapshot.local = 1;\n\nfunction kit_edits(keys) {\n    if (!savedKit || typeof keys !== \"string\") return;\n    const previousSize = editedControls.size;\n    for (const key of keys.split(\",\")) {\n        if (/^[0-6]:\\d{1,3}$/.test(key)) editedControls.add(key);\n    }\n    if (editedControls.size !== previousSize) storeSnapshot();\n}\n\nfunction restore_snapshot(...parts) {\n    if (!startupReady || startupResolved) return;\n    startupResolved = true;\n    if (parts[0] === \"symbol\") parts.shift();\n    const record = parts.join(\" \");\n    if (!record || record === \"0\" || record === \"none\") return;\n    let snapshot;\n    if (record[590] === \"|\") {\n        // Older Sets store the base kit without an edit list.\n        snapshot = { hex: record.slice(0, 590), id: record.slice(591) };\n    } else {\n        try {\n            snapshot = JSON.parse(record);\n        } catch {\n            status(\"Saved kit is invalid\");\n            return;\n        }\n    }\n    const bytes = decodeHex(snapshot?.hex);\n    if (typeof snapshot?.id !== \"string\" || !snapshot.id.trim() || !validDump(bytes)) {\n        status(\"Saved kit is invalid\");\n        return;\n    }\n\n    const { id, hex, edits } = snapshot;\n    savedKit = { id, hex };\n    selectedKit = id;\n    editedControls.clear();\n    if (typeof edits === \"string\") {\n        for (const key of edits.split(\",\")) {\n            if (/^[0-6]:\\d{1,3}$/.test(key)) editedControls.add(key);\n        }\n    }\n    refreshMenu();\n    outlet(2, \"send_kit\", hex);\n    // Seed Mutate with the hardware baseline without replacing the dials Live restored.\n    applyKit(bytes, 0);\n    if (editedControls.size) outlet(3, \"restore_kit_edits\", Array.from(editedControls).join(\",\"));\n    status(\"Recall \" + id);\n}\n\nfunction capture(...parts) {\n    if (pending && !parts.length) {\n        pending = null;\n        status(\"Capture cancelled\");\n        return;\n    }\n    const id = parts.join(\" \").trim() || \"Capture \" + new Date().toISOString().replace(/[:.]/g, \"-\");\n    beginCapture(id);\n}\n\nfunction savekit(...parts) {\n    beginCapture(parts.join(\" \").trim());\n}\n\nfunction savekit_dialog(...parts) {\n    // Max's dialog prefixes its text with the symbol message selector.\n    if (parts[0] === \"symbol\") parts.shift();\n    savekit(...parts);\n}\n\nfunction beginCapture(id) {\n    pending = null;\n    if (!folder) {\n        status(\"Load a kit library before capturing\");\n        return;\n    }\n    if (!/^[a-z0-9][a-z0-9 _-]{0,63}$/i.test(id)) {\n        status(\"Use letters, numbers, spaces, hyphens or underscores for the kit name\");\n        return;\n    }\n    if (/^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/i.test(id)) {\n        status(\"Choose a different kit name\");\n        return;\n    }\n    if (hasName(presets, id)) {\n        status(\"Kit name already exists · \" + id);\n        return;\n    }\n    pending = { id, folder };\n    status(\"Send kit from Nord\");\n}\nbeginCapture.local = 1;\n\nfunction hasName(entries, name) {\n    const lowercase = name.toLowerCase();\n    for (const id of entries.keys()) {\n        if (id.toLowerCase() === lowercase) return true;\n    }\n    return false;\n}\nhasName.local = 1;\n\nfunction kit_dump(hex) {\n    if (!pending) return;\n    const bytes = decodeHex(hex);\n    if (!validDump(bytes)) {\n        status(\"Invalid kit dump; retry\");\n        return;\n    }\n    const request = pending;\n    pending = null;\n    const index = readIndex(request.folder);\n    if (folder !== request.folder || !index) {\n        status(\"Choose the kit library again\");\n        return;\n    }\n    if (hasName(listPresets(index), request.id)) {\n        status(\"Kit name already exists\");\n        return;\n    }\n    if (!saveDump(folder + \"/\" + request.id + \".syx\", bytes)) return;\n    const mapped = applyKit(bytes);\n    rememberKit(request.id, bytes);\n    populate(index);\n    status(\"Kit saved\" + incompleteRead(mapped));\n}\n\nfunction validDump(bytes) {\n    if (!bytes || bytes.length !== 295 || bytes[294] !== 0xf7 ||\n        !header.every((byte, index) => byte === bytes[index])) return false;\n    let crc = 0xffff;\n    for (let index = 0; index < 293; index++) {\n        const byte = bytes[index];\n        if (!Number.isInteger(byte) || byte < 0 || (index !== 0 && byte > 127)) return false;\n        crc ^= byte << 8;\n        for (let bit = 0; bit < 8; bit++) {\n            crc = ((crc << 1) ^ ((crc & 0x8000) ? 0x1021 : 0)) & 0xffff;\n        }\n    }\n    return bytes[293] === (crc >> 9);\n}\nvalidDump.local = 1;\n\nfunction applyKit(bytes, updateDials = 1) {\n    outlet(3, \"kit_read_reset\");\n    let mapped = 0;\n    for (let pad = 1; pad <= 6; pad++) {\n        const firstBit = (firstPadOffset + (pad - 1) * padBlockSize) * 7;\n        for (const [name, offset, width, max, displayOffset = 0] of voiceFields) {\n            const raw = readBits(bytes, firstBit + offset, width);\n            if (raw > max) continue;\n            const value = name === \"tone_pitch\" ? raw / 2 : raw + displayOffset;\n            outlet(3, \"read_voice\", pad, name, value, updateDials);\n            mapped++;\n        }\n    }\n\n    // Delay time is a 16-bit fixed-point word in seconds with 15 fractional bits.\n    const ms = readBits(bytes, 136, 16) * 1000 / 32768;\n    outlet(3, \"read_kit\", \"delay_rate\", ms, updateDials);\n    mapped++;\n    const feedback = readBits(bytes, 153, 5);\n    // A few archived kits encode minimum feedback as 0 instead of 1.\n    if (feedback <= 21) {\n        outlet(3, \"read_kit\", \"delay_feedback\", Math.max(0, feedback - 1), updateDials);\n        mapped++;\n    }\n    const color = readBits(bytes, 171, 5);\n    if (color <= 18) {\n        outlet(3, \"read_kit\", \"reverb_color\", color - 9, updateDials);\n        mapped++;\n    }\n    return mapped;\n}\nfunction readBits(bytes, offset, width) {\n    let value = 0;\n    for (let bit = offset; bit < offset + width; bit++) {\n        value = (value << 1) | ((bytes[Math.floor(bit / 7)] >> (6 - bit % 7)) & 1);\n    }\n    return value;\n}\nreadBits.local = 1;\napplyKit.local = 1;\n\nfunction readDump(path) {\n    const file = new File(path, \"read\");\n    if (!file.isopen) return null;\n    try {\n        return file.eof === 295 ? file.readbytes(295) : null;\n    } finally {\n        file.close();\n    }\n}\nreadDump.local = 1;\n\nfunction saveDump(path, bytes) {\n    const file = new File(path, \"write\");\n    if (!file.isopen) {\n        status(\"Could not write kit dump\");\n        return false;\n    }\n    try {\n        file.position = 0;\n        file.writebytes(bytes);\n        file.eof = file.position;\n    } finally {\n        file.close();\n    }\n    if (!validDump(readDump(path))) {\n        status(\"Could not verify the saved kit dump\");\n        return false;\n    }\n    return true;\n}\nsaveDump.local = 1;\n\nfunction incompleteRead(mapped) {\n    const total = 6 * voiceFields.length + sharedFieldCount;\n    return mapped < total ? \" · \" + mapped + \"/\" + total + \" decoded\" : \"\";\n}\nincompleteRead.local = 1;\n\nfunction status(message) {\n    outlet(1, \"set\", message);\n}\nstatus.local = 1;\n",
+									"filename": "none",
+									"fontface": 0,
+									"fontname": "<Monospaced>",
+									"fontsize": 12,
+									"id": "obj-456",
+									"maxclass": "v8.codebox",
+									"numinlets": 1,
+									"numoutlets": 5,
+									"outlettype": [
+										"",
+										"",
+										"",
+										"",
+										""
+									],
+									"patching_rect": [
+										1110,
+										350,
+										425,
+										218
+									],
+									"saved_object_attributes": {
+										"parameter_enable": 0
+									},
+									"varname": "kit_library"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-457",
+									"maxclass": "umenu",
+									"numinlets": 1,
+									"numoutlets": 3,
+									"outlettype": [
+										"int",
+										"",
+										""
+									],
+									"patching_rect": [
+										1110,
+										227,
+										155,
+										20
+									],
+									"varname": "kit_menu",
+									"parameter_enable": 0,
+									"items": [
+										"No kit selected"
+									],
+									"presentation": 1,
+									"presentation_rect": [
+										490,
+										53,
+										120,
+										18
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-458",
+									"maxclass": "live.text",
+									"text": "‹",
+									"numinlets": 1,
+									"numoutlets": 2,
+									"outlettype": [
+										"",
+										""
+									],
+									"patching_rect": [
+										1271,
+										227,
+										26,
+										20
+									],
+									"annotation": "Recall the previous kit.",
+									"mode": 0,
+									"parameter_enable": 0,
+									"presentation": 1,
+									"presentation_rect": [
+										614,
+										53,
+										22,
+										18
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-459",
+									"maxclass": "live.text",
+									"text": "›",
+									"numinlets": 1,
+									"numoutlets": 2,
+									"outlettype": [
+										"",
+										""
+									],
+									"patching_rect": [
+										1301,
+										227,
+										26,
+										20
+									],
+									"annotation": "Recall the next kit.",
+									"mode": 0,
+									"parameter_enable": 0,
+									"presentation": 1,
+									"presentation_rect": [
+										640,
+										53,
+										22,
+										18
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-460",
+									"maxclass": "live.text",
+									"text": "Capture Kit",
+									"numinlets": 1,
+									"numoutlets": 2,
+									"outlettype": [
+										"",
+										""
+									],
+									"patching_rect": [
+										1332,
+										227,
+										78,
+										20
+									],
+									"annotation": "Arm a timestamped capture. Press again to cancel.",
+									"mode": 0,
+									"parameter_enable": 0,
+									"presentation": 1,
+									"presentation_rect": [
+										490,
+										76,
+										82,
+										18
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-461",
+									"maxclass": "live.text",
+									"text": "Save Kit As…",
+									"numinlets": 1,
+									"numoutlets": 2,
+									"outlettype": [
+										"",
+										""
+									],
+									"patching_rect": [
+										1415,
+										227,
+										85,
+										20
+									],
+									"annotation": "Name a capture, then send the kit from the Nord.",
+									"mode": 0,
+									"parameter_enable": 0,
+									"presentation": 1,
+									"presentation_rect": [
+										576,
+										76,
+										86,
+										18
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-462",
+									"maxclass": "live.text",
+									"text": "Library…",
+									"numinlets": 1,
+									"numoutlets": 2,
+									"outlettype": [
+										"",
+										""
+									],
+									"patching_rect": [
+										1505,
+										227,
+										68,
+										20
+									],
+									"annotation": "Choose the folder containing nord-kits.json.",
+									"mode": 0,
+									"parameter_enable": 0,
+									"presentation": 1,
+									"presentation_rect": [
+										490,
+										99,
+										66,
+										18
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-463",
+									"maxclass": "live.comment",
+									"text": "",
+									"numinlets": 1,
+									"numoutlets": 0,
+									"outlettype": [],
+									"patching_rect": [
+										1544,
+										372,
+										174,
+										28
+									],
+									"varname": "kit_status",
+									"presentation": 1,
+									"presentation_rect": [
+										490,
+										122,
+										174,
+										26
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-464",
+									"maxclass": "newobj",
+									"text": "prepend select",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										1110,
+										261,
+										96,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-465",
+									"maxclass": "message",
+									"text": "previous_kit",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										1220,
+										261,
+										83,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-466",
+									"maxclass": "message",
+									"text": "next_kit",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										1311,
+										261,
+										62,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-467",
+									"maxclass": "message",
+									"text": "capture",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										1381,
+										261,
+										55,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-468",
+									"maxclass": "newobj",
+									"text": "dialog \"Name the new kit\"",
+									"numinlets": 2,
+									"numoutlets": 3,
+									"outlettype": [
+										"",
+										"bang",
+										"bang"
+									],
+									"patching_rect": [
+										1444,
+										261,
+										158,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-469",
+									"maxclass": "newobj",
+									"text": "prepend savekit_dialog",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										1444,
+										290,
+										142,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-470",
+									"maxclass": "newobj",
+									"text": "opendialog fold",
+									"numinlets": 1,
+									"numoutlets": 2,
+									"outlettype": [
+										"",
+										"bang"
+									],
+									"patching_rect": [
+										1610,
+										261,
+										96,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-471",
+									"maxclass": "newobj",
+									"text": "prepend library",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										1610,
+										290,
+										97,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-472",
+									"maxclass": "newobj",
+									"text": "r nord_drum_3p_kit_dump",
+									"numinlets": 0,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										1110,
+										312,
+										156,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-473",
+									"maxclass": "message",
+									"text": "init",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										1275,
+										312,
+										31,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-474",
+									"maxclass": "newobj",
+									"text": "pattr kit_snapshot @autorestore 0 @thru 0",
+									"numinlets": 1,
+									"numoutlets": 3,
+									"outlettype": [
+										"",
+										"",
+										""
+									],
+									"patching_rect": [
+										1561,
+										416,
+										236,
+										22
+									],
+									"varname": "kit_snapshot",
+									"saved_object_attributes": {
+										"parameter_enable": 1
+									},
+									"saved_attribute_attributes": {
+										"valueof": {
+											"parameter_longname": "Saved Nord Kit",
+											"parameter_shortname": "Saved Nord Kit",
+											"parameter_type": 3,
+											"parameter_unitstyle": 10,
+											"parameter_invisible": 1,
+											"parameter_initial_enable": 0
+										}
+									}
+								}
+							},
+							{
+								"box": {
+									"id": "obj-475",
+									"maxclass": "newobj",
+									"text": "deferlow",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										1561,
+										453,
+										54,
+										22
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "obj-476",
+									"maxclass": "newobj",
+									"text": "prepend restore_snapshot",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										1561,
+										489,
+										146,
 										22
 									]
 								}
@@ -15023,6 +15508,331 @@
 									],
 									"destination": [
 										"obj-455",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-457",
+										0
+									],
+									"destination": [
+										"obj-464",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-464",
+										0
+									],
+									"destination": [
+										"obj-456",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-458",
+										0
+									],
+									"destination": [
+										"obj-465",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-465",
+										0
+									],
+									"destination": [
+										"obj-456",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-459",
+										0
+									],
+									"destination": [
+										"obj-466",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-466",
+										0
+									],
+									"destination": [
+										"obj-456",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-460",
+										0
+									],
+									"destination": [
+										"obj-467",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-467",
+										0
+									],
+									"destination": [
+										"obj-456",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-461",
+										0
+									],
+									"destination": [
+										"obj-468",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-468",
+										0
+									],
+									"destination": [
+										"obj-469",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-469",
+										0
+									],
+									"destination": [
+										"obj-456",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-462",
+										0
+									],
+									"destination": [
+										"obj-470",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-470",
+										0
+									],
+									"destination": [
+										"obj-471",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-471",
+										0
+									],
+									"destination": [
+										"obj-456",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-472",
+										0
+									],
+									"destination": [
+										"obj-456",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-440",
+										0
+									],
+									"destination": [
+										"obj-473",
+										0
+									],
+									"order": 2
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-473",
+										0
+									],
+									"destination": [
+										"obj-456",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-456",
+										0
+									],
+									"destination": [
+										"obj-457",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-456",
+										1
+									],
+									"destination": [
+										"obj-463",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-456",
+										3
+									],
+									"destination": [
+										"obj-19",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-456",
+										2
+									],
+									"destination": [
+										"obj-19",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-19",
+										3
+									],
+									"destination": [
+										"obj-2",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-456",
+										4
+									],
+									"destination": [
+										"obj-474",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-474",
+										0
+									],
+									"destination": [
+										"obj-475",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-475",
+										0
+									],
+									"destination": [
+										"obj-476",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-476",
+										0
+									],
+									"destination": [
+										"obj-456",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-19",
+										4
+									],
+									"destination": [
+										"obj-456",
 										0
 									]
 								}
@@ -26976,6 +27786,11 @@
 			"obj-1::obj-435": [
 				"Editor Page",
 				"Editor Page",
+				0
+			],
+			"obj-1::obj-474": [
+				"Saved Nord Kit",
+				"Saved Nord Kit",
 				0
 			]
 		}
